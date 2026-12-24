@@ -16,23 +16,23 @@
 <table width="100%">
 <tr>
 <td width="25%" align="center" valign="top">
-  <a href="Enveloping-Grasp/grasp.gif"><img src="Enveloping-Grasp/grasp.gif" width="220" alt="包络抓握"></a><br>
-  <a href="Enveloping-Grasp/README.md"><strong>包络抓握</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><img src="Enveloping-Grasp/grasp.gif" width="220" alt="包络抓握"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><strong>包络抓握</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">▶ Flex 2 | 包络抓握</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="Spatial-Reachability/reach.gif"><img src="Spatial-Reachability/reach.gif" width="220" alt="空间可达"></a><br>
-  <a href="Spatial-Reachability/README.md"><strong>空间可达</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><img src="Spatial-Reachability/reach.gif" width="220" alt="空间可达"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><strong>空间可达</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">▶ Prima 1 | 掌内滚球（拇食）</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="Dexterous-Opposition/opposition.gif"><img src="Dexterous-Opposition/opposition.gif" width="220" alt="灵巧对指"></a><br>
-  <a href="Dexterous-Opposition/README.md"><strong>灵巧对指</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition"><img src="Dexterous-Opposition/opposition.gif" width="220" alt="灵巧对指"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition"><strong>灵巧对指</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition">▶ Flex 2 | 灵巧对指（不含小臂）</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="Fingertip-Active-Force/force.gif"><img src="Fingertip-Active-Force/force.gif" width="220" alt="指尖主动力"></a><br>
-  <a href="Fingertip-Active-Force/README.md"><strong>指尖主动力</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><img src="Fingertip-Active-Force/force.gif" width="220" alt="指尖主动力"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><strong>指尖主动力</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">▶ Prima 1 | 食指屈曲</a>
 </td>
 </tr>
@@ -248,10 +248,10 @@
 
 | 任务指南 | 评测内容 | 主要指标 |
 | --- | --- | --- |
-| [包络抓握 · Enveloping Grasp](Enveloping-Grasp/README.md) | 控制不同灵巧手在相同规则下抓取不同尺寸的球，评估灵巧手对球体的包络效果与触觉传感器覆盖的效果。 | 抓取稳定性、球面接触范围、触觉有效区域与触觉传感器面积的占比。 |
-| [空间可达 · Spatial Reachability](Spatial-Reachability/README.md) | 在全手碰撞约束下，采用不同手指组合滚动球体，评估灵巧手对球体的平移与姿态重定向能力及其空间可达范围。 | 通过可达球心格数、球体姿态覆盖范围、准静态可达空间及滚动过程中的触觉覆盖率，量化灵巧手的空间操作能力。 |
-| [灵巧对指 · Dexterous Opposition](Dexterous-Opposition/README.md) | 评测拇指与其余四指的指尖、指腹及掌部之间的无碰撞对掌可达范围与操作空间。 | 对掌可达性、对掌可达质量、人手仿生度 |
-| [指尖主动力 · Fingertip Active Force](Fingertip-Active-Force/README.md) | 测量指尖沿指定方向主动施力时传递给球体的接触力。 | 已完成工况在满载保持阶段的平均法向接触力（N） |
+| [包络抓握 · Enveloping Grasp](https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp) | 控制不同灵巧手在相同规则下抓取不同尺寸的球，评估灵巧手对球体的包络效果与触觉传感器覆盖的效果。 | 抓取稳定性、球面接触范围、触觉有效区域与触觉传感器面积的占比。 |
+| [空间可达 · Spatial Reachability](https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability) | 在全手碰撞约束下，采用不同手指组合滚动球体，评估灵巧手对球体的平移与姿态重定向能力及其空间可达范围。 | 通过可达球心格数、球体姿态覆盖范围、准静态可达空间及滚动过程中的触觉覆盖率，量化灵巧手的空间操作能力。 |
+| [灵巧对指 · Dexterous Opposition](https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition) | 评测拇指与其余四指的指尖、指腹及掌部之间的无碰撞对掌可达范围与操作空间。 | 对掌可达性、对掌可达质量、人手仿生度 |
+| [指尖主动力 · Fingertip Active Force](https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force) | 测量指尖沿指定方向主动施力时传递给球体的接触力。 | 已完成工况在满载保持阶段的平均法向接触力（N） |
 
 [环境与依赖](#environment) · [代码与数据](#entry-points) · [引用](#citation) · [许可证](#license)
 
