@@ -18,22 +18,22 @@
 <td width="25%" align="center" valign="top">
   <a href="Enveloping-Grasp/grasp.gif"><img src="Enveloping-Grasp/grasp.gif" width="220" alt="包络抓握"></a><br>
   <a href="Enveloping-Grasp/README.md"><strong>包络抓握</strong></a><br>
-  <a href="Enveloping-Grasp/">▶ Flex 2 | 包络抓握</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">▶ Flex 2 | 包络抓握</a>
 </td>
 <td width="25%" align="center" valign="top">
   <a href="Spatial-Reachability/reach.gif"><img src="Spatial-Reachability/reach.gif" width="220" alt="空间可达"></a><br>
   <a href="Spatial-Reachability/README.md"><strong>空间可达</strong></a><br>
-  <a href="Spatial-Reachability/">▶ Prima 1 | 掌内滚球（拇食）</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">▶ Prima 1 | 掌内滚球（拇食）</a>
 </td>
 <td width="25%" align="center" valign="top">
   <a href="Dexterous-Opposition/opposition.gif"><img src="Dexterous-Opposition/opposition.gif" width="220" alt="灵巧对指"></a><br>
   <a href="Dexterous-Opposition/README.md"><strong>灵巧对指</strong></a><br>
-  <a href="Dexterous-Opposition/">▶ Flex 2 | 灵巧对指（不含小臂）</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition">▶ Flex 2 | 灵巧对指（不含小臂）</a>
 </td>
 <td width="25%" align="center" valign="top">
   <a href="Fingertip-Active-Force/force.gif"><img src="Fingertip-Active-Force/force.gif" width="220" alt="指尖主动力"></a><br>
   <a href="Fingertip-Active-Force/README.md"><strong>指尖主动力</strong></a><br>
-  <a href="Fingertip-Active-Force/">▶ Prima 1 | 食指屈曲</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">▶ Prima 1 | 食指屈曲</a>
 </td>
 </tr>
 </table>
