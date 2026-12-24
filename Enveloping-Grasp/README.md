@@ -2,13 +2,13 @@
 
 # 包络抓握 · Enveloping Grasp
 
-**Task 1** · `Grasp_Coverage` · **工程版 2.5.0** · [▶ 演示视频](grasp-flex-2-soft-white.mp4)
+**Task 1** · `Grasp_Coverage` · **工程版 2.5.0** · [▶ 演示 GIF](grasp.gif)
 
 包络抓握评测适用于具有掌面和可驱动指链的灵巧手。仿真中固定手腕，改变覆膜球的直径和起始位置，测量抓握稳定性、接触面积和触觉区域覆盖程度。
 
 [快速开始](#readme-1-run) · [数据结果](#baseline) · [任务说明](#readme-1-score) · [代码使用说明](#readme-1-code) · [参考文献](#readme-1-refs)
 
-[![包络抓握](enveloping-grasp.webp)](grasp-flex-2-soft-white.mp4)
+[![包络抓握](grasp.gif)](grasp.gif)
 
 <a id="readme-1-run"></a>
 
