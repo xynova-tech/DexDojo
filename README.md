@@ -11,24 +11,24 @@
 <table width="100%">
 <tr>
 <td width="25%" align="center" valign="top">
-  <a href="Enveloping-Grasp/grasp-flex-2-soft-white.mp4"><img src="Enveloping-Grasp/enveloping-grasp.webp" width="220" alt="包络抓握"></a><br>
+  <a href="Enveloping-Grasp/grasp.gif"><img src="Enveloping-Grasp/grasp.gif" width="220" alt="包络抓握"></a><br>
   <a href="Enveloping-Grasp/README.md"><strong>包络抓握</strong></a><br>
-  <a href="Enveloping-Grasp/grasp-flex-2-soft-white.mp4">▶ Flex 2 | 包络抓握</a>
+  <a href="Enveloping-Grasp/grasp.gif">▶ Flex 2 | 包络抓握</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="Spatial-Reachability/reach-prima-1-thumb-index.mp4"><img src="Spatial-Reachability/spatial-reachability.webp" width="220" alt="空间可达"></a><br>
+  <a href="Spatial-Reachability/reach.gif"><img src="Spatial-Reachability/reach.gif" width="220" alt="空间可达"></a><br>
   <a href="Spatial-Reachability/README.md"><strong>空间可达</strong></a><br>
-  <a href="Spatial-Reachability/reach-prima-1-thumb-index.mp4">▶ Prima 1 | 掌内滚球（拇食）</a>
+  <a href="Spatial-Reachability/reach.gif">▶ Prima 1 | 掌内滚球（拇食）</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="Dexterous-Opposition/kapandji-flex-2.mp4"><img src="Dexterous-Opposition/dexterous-opposition.webp" width="220" alt="灵巧对指"></a><br>
+  <a href="Dexterous-Opposition/opposition.gif"><img src="Dexterous-Opposition/opposition.gif" width="220" alt="灵巧对指"></a><br>
   <a href="Dexterous-Opposition/README.md"><strong>灵巧对指</strong></a><br>
-  <a href="Dexterous-Opposition/kapandji-flex-2.mp4">▶ Flex 2 | 灵巧对指（不含小臂）</a>
+  <a href="Dexterous-Opposition/opposition.gif">▶ Flex 2 | 灵巧对指（不含小臂）</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="Fingertip-Active-Force/force-prima-1-index-flexion.mp4"><img src="Fingertip-Active-Force/fingertip-active-force.webp" width="220" alt="指尖主动力"></a><br>
+  <a href="Fingertip-Active-Force/force.gif"><img src="Fingertip-Active-Force/force.gif" width="220" alt="指尖主动力"></a><br>
   <a href="Fingertip-Active-Force/README.md"><strong>指尖主动力</strong></a><br>
-  <a href="Fingertip-Active-Force/force-prima-1-index-flexion.mp4">▶ Prima 1 | 食指屈曲</a>
+  <a href="Fingertip-Active-Force/force.gif">▶ Prima 1 | 食指屈曲</a>
 </td>
 </tr>
 </table>
@@ -156,7 +156,7 @@
 
 ## 🚀 快速开始
 
-> 本仓库包含中文指南、演示视频和图片。各任务源码、模型和数据将在后续上传到对应任务项目目录。
+> 本仓库包含中文指南和演示 GIF。各任务源码、模型和数据将在后续上传到对应任务项目目录。
 
 <a id="recalculate"></a>
 
@@ -235,20 +235,16 @@ python kapandji_bench/evaluate_urdf.py --urdf path/to/hand.urdf --backend newton
 │   └── dexdojo-logo.svg
 ├── Enveloping-Grasp/
 │   ├── README.md
-│   ├── enveloping-grasp.webp
-│   └── grasp-flex-2-soft-white.mp4
+│   └── grasp.gif
 ├── Spatial-Reachability/
 │   ├── README.md
-│   ├── spatial-reachability.webp
-│   └── reach-prima-1-thumb-index.mp4
+│   └── reach.gif
 ├── Dexterous-Opposition/
 │   ├── README.md
-│   ├── dexterous-opposition.webp
-│   └── kapandji-flex-2.mp4
+│   └── opposition.gif
 └── Fingertip-Active-Force/
     ├── README.md
-    ├── fingertip-active-force.webp
-    └── force-prima-1-index-flexion.mp4
+    └── force.gif
 ```
 
 | 任务 | 代码与数据入口 |
