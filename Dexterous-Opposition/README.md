@@ -148,8 +148,8 @@ S_{\text{total}} = 0.90 \cdot S_{\text{phys}} + 0.10 \cdot S_{\text{anthro}}
 3. **人手仿生比例分 $`S_{\text{anthro}}`$（总分 10%）**：
    - 按 **DIN 33402-2** 成人 50 百分位基准计算 4 项无量纲比例（`ff_mf=0.92`, `rf_mf=0.94`, `lf_mf=0.78`, `mf_lref=0.53`）的平均相对误差 $`\bar{e}\%`$（四指手自动跳过缺失手指对应的比例项，仅对现存比例项求均值）：
      ```math
-S_{\text{anthro}} = \max\!\left(0,\; 100 - 3 \cdot \bar{e}\%\right)
-```
+     S_{\text{anthro}} = \max\!\left(0,\; 100 - 3 \cdot \bar{e}\%\right)
+     ```
 
 <a id="readme-3-audit"></a>
 
