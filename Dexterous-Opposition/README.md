@@ -115,41 +115,41 @@ pip install mujoco
 
 #### 单靶标判定（3 档）
 
-记特征手长 $L_{\text{ref}} = \text{mxPr} + m_F$（指根最大两两间距 + 各指链长中位数）：
+记特征手长 $`L_{\text{ref}} = \text{mxPr} + m_F`$（指根最大两两间距 + 各指链长中位数）：
 
 - **切面靶标（`K0–K9`、`O1–O4`）**：
-  - 必须通过凸包碰撞检查且名义靶面法向间隙 $|g_n| \le 0.010 L_{\text{ref}}$；
-  - **优（●，1.0）**：法向对正夹角 $\theta \le 30^\circ$ 且切面偏心率 $\rho \le 0.65$；
-  - **边（◐，0.5）**：法向对正夹角 $\theta \le 60^\circ$ 且切面偏心率 $\rho \le 1.00$；
+  - 必须通过凸包碰撞检查且名义靶面法向间隙 $`|g_n| \le 0.010 L_{\text{ref}}`$；
+  - **优（●，1.0）**：法向对正夹角 $`\theta \le 30^\circ`$ 且切面偏心率 $`\rho \le 0.65`$；
+  - **边（◐，0.5）**：法向对正夹角 $`\theta \le 60^\circ`$ 且切面偏心率 $`\rho \le 1.00`$；
   - **不可达（×，0.0）**：其余情况或未通过 Tier-P 零位路径检查。
-- **掌横纹位置靶标（`K10`，半径 $R = 0.045 L_{\text{ref}}$）**：
-  - 通过凸包碰撞检查后，欧氏偏心率 $\rho = d / R \le 0.65$ 为**优（●，`1.0`）**，$\rho \le 1.00$ 为**边（◐，`0.5`）**，否则 **不可达（×，0.0）**。
+- **掌横纹位置靶标（`K10`，半径 $`R = 0.045 L_{\text{ref}}`$）**：
+  - 通过凸包碰撞检查后，欧氏偏心率 $`\rho = d / R \le 0.65`$ 为**优（●，`1.0`）**，$`\rho \le 1.00`$ 为**边（◐，`0.5`）**，否则 **不可达（×，0.0）**。
 
 #### 综合得分（90% 物理对掌 + 10% 人手仿生）
 
-$$
+```math
 S_{\text{phys}} = \left(0.60 \cdot S_{\text{reach}} + 0.40 \cdot S_{\text{wspace}}\right) \times m_{\text{geom}}
-$$
+```
 
-$$
+```math
 S_{\text{total}} = 0.90 \cdot S_{\text{phys}} + 0.10 \cdot S_{\text{anthro}}
-$$
+```
 
-其中 $m_{\text{geom}} \in \{1.0,\; 0.85\}$ 为视觉-碰撞一致性审计系数（通过或 WARN 时取 1.0，仅在 [审计规则](#readme-3-audit)中的 geom 审计判定为 FAIL 时取 0.85，即对物理分扣减 15%）。
+其中 $`m_{\text{geom}} \in \{1.0,\; 0.85\}`$ 为视觉-碰撞一致性审计系数（通过或 WARN 时取 1.0，仅在 [审计规则](#readme-3-audit)中的 geom 审计判定为 FAIL 时取 0.85，即对物理分扣减 15%）。
 
-1. **可达覆盖分 $S_{\text{reach}}$（物理分 60%，覆盖全部 14 组计分靶标，`K0` 不计分）**：
+1. **可达覆盖分 $`S_{\text{reach}}`$（物理分 60%，覆盖全部 14 组计分靶标，`K0` 不计分）**：
    - 70% 为 Kapandji `K1–K10` 加权可达分：`K1–K6` 各权 `3`、`K7–K9` 各权 `2`、`K10` 权 `1`（总权 `25`）；
    - 30% 为核心四指远节指腹对指分：`O1` 食指 `0.35`、`O2` 中指 `0.30`、`O3` 无名指 `0.20`、`O4` 小指 `0.15`。
    - 四指核心赛道仅计 6 组。K1–K4 等权，共占 70%。O1、O2 合计占 30%，组内权重分别为 0.55 和 0.45。
-2. **质量加权 $L_{\text{ref}}^3$ 空间分 $S_{\text{wspace}}$（物理分 40%）**：
-   - 体素边长 $h = 0.01 L_{\text{ref}}$，单体素归一化体积 $h^3 / L_{\text{ref}}^3 = 10^{-6}$（报告中以 `1e4` 单位记为 `0.01`/体素）；
-   - 覆盖 **8 个四指远节精细对指场景**（四指 × 远节指尖 `K3–K6` / 远节指腹 `O1–O4`），对每个严格无碰撞体素按法向夹角与偏心率平滑加权，并乘以关节余量系数 $m_f = 0.85 + 0.15 \cdot \min(1, \text{margin}/0.25)$；
-   - 采用**独立于参评手池的冻结无量纲半饱和常数** `FROZEN_KAPPA`（`tip_pos=1.20`, `tip_pose=2.40`, `pad_pos=0.20`, `pad_pose=0.40`），按凹饱和曲线 $u = V / (V + \kappa)$ 映射至 `[0, 100]`（位置体素 70% + 姿态体素 30%），再按手指权重（五指赛道 FF 0.35 / MF 0.30 / RF 0.20 / LF 0.15，四指赛道 FF 0.55 / MF 0.45）加权汇总，每根手指内部指尖与指腹各占 50%。
-3. **人手仿生比例分 $S_{\text{anthro}}$（总分 10%）**：
-   - 按 **DIN 33402-2** 成人 50 百分位基准计算 4 项无量纲比例（`ff_mf=0.92`, `rf_mf=0.94`, `lf_mf=0.78`, `mf_lref=0.53`）的平均相对误差 $\bar{e}\%$（四指手自动跳过缺失手指对应的比例项，仅对现存比例项求均值）：
-     $$
+2. **质量加权 $`L_{\text{ref}}^3`$ 空间分 $`S_{\text{wspace}}`$（物理分 40%）**：
+   - 体素边长 $`h = 0.01 L_{\text{ref}}`$，单体素归一化体积 $`h^3 / L_{\text{ref}}^3 = 10^{-6}`$（报告中以 `1e4` 单位记为 `0.01`/体素）；
+   - 覆盖 **8 个四指远节精细对指场景**（四指 × 远节指尖 `K3–K6` / 远节指腹 `O1–O4`），对每个严格无碰撞体素按法向夹角与偏心率平滑加权，并乘以关节余量系数 $`m_f = 0.85 + 0.15 \cdot \min(1, \text{margin}/0.25)`$；
+   - 采用**独立于参评手池的冻结无量纲半饱和常数** `FROZEN_KAPPA`（`tip_pos=1.20`, `tip_pose=2.40`, `pad_pos=0.20`, `pad_pose=0.40`），按凹饱和曲线 $`u = V / (V + \kappa)`$ 映射至 `[0, 100]`（位置体素 70% + 姿态体素 30%），再按手指权重（五指赛道 FF 0.35 / MF 0.30 / RF 0.20 / LF 0.15，四指赛道 FF 0.55 / MF 0.45）加权汇总，每根手指内部指尖与指腹各占 50%。
+3. **人手仿生比例分 $`S_{\text{anthro}}`$（总分 10%）**：
+   - 按 **DIN 33402-2** 成人 50 百分位基准计算 4 项无量纲比例（`ff_mf=0.92`, `rf_mf=0.94`, `lf_mf=0.78`, `mf_lref=0.53`）的平均相对误差 $`\bar{e}\%`$（四指手自动跳过缺失手指对应的比例项，仅对现存比例项求均值）：
+     ```math
 S_{\text{anthro}} = \max\!\left(0,\; 100 - 3 \cdot \bar{e}\%\right)
-$$
+```
 
 <a id="readme-3-audit"></a>
 
@@ -159,10 +159,10 @@ $$
 
 | # | 审计维度（字段） | 判定规则 | 扣分 / 拦截动作 |
 | --- | --- | --- | --- |
-| 1 | **视觉-碰撞一致性**（`geom`） | 移动指节碰撞凸包体积相对视觉网格严重缩水（防“纸片手”） | `FAIL` 时物理分整体乘以 $m_{\text{geom}} = 0.85$（扣减 15%） |
+| 1 | **视觉-碰撞一致性**（`geom`） | 移动指节碰撞凸包体积相对视觉网格严重缩水（防“纸片手”） | `FAIL` 时物理分整体乘以 $`m_{\text{geom}} = 0.85`$（扣减 15%） |
 | 2 | **关节生理限位**（`joints` / `clamped`） | 任意关节行程 ROM > 180° 或非拇指 PIP/DIP 指间关节背伸 > 45° 判 FAIL（ROM > 155° 或背伸 > 22° 判 WARN 预警，不截断） | `FAIL` 时自动截断至生理限位内（ROM ≤ 155°、PIP/DIP 背伸 ≤ 15°）重新采样，逐靶标与原始结果取较低值 |
-| 3 | **零位路径连通性**（`path` / Tier-P） | 14 组计分靶标的代表解无法从零位 $q_0$ 经无碰撞连续路径到达 | 该靶标可达档位与工作空间体积直接清零 |
-| 4 | **关节硬限位余量**（`margin`） | 代表解贴死机械硬限位（平均余量 `margin < 0.25`） | 空间分有效体积按余量系数 $m_f \in [0.85, 1.0]$ 平滑衰减 |
+| 3 | **零位路径连通性**（`path` / Tier-P） | 14 组计分靶标的代表解无法从零位 $`q_0`$ 经无碰撞连续路径到达 | 该靶标可达档位与工作空间体积直接清零 |
+| 4 | **关节硬限位余量**（`margin`） | 代表解贴死机械硬限位（平均余量 `margin < 0.25`） | 空间分有效体积按余量系数 $`m_f \in [0.85, 1.0]`$ 平滑衰减 |
 
 > **审计与成绩**　FAIL 会触发相应扣分或关节限位截断重算，参评资格保留。榜单展示处理后的有效总分和等级。例如，[内置榜单](#readme-3-ranking)中的 Wuji Hand 2.2 和 LEAP Hand 均按截断重算后的成绩定级。
 >
@@ -173,9 +173,9 @@ $$
 下述门控中，**达标**指单靶标达到优或边（● / ◐，档位 ≥ 0.5），**全优**指全部达到优（●，档位 = 1.0），不可达记为 ×（0.0）：
 
 - **五指主赛道**：
-  - **S 级**：$S_{\text{total}} \ge 80$ 且 `K1–K10` 达标 $\ge 9$ 项、`K1–K6` 全优、`O1–O3` 全达标、Tier-P 连通率 $\ge 90\%$；
-  - **A 级**：$S_{\text{total}} \ge 65$ 且 `K1–K10` 达标 $\ge 7$ 项、`K1–K6` 全达标、`O1–O2` 全达标；
-  - **B 级**：$S_{\text{total}} \ge 45$ 且核心 `K1–K4` 达标；
+  - **S 级**：$`S_{\text{total}} \ge 80`$ 且 `K1–K10` 达标 $`\ge 9`$ 项、`K1–K6` 全优、`O1–O3` 全达标、Tier-P 连通率 $`\ge 90\%`$；
+  - **A 级**：$`S_{\text{total}} \ge 65`$ 且 `K1–K10` 达标 $`\ge 7`$ 项、`K1–K6` 全达标、`O1–O2` 全达标；
+  - **B 级**：$`S_{\text{total}} \ge 45`$ 且核心 `K1–K4` 达标；
   - **C 级**：未满足 B 级条件（基础或受限对掌）。
 - **四指核心赛道**（自动分轨，聚焦 `Thumb × FF/MF` 的 `K1–K4` 与 `O1–O2`）：`S (≥80 + K1–4 全优 + O1–2 达标)` / `A (≥65 + K1–4 & O1–2 达标)` / `B (≥45 + K1–4 达标)` / `C`。五指手同时按四指核心赛道口径额外输出 Core 子分（见[内置榜单](#readme-3-ranking)），用于跨五指/四指构型的横向对比。
 
@@ -188,7 +188,7 @@ $$
 **评测内容**
 
 - 机构几何可达性、五指与掌弓协同对掌（`K1–K10`，另含 `K0` 诊断）及拇指与其余四指的远节指腹对指（`O1–O4`）。
-- 以 $L_{\text{ref}}^3$ 归一化的无量纲公共工作空间包络。
+- 以 $`L_{\text{ref}}^3`$ 归一化的无量纲公共工作空间包络。
 - 四维防刷分审计（含零位无碰撞路径连通性 Tier-P）及基于 DIN 33402-2 的人手比例仿生度。
 
 #### 对掌动作
@@ -212,7 +212,7 @@ Dexterous Opposition 将手外科临床使用的 **Kapandji（1986）拇指对�
 
 - **坐标系与初始状态**：
   - 自动以各手指尖连杆在 URDF 运动学树中的最近公共祖先（LCA）作为固定基座 `palm` 并固连于世界原点，**完全屏蔽机械臂、手腕及外物支撑代偿**；
-  - 初始零位 $q_0$ 为所有独立关节在合法限位内裁剪后的自然伸展位姿（`clip(0, lo, hi)`）。
+  - 初始零位 $`q_0`$ 为所有独立关节在合法限位内裁剪后的自然伸展位姿（`clip(0, lo, hi)`）。
 - **操作对象与工位布置**：
   - 无外部被操作物体（空手自对掌）、无重力场、无桌面/夹具干涉；
   - 所有几何标定完全基于 URDF 真实网格自动完成（含固定连接触觉盖融合及 `>1.5×` 视觉离群 CAD 异常网格自动回退保护）。
@@ -222,13 +222,13 @@ Dexterous Opposition 将手外科临床使用的 **Kapandji（1986）拇指对�
     - `K1`（食指中节桡侧）、`K2`（食指远节桡侧）：侧捏切面靶标；
     - `K3`（食指指尖）、`K4`（中指指尖）、`K5`（无名指指尖）、`K6`（小指指尖）：四指远节指尖切面靶标；
     - `K7`（小指远节指腹）、`K8`（小指中节指腹）、`K9`（小指近节指腹）：小指掌侧滑行切面靶标；
-    - **`K10`（远端掌横纹）**：小指 MCP 基部沿手掌近端偏移 $0.06 L_{\text{ref}}$、向掌面偏移 $0.015 L_{\text{ref}}$ 后投影至掌面网格再外抬 $0.005 L_{\text{ref}}$，球形位置靶标半径 $R = 0.045 L_{\text{ref}}$。
+    - **`K10`（远端掌横纹）**：小指 MCP 基部沿手掌近端偏移 $`0.06 L_{\text{ref}}`$、向掌面偏移 $`0.015 L_{\text{ref}}`$ 后投影至掌面网格再外抬 $`0.005 L_{\text{ref}}`$，球形位置靶标半径 $`R = 0.045 L_{\text{ref}}`$。
   - **远节指腹对指 `O` 序列（主端为拇指指腹 `TH_pad`，共 4 组，全部计分）**：
     - `O1`（食指远节指腹）、`O2`（中指远节指腹）、`O3`（无名指远节指腹）、`O4`（小指远节指腹）；
     - 注：`O4` 在几何网格位置上复用 `K7` 靶面，但接触主端由 `TH_tip` 切换为 `TH_pad`，属于独立对指测试对，因此五指手总测试对为 `11 (K0–K10) + 4 (O1–O4) = 15` 组（其中 `K1–K10` + `O1–O4` 共 **14 组**参与评分）。
 - **物理与环境约束**：
-  - **逐连杆凸包自碰撞检测**：每个带网格连杆提取真实凸包；当前靶标允许的接触对，其物理凸包穿透深度须 $\le 0.00125 L_{\text{ref}}$，其余非目标连杆穿透必须 $\le 0.00025 L_{\text{ref}}$；自动豁免 1–2 跳相邻运动学链连杆及零位固有微碰连杆对；
-  - **零位路径连通约束（Tier-P）**：14 组计分靶标均需验证从零位 $q_0$ 到目标代表位姿 $q^*$ 的连续无碰撞路径（`Direct → Waypoint → RRT-Connect`），阻断“穿模/瞬移解”。
+  - **逐连杆凸包自碰撞检测**：每个带网格连杆提取真实凸包；当前靶标允许的接触对，其物理凸包穿透深度须 $`\le 0.00125 L_{\text{ref}}`$，其余非目标连杆穿透必须 $`\le 0.00025 L_{\text{ref}}`$；自动豁免 1–2 跳相邻运动学链连杆及零位固有微碰连杆对；
+  - **零位路径连通约束（Tier-P）**：14 组计分靶标均需验证从零位 $`q_0`$ 到目标代表位姿 $`q^*`$ 的连续无碰撞路径（`Direct → Waypoint → RRT-Connect`），阻断“穿模/瞬移解”。
 
 <a id="readme-3-section5"></a>
 
@@ -242,7 +242,7 @@ Dexterous Opposition 将手外科临床使用的 **Kapandji（1986）拇指对�
 | **`--mesh-dir` / `mesh_dir`** | 可选（自动推断） | 网格搜索根目录。缺省规则：若 URDF 所在目录名为 `urdf` / `urdfs` / `robots`，取其上一级目录，否则取 URDF 所在目录。网格解析顺序：① `package://` 依次查 `[urdf_dir.parent, urdf_dir, mesh_dir.parent, mesh_dir]`；② 相对路径依次查 `[urdf_dir, mesh_dir]`；③ 按文件名 / 词干全局兜底匹配。**网格位于 URDF 外部独立目录时须显式传入**。 |
 | **`--tips` / `tips`** | 可选（自动推断） | 手指尖连杆映射 `{TH, FF, MF, [RF], [LF]}`。缺省规则：提取 URDF 运动学树全部叶子连杆，按 5 指正则（`TH: th|thumb`、`FF: ff|index|ind`、`MF: mf|mid|middle`、`RF: rf|ring`、`LF: lf|pinky|little`）匹配，含 `tip/dist/top` 优先、短名优先；若未匹配出 `TH/FF/MF` 则报错提示显式传入。**纯编号命名（如 `Link_14R`）或非英文命名须显式传入**。 |
 | **其余可选参数** | 可选 | `extra_couplings`（额外仿射耦合，仅 Python API）、`backend ∈ {mujoco, newton}`、`device ∈ {cpu, cuda:0}`、`mode ∈ {pure_pc, collision_pc, collision_ik}`。 |
-| **动作 / 配置空间** | — | 独立主动关节连续空间 $q \in \prod_{j=1}^{n_{\text{ind}}} [q_j^{\min}, q_j^{\max}] \subset \mathbb{R}^{n_{\text{ind}}}$（`rad`）；所有 URDF `<mimic>` 从动关节按精确仿射关系 $q_i = a_i q_{r(i)} + b_i$ 严格同步。 |
+| **动作 / 配置空间** | — | 独立主动关节连续空间 $`q \in \prod_{j=1}^{n_{\text{ind}}} [q_j^{\min}, q_j^{\max}] \subset \mathbb{R}^{n_{\text{ind}}}`$（`rad`）；所有 URDF `<mimic>` 从动关节按精确仿射关系 $`q_i = a_i q_{r(i)} + b_i`$ 严格同步。 |
 | **控制频率与求解方式** | — | 纯离线几何求解（无控制频率）；采用确定性 **Halton 准随机采样**（拇指 `50,000` 点 / 体素上限 6，四指各 `20,000` 点 / 体素上限 4）+ 连续切面无碰撞非线性最小二乘 IK（`scipy.optimize.least_squares`，显式 `diff_step=1e-4`）。 |
 | **输出接口** | — | 结构化 Python `dict` / JSON 文件（含 `urdf_sha256`、`targets_hash`、`L_ref_mm`、`score`、`anthro`、`audit_summary`、`kapandji`、`opposition` 与耗时）。 |
 
@@ -255,9 +255,9 @@ Dexterous Opposition 将手外科临床使用的 **Kapandji（1986）拇指对�
    - 两套后端共享 `BenchmarkHand.fk_all_links()`（完整兼容 URDF `<mimic>` 耦合）与同一份 `trimesh` 凸包，从根源消除不同引擎 URDF 解析器差异；
    - 在碰撞 IK 中显式设置 `diff_step=1e-4`（解决 `scipy.optimize.least_squares` 默认 `1.49e-8` 小于 Newton `float32` 机器精度导致梯度归零的问题），使双后端在随机姿态碰撞判定、工作空间体积及核心得分上高度一致（见[双后端对比](#readme-3-engines)）。
 2. **精简无歧义的靶标体系（K1–K10 + O1–O4）**：
-   - 全手严格定义 14 组计分靶标（K1–K10 + O1–O4）+ 1 组 K0 临床 0 级诊断点：K10 固定锚定于小指根部远端掌横纹（偏移 0.06 `L_ref`、球半径 0.045 `L_ref`），O 序列聚焦四指远节指腹对指，兼顾临床可解释性与外部复现一致性。
-3. **严格 $L_{\text{ref}}^3$ 无量纲化 + 冻结 `FROZEN_KAPPA`**：
-   - 所有体素边长与容差按 $L_{\text{ref}}$ 缩放，保证等比放缩物理分严格不变；冻结全局半饱和常数，确保新增手型不会导致历史榜单漂移。
+   - 全手严格定义 14 组计分靶标（K1–K10 + O1–O4）+ 1 组 K0 临床 0 级诊断点：K10 固定锚定于小指根部远端掌横纹（偏移 0.06 $`L_{\text{ref}}`$、球半径 0.045 $`L_{\text{ref}}`$），O 序列聚焦四指远节指腹对指，兼顾临床可解释性与外部复现一致性。
+3. **严格 $`L_{\text{ref}}^3`$ 无量纲化 + 冻结 `FROZEN_KAPPA`**：
+   - 所有体素边长与容差按 $`L_{\text{ref}}`$ 缩放，保证等比放缩物理分严格不变；冻结全局半饱和常数，确保新增手型不会导致历史榜单漂移。
 4. **90% 物理对掌 + 10% 人手仿生比例**：
    - 10% DIN 33402-2 比例分既能温和约束“四指等长/超长手指”对掌红利，又避免静态外观权重过高而过度抬高低自由度假肢手。
 5. **四维防刷分审计 + 五指/四指双轨制**：
@@ -268,7 +268,7 @@ Dexterous Opposition 将手外科临床使用的 **Kapandji（1986）拇指对�
 ### 已知限制
 
 1. **纯静态运动学边界**：本子任务仅评估静态对掌可达与公共工作空间，不覆盖持物连续手内滚动（拟在后续版本与 `KaRMA` 联合）及闭环力控/滑移指标（归属 DexDojo S0 控制算法层）。
-2. **超大尺寸灵巧手的绝对手长约束**：当前 $L_{\text{ref}}^3$ 归一化已消除几何缩放红利，`S_anthro` 仅核查 DIN 33402-2 四项相对比例，尚未对 $L_{\text{ref}} > 200\text{ mm}$ 的超大机械手（如 LEAP Hand 248.0 mm、Allegro Hand 234.5 mm）的机电布置红利额外扣分。
+2. **超大尺寸灵巧手的绝对手长约束**：当前 $`L_{\text{ref}}^3`$ 归一化已消除几何缩放红利，$`S_{\text{anthro}}`$ 仅核查 DIN 33402-2 四项相对比例，尚未对 $`L_{\text{ref}} > 200\text{ mm}`$ 的超大机械手（如 LEAP Hand 248.0 mm、Allegro Hand 234.5 mm）的机电布置红利额外扣分。
 3. **Newton 后端耗时与 GPU 批处理空间**：当前 `NewtonCollisionBackend` 为单姿态同步查询接口（CPU 约 `0.65 ms/次`）；首轮运行会触发一次性 Warp 内核编译缓存（约 15–30 s）。后续若面向大规模参数扫描，可进一步实现 Warp GPU 批量并发碰撞查询。
 4. **非典型 URDF 命名与单凸包近似**：自动推断 `--tips` 仅覆盖常见英文命名，纯编号连杆（如 `Link_14R`）需显式传入 `--tips`；连杆碰撞体当前采用单凸包近似，对强内凹掌心构型略偏保守，未来可按需扩展 CoACD 凸分解支持。
 
@@ -404,12 +404,12 @@ python kapandji_bench/report.py --mode collision_ik --with-score
 | 编号 | 文献 / 标准（题目 + 作者 + 期刊/会议 + 年份） | 本任务采纳的设计依据与出处 |
 | --- | --- | --- |
 | **01** | [Cotation clinique de l'opposition et de la contre-opposition du pouce](https://doi.org/10.1016/s0753-9053(86)80053-9), A. Kapandji, Ann. Chir. Main 5(1), 67–73, 1986 | 定义对掌分级（本任务标记为 `K0–K10`）、尺侧全行程标准，以及“禁止掌内爬行（crawling thumb）”的原意（催生本任务 Tier-P 零位路径连通审计）。 |
-| **02** | [KITECH-Hand: A Highly Dexterous and Modularized Robotic Hand](https://doi.org/10.1109/TMECH.2016.2634602), D.-H. Lee et al., IEEE/ASME T-MECH 22(2), 876–887, 2017 | 借鉴拇指-四指公共工作空间交集体积与特征尺度三次方 $1/d^3$ 无量纲对掌指数思想。 |
+| **02** | [KITECH-Hand: A Highly Dexterous and Modularized Robotic Hand](https://doi.org/10.1109/TMECH.2016.2634602), D.-H. Lee et al., IEEE/ASME T-MECH 22(2), 876–887, 2017 | 借鉴拇指-四指公共工作空间交集体积与特征尺度三次方 $`1/d^3`$ 无量纲对掌指数思想。 |
 | **03** | [A Metric for Comparing the Anthropomorphic Motion Capability of Artificial Hands](https://doi.org/10.1109/TRO.2012.2217675), T. Feix et al., IEEE T-RO 29(1), 82–93, 2013 | 借鉴手长归一化实现尺寸不变性，以及网格体素占据统计框架。 |
 | **04** | [The GRASP Taxonomy of Human Grasp Types](https://doi.org/10.1109/THMS.2015.2470657), T. Feix et al., IEEE THMS 46(1), 66–77, 2016 | 对应 Pad / Palm / Side 三类对掌模式（映射本任务的 `O1–O4` 指腹、`K10` 掌横纹与 `K1–K2` 侧捏）。 |
 | **05** | [The Anthropomorphic Hand Assessment Protocol (AHAP)](https://doi.org/10.1016/j.robot.2019.103259), I. Llop-Harillo et al., Robotics and Autonomous Systems 121, 103259, 2019 | 借鉴清晰离散三档评分（`0 / 0.5 / 1`）与健康人手基线归一化思想。 |
 | **06** | [RBO Hand 3: A Platform for Soft Dexterous Manipulation](https://doi.org/10.1109/TRO.2022.3156806), S. Puhlmann, J. Harris & O. Brock, IEEE T-RO 38(6), 3434–3449, 2022 | 佐证掌弓屈曲自由度是达成 `K5–K10` 与无名指/小指对掌的关键结构要素。 |
-| **07** | [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://doi.org/10.1109/iros61738.2026.11776350), M. Peticco & P. Agrawal, IEEE/RSJ IROS, 2026 | 直接沿用特征手长 $L_{\text{ref}} = \text{mxPr} + m_F$ 的 URDF 无量纲化公式与平移/旋转/缩放不变性校验思路。 |
+| **07** | [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://doi.org/10.1109/iros61738.2026.11776350), M. Peticco & P. Agrawal, IEEE/RSJ IROS, 2026 | 直接沿用特征手长 $`L_{\text{ref}} = \text{mxPr} + m_F`$ 的 URDF 无量纲化公式与平移/旋转/缩放不变性校验思路。 |
 | **08** | [A Benchmark of Dexterity for Anthropomorphic Robotic Hands (POMDAR)](https://doi.org/10.1109/LRA.2026.3735899), D. Liconti et al., IEEE RA-L 11(11), 13287–13294, 2026 | 借鉴**屏蔽手臂/手腕/掌托代偿、纯评手指运动能力**的隔离原则。 |
 | **09** | [Performance Metrics and Test Methods for Robotic Hands](https://www.nist.gov/publications/performance-metrics-and-test-methods-robotic-hands-draft), J. Falco, K. Van Wyk & E. Messina, NIST SP 1227 (Draft), 2018 | 界定本任务属于 **Unit 单元级纯运动学标准评测**，明确定义边界、依赖项与复现流程。 |
 | **10** | [50 Benchmarks for Anthropomorphic Hand Function-based Dexterity Classification and Kinematics-based Hand Design](https://doi.org/10.1109/IROS45743.2020.9340982), J. Zhou et al., IEEE/RSJ IROS, 9159–9165, 2020 | 将 11 项 Kapandji（0–10 分）正式编入国际 50 项灵巧手基准（HD-marks），并验证掌部折叠对达成 K5–K10 至关重要。 |
@@ -417,19 +417,19 @@ python kapandji_bench/report.py --mode collision_ik --with-score
 | **12** | [Embedding High-Resolution Touch Across Robotic Hands Enables Adaptive Human-Like Grasping (F-TAC Hand)](https://www.nature.com/articles/s42256-025-01053-3), Z. Zhao et al., Nature Machine Intelligence 7, 889–900, 2025 | 以全 10 点 Kapandji 与 33 种抓握验证高密度触觉集成不牺牲本体灵巧度，支持将 Kapandji 作为本体对掌能力的基准指标。 |
 | **13** | [A Lightweight Prosthetic Hand With 19-DOF Dexterity and Human-Level Functions](https://www.nature.com/articles/s41467-025-56352-5), H. Yang et al., Nature Communications 16, 955, 2025 | 将 Kapandji 对掌测试与 GRASP 抓握共同作为高自由度仿生灵巧手本体运动能力的标准验证项。 |
 | **14** | [Design and Implementation of an Anthropomorphic Robotic Hand With Key Kinematic Properties of the Human Hand (SX-Hand)](https://doi.org/10.1109/TRO.2026.3663977), D. Chu et al., IEEE T-RO 42, 1254–1274, 2026 | 该文于 2026 年发表于机器人领域期刊，专节比较 Kapandji 测试与可控指尖可达工作空间，为本任务的指标选择提供依据。 |
-| **标准** | [DIN 33402-2](https://www.dinmedia.de/en/standard/din-33402-2/324499732)（成人 50 百分位手部人体测量） | 提供四指相对长度与中指/手长比例基准（`FF/MF=0.92`, `RF/MF=0.94`, `LF/MF=0.78`, `MF/L_ref=0.53`），构成 10% 人手仿生分 `S_anthro`。 |
+| **标准** | [DIN 33402-2](https://www.dinmedia.de/en/standard/din-33402-2/324499732)（成人 50 百分位手部人体测量） | 提供四指相对长度与中指/手长比例基准（`FF/MF=0.92`, `RF/MF=0.94`, `LF/MF=0.78`, $`MF/L_{\text{ref}}=0.53`$），构成 10% 人手仿生分 $`S_{\text{anthro}}`$。 |
 
 <a id="readme-3-section12"></a>
 
 **参考资料与附录**
 
-- **详细评分规范设计稿**：docs/kapandji\_bench\_v1\_draft.md
+- **详细评分规范设计稿**：`docs/kapandji_bench_v1_draft.md`
 - **核心算法源码入口**：
 
-  - VS Code 入口　run\_eval.py（操作指南见 QUICKSTART\_VSCODE.md）
-  - 单个 URDF 评测　kapandji\_bench/evaluate\_urdf.py
-  - 双引擎可插拔碰撞层：kapandji\_bench/collision\_backend.py
-  - 四维防刷分审计与评分器：kapandji\_bench/audit\_and\_score.py
-  - 网格模型与靶标标定：kapandji\_bench/hand\_model.py
+  - VS Code 入口　`run_eval.py`（操作指南见 `QUICKSTART_VSCODE.md`）
+  - 单个 URDF 评测　`kapandji_bench/evaluate_urdf.py`
+  - 双引擎可插拔碰撞层：`kapandji_bench/collision_backend.py`
+  - 四维防刷分审计与评分器：`kapandji_bench/audit_and_score.py`
+  - 网格模型与靶标标定：`kapandji_bench/hand_model.py`
 
 [← DexDojo](../README.md) · [全部任务指南](../README.md#task-guides)
