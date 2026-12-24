@@ -134,10 +134,10 @@ Wuji Hand 2.2 (Cover) 的触觉数据使用指尖垫几何代理，仅用于几�
 | 指标 | 定义 | 含义 |
 | --- | --- | --- |
 | $`V_{\max}`$ | $`\max(N_s)\times\Delta^3`$ | 最大绝对平移工作空间 |
-| `T` | $`\operatorname{mean}_{K}\left[N_s\left(\Delta/L_{\text{ref}}\right)^3\right]`$ | 归一化平移能力 |
-| `R` | $`\operatorname{mean}_{K}\left[\text{每个初值下姿态桶数最多的至多 5 个球心格的平均姿态桶数}/228\right]`$ | 局部最优位置的重定向能力 |
-| `S` | $`\operatorname{median}(N_s)/\max(N_s)`$ | 有效初值间的空间稳定性 |
-| `J` | $`\operatorname{mean}_{K}\left[\left(\Delta/L_{\text{ref}}\right)^3\sum_v\left(B_{sv}/228\right)\right]`$ | 位置与姿态联合覆盖能力 |
+| `T` | $`\mathrm{mean}_{K}\left[N_s\left(\Delta/L_{\text{ref}}\right)^3\right]`$ | 归一化平移能力 |
+| `R` | $`\mathrm{mean}_{K}\left[\text{每个初值下姿态桶数最多的至多 5 个球心格的平均姿态桶数}/228\right]`$ | 局部最优位置的重定向能力 |
+| `S` | $`\mathrm{median}(N_s)/\max(N_s)`$ | 有效初值间的空间稳定性 |
+| `J` | $`\mathrm{mean}_{K}\left[\left(\Delta/L_{\text{ref}}\right)^3\sum_v\left(B_{sv}/228\right)\right]`$ | 位置与姿态联合覆盖能力 |
 
 其中，J 不等于 T × R。S 反映有效初值之间的工作空间差异，不代表初始抓持成功率。多指姿态桶定义及跨指型可比性仍需进一步核查。
 
