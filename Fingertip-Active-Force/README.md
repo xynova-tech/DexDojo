@@ -24,7 +24,7 @@
 
 ### Linux 原生工作站
 
-在 Linux x86\_64、带 NVIDIA GPU 的主机安装兼容驱动，并按 [NVIDIA Isaac Sim 6.1 工作站安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html)安装 Isaac Sim。原生安装通常位于 `~/isaacsim`，GUI 入口为 `isaac-sim.sh`；当前 runner 使用 `/isaac-sim` 下的 headless 入口。因此，启动测试前需将 runner 的 Isaac Sim 路径和 Kit 进程预检配置为本机实际安装方式。
+在 Linux x86_64、带 NVIDIA GPU 的主机安装兼容驱动，并按 [NVIDIA Isaac Sim 6.1 工作站安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html)安装 Isaac Sim。原生安装通常位于 `~/isaacsim`，GUI 入口为 `isaac-sim.sh`；当前 runner 使用 `/isaac-sim` 下的 headless 入口。因此，启动测试前需将 runner 的 Isaac Sim 路径和 Kit 进程预检配置为本机实际安装方式。
 
 ```bash
 # 解压已下载的 Isaac Sim standalone 包并完成安装配置
@@ -52,7 +52,7 @@ chmod +x scripts/run_*_isaac.sh
 
 ### Linux 容器
 
-在 Linux x86\_64、带 NVIDIA GPU 的主机安装兼容驱动和 NVIDIA Container Toolkit，参考 [NVIDIA Isaac Sim 6.1 容器安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_container.html)。容器内的 Isaac Sim 根目录为 `/isaac-sim`，`runheadless.sh` 和 `python.sh` 由 NVIDIA Isaac Sim 镜像提供。先在 Linux 主机克隆仓库：
+在 Linux x86_64、带 NVIDIA GPU 的主机安装兼容驱动和 NVIDIA Container Toolkit，参考 [NVIDIA Isaac Sim 6.1 容器安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_container.html)。容器内的 Isaac Sim 根目录为 `/isaac-sim`，`runheadless.sh` 和 `python.sh` 由 NVIDIA Isaac Sim 镜像提供。先在 Linux 主机克隆仓库：
 
 ```bash
 mkdir -p "$HOME/work"
