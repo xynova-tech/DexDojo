@@ -4,7 +4,12 @@
 
 <h2 align="center">灵巧手操作能力评测基准</h2>
 
-[官网主页](https://dexdojo.ai/) · [排行榜](#leaderboard) · [任务文档](#task-guides) · [快速开始](#quick-start)
+<p align="center">
+  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg" width="116" height="30" alt="官网主页"></a>
+  <a href="#leaderboard"><img src="assets/dexdojo/nav-leaderboard.svg" width="116" height="30" alt="排行榜"></a>
+  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg" width="116" height="30" alt="任务文档"></a>
+  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg" width="116" height="30" alt="快速开始"></a>
+</p>
 
 **DexDojo 是面向灵巧手开发者的公共评测基准。** 通过统一的评测任务、量化指标和可复现的评测流程，帮助开发者直观比较不同灵巧手的操作能力，了解各自的性能优势与局限，为灵巧手选型、设计优化和算法开发提供参考。
 
@@ -13,22 +18,22 @@
 <td width="25%" align="center" valign="top">
   <a href="Enveloping-Grasp/grasp.gif"><img src="Enveloping-Grasp/grasp.gif" width="220" alt="包络抓握"></a><br>
   <a href="Enveloping-Grasp/README.md"><strong>包络抓握</strong></a><br>
-  <a href="Enveloping-Grasp/grasp.gif">▶ Flex 2 | 包络抓握</a>
+  <a href="Enveloping-Grasp/">▶ Flex 2 | 包络抓握</a>
 </td>
 <td width="25%" align="center" valign="top">
   <a href="Spatial-Reachability/reach.gif"><img src="Spatial-Reachability/reach.gif" width="220" alt="空间可达"></a><br>
   <a href="Spatial-Reachability/README.md"><strong>空间可达</strong></a><br>
-  <a href="Spatial-Reachability/reach.gif">▶ Prima 1 | 掌内滚球（拇食）</a>
+  <a href="Spatial-Reachability/">▶ Prima 1 | 掌内滚球（拇食）</a>
 </td>
 <td width="25%" align="center" valign="top">
   <a href="Dexterous-Opposition/opposition.gif"><img src="Dexterous-Opposition/opposition.gif" width="220" alt="灵巧对指"></a><br>
   <a href="Dexterous-Opposition/README.md"><strong>灵巧对指</strong></a><br>
-  <a href="Dexterous-Opposition/opposition.gif">▶ Flex 2 | 灵巧对指（不含小臂）</a>
+  <a href="Dexterous-Opposition/">▶ Flex 2 | 灵巧对指（不含小臂）</a>
 </td>
 <td width="25%" align="center" valign="top">
   <a href="Fingertip-Active-Force/force.gif"><img src="Fingertip-Active-Force/force.gif" width="220" alt="指尖主动力"></a><br>
   <a href="Fingertip-Active-Force/README.md"><strong>指尖主动力</strong></a><br>
-  <a href="Fingertip-Active-Force/force.gif">▶ Prima 1 | 食指屈曲</a>
+  <a href="Fingertip-Active-Force/">▶ Prima 1 | 食指屈曲</a>
 </td>
 </tr>
 </table>
@@ -37,49 +42,10 @@
 
 ## 🏆 排行榜 · Leaderboards
 
-**Dexterous Hands**Policy Coming Soon
+<p><img src="assets/dexdojo/leaderboard-preview.svg" width="100%" alt="灵巧手综合榜排版示意"></p>
 
-**灵巧手综合榜***排版示意 · 非实测排名*
-
-包络抓握空间可达灵巧对指
-
-**示例 A**
-
-仿真
-
-真机
-
-**示例 B**
-
-仿真
-
-真机
-
-**示例 C**
-
-仿真
-
-真机
-
-**示例 D**
-
-仿真
-
-真机
-
-暂无数据
-
-**示例 E**
-
-仿真
-
-真机
-
-暂无数据
-
-色段表示三项核心任务的加权贡献。示例仅展示仿真与真机结果的排列方式，正式权重和总分尚未发布。
-
-查看分项数据
+<details>
+<summary><strong>查看分项数据</strong></summary>
 
 **分项基线 · 2026-12-18**
 
@@ -109,6 +75,8 @@
 | XHAND1 Pro-U | — | 4.5221% | — | 31.03 |
 
 — 表示该版本未列出数据。\* 表示四指核心赛道，其余对指分数来自五指主赛道。
+
+</details>
 
 **结果示例与计分说明**
 
@@ -232,7 +200,12 @@ python kapandji_bench/evaluate_urdf.py --urdf path/to/hand.urdf --backend newton
 ├── README.md
 ├── LICENSE
 ├── assets/dexdojo/
-│   └── dexdojo-logo.svg
+│   ├── dexdojo-logo.svg
+│   ├── leaderboard-preview.svg
+│   ├── nav-home.svg
+│   ├── nav-leaderboard.svg
+│   ├── nav-quick-start.svg
+│   └── nav-task-guides.svg
 ├── Enveloping-Grasp/
 │   ├── README.md
 │   └── grasp.gif
