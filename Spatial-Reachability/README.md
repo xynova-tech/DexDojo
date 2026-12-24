@@ -2,13 +2,13 @@
 
 # 空间可达 · Spatial Reachability
 
-**Task 2** · 灵巧手硬件空间可达性评测 · [▶ 演示视频](reach-prima-1-thumb-index.mp4)
+**Task 2** · 灵巧手硬件空间可达性评测 · [▶ 演示 GIF](reach.gif)
 
 用不同手指组合在掌内滚动标准球，测量灵巧手的可达空间。评测基于 KaRMA 方法和 Isaac Sim，分别计算运动学、准静态物理和触觉可达性。
 
 [快速开始](#readme-2-run) · [数据结果](#readme-2-baseline) · [任务说明](#readme-2-score) · [代码使用说明](#readme-2-code) · [参考文献](#readme-2-refs)
 
-[![空间可达](spatial-reachability.webp)](reach-prima-1-thumb-index.mp4)
+[![空间可达](reach.gif)](reach.gif)
 
 <a id="readme-2-run"></a>
 
