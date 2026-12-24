@@ -136,26 +136,26 @@ python -B scripts/score_palm.py --inputs examples/score_inputs.csv --out ../scor
 | 量 | 定义 | 用途 |
 | --- | --- | --- |
 | 原始球面覆盖 C3 | 60 帧接触格次总数 ÷ (60 × 32,768) | `c` 或 `results.csv` 的 `C`，表示平均球面占比 |
-| 计分接触项 C | $C=\min(1,4\pi r^2 C_3/A_{\rm palm})$ | `c_score`，用全手平均接触面积除以中性位掌部碰撞几何的投影并集面积，逐次限幅 |
+| 计分接触项 C | $`C=\min(1,4\pi r^2 C_3/A_{\rm palm})`$ | `c_score`，用全手平均接触面积除以中性位掌部碰撞几何的投影并集面积，逐次限幅 |
 | 几何触觉覆盖 P | 同一接触斑中命中对应连杆感应区域的格次 ÷ 全部接触格次 | `p`，接触无感应区的连杆也计入分母 |
 
-$r$ 为球外半径。C 和 P 均为 0 至 1 的无量纲比例。成功点的单次质量分为 $100(0.6C+0.4P)$。
+$`r`$ 为球外半径。C 和 P 均为 0 至 1 的无量纲比例。成功点的单次质量分为 $`100(0.6C+0.4P)`$。
 
 <a id="readme-1-formula"></a>
 
 #### 五档正式评分
 
-每个球径 $i$ 只看 **C0、P1、P2、P3、P4、P5**。令 $R_i=n_i/6$，其中 $n_i$ 为主测通过点数。对该档通过点分别取计分接触项和几何触觉覆盖的算术平均，得到 $\overline C_i$ 和 $\overline P_i$。
+每个球径 $`i`$ 只看 **C0、P1、P2、P3、P4、P5**。令 $`R_i=n_i/6`$，其中 $`n_i`$ 为主测通过点数。对该档通过点分别取计分接触项和几何触觉覆盖的算术平均，得到 $`\overline C_i`$ 和 $`\overline P_i`$。
 
-$$
+```math
 S_{\mathrm{final}}=\frac{100}{5}\sum_{i=1}^{5}
 R_i\left(0.6\overline C_i+0.4\overline P_i\right)
-$$
+```
 
 - **整档失败**时，成功点均值留空，该档贡献为零。
 - **部分通过示例**。若 2 个点通过、平均 C 为 0.30、平均 P 为 0.50 时，该档得分为 12.6667，对五档总分贡献 2.5333 分。
 - **缺测**时，某档六个主测点的结果不完整，则该档不评分。五档主测结果不完整，则不计算最终分。若整只手未提供触觉布局，保留成功率和有效 C，P 与综合分留空。
-- **评分文件** `hands.csv` 和 `all_points_five_sizes.csv` 中的有效 C 为五档 $R_i\overline C_i$ 的均值，有效 P 同理。综合分可直接用 $60\times\text{有效 C}+40\times\text{有效 P}$ 核对。两项已经包含成功率。
+- **评分文件** `hands.csv` 和 `all_points_five_sizes.csv` 中的有效 C 为五档 $`R_i\overline C_i`$ 的均值，有效 P 同理。综合分可直接用 $`60\times\text{有效 C}+40\times\text{有效 P}`$ 核对。两项已经包含成功率。
 - **组合覆盖**按手型和球径去重。六点中任一点通过即算主测覆盖。加入 S65 后另算并集覆盖。S65 的通过、失败或缺测均不改变正式评分。
 
 ### 评测方法与配置
@@ -189,7 +189,7 @@ $$
 
 #### 掌心和起点
 
-以抓取面外法向为 X 轴，手指向上为 Z 轴，Y 轴由 Z 与 X 的叉积确定。在掌面 YZ 投影中，取非对掌指根的平均位置 M 和掌根稳定截面的中点 W。两点的中点确定掌心平面位置，沿 −X 射线与掌部碰撞表面的最外侧交点确定 **C0**。令 $L=\lVert M-W\rVert/2$，其他起点以 C0 为原点按 L 缩放。
+以抓取面外法向为 X 轴，手指向上为 Z 轴，Y 轴由 Z 与 X 的叉积确定。在掌面 YZ 投影中，取非对掌指根的平均位置 M 和掌根稳定截面的中点 W。两点的中点确定掌心平面位置，沿 −X 射线与掌部碰撞表面的最外侧交点确定 **C0**。令 $`L=\lVert M-W\rVert/2`$，其他起点以 C0 为原点按 L 缩放。
 
 | 点位 | Y/L | Z/L | 含义 |
 | --- | --- | --- | --- |
@@ -230,7 +230,7 @@ $$
 | primary.py `grasp_coverage/reporting/primary.py` | 正式五档球径、主测点位、补测与缺测处理、五档汇总 |
 | policies.py `grasp_coverage/policies.py` 与 catalog.json `grasp_coverage/profiles/catalog.json` | 自动模式的配置匹配和已标定工况 |
 | Arc Four `examples/arc_four/hand.yaml` 与 接入模板 `inputs/hands/hand.yaml` | 随包四指样机的 URDF、触觉单元和自备模型描述示例 |
-| score\_status.csv `examples/score_status.csv` 与 score\_inputs.csv `examples/score_inputs.csv` | 420 条判定和 149 条成功动作的面积、格次与证据哈希，仅供离线复算 |
+| `score_status.csv` `examples/score_status.csv` 与 `score_inputs.csv` `examples/score_inputs.csv` | 420 条判定和 149 条成功动作的面积、格次与证据哈希，仅供离线复算 |
 | `Grasp_Coverage_Assets` 2.4 | 12 款手的模型描述、网格和触觉资源，`suite.json` 指定评测集合，`physical.json` 与 `required.json` 用于输入核验 |
 
 **资产准备**。标准批次需另行准备受限或未确认分发权限的输入，包括 BrainCo 的 `brainco-description`、Prima 1 的 `surface_reference.json` 和 Sharpa Wave（W01） 点阵目录。配套资源包的 `README.md` 列出来源与版本。仅运行随包样机或离线复算时无需这些外部模型。
