@@ -2,13 +2,13 @@
 
 # 灵巧对指 · Dexterous Opposition
 
-**Task 3** · [▶ 演示视频](assets/dexdojo/kapandji-flex-2.mp4)
+**Task 3** · [▶ 演示视频](kapandji-flex-2.mp4)
 
 Dexterous Opposition 基于 URDF 离线评测多指拟人灵巧手的物理对掌能力和静态运动学可达性。这项评测属于 DexDojo 四层评测体系的本体层。
 
 [快速开始](#readme-3-section8) · [数据结果](#readme-3-baseline) · [任务说明](#readme-3-score) · [代码使用说明](#readme-3-code) · [参考文献](#readme-3-refs)
 
-[![灵巧对指](assets/dexdojo/dexterous-opposition.webp)](assets/dexdojo/kapandji-flex-2.mp4)
+[![灵巧对指](dexterous-opposition.webp)](kapandji-flex-2.mp4)
 
 <a id="readme-3-section8"></a>
 
