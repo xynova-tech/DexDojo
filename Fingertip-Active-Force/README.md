@@ -2,13 +2,13 @@
 
 # 指尖主动力 · Fingertip Active Force
 
-**Task 4** · [▶ 演示视频](force-prima-1-index-flexion.mp4)
+**Task 4** · [▶ 演示 GIF](force.gif)
 
 在 Isaac Sim / PhysX 中，对指定手指沿目标运动方向施加主动关节力矩，测量指尖接触球体时传递给球体的力。
 
 [快速开始](#readme-4-setup) · [数据结果](#readme-4-outputs) · [任务说明](#readme-4-metrics) · [代码使用说明](#readme-4-code) · [参考文献](#readme-4-refs)
 
-[![指尖主动力](fingertip-active-force.webp)](force-prima-1-index-flexion.mp4)
+[![指尖主动力](force.gif)](force.gif)
 
 <a id="readme-4-setup"></a>
 
