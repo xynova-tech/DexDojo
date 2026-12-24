@@ -42,43 +42,176 @@
 
 ## 🏆 排行榜 · Leaderboards
 
-<p><img src="assets/dexdojo/leaderboard-preview.svg" width="100%" alt="灵巧手综合榜排版示意"></p>
-
+<table width="100%">
+<tr>
+<td>
+<img src="assets/dexdojo/leaderboard-preview.svg" width="100%" alt="灵巧手综合榜排版示意">
+<hr>
 <details>
 <summary><strong>查看分项数据</strong></summary>
-
-**分项基线 · 2026-12-18**
-
-按手型名称排列。包络抓握列出五档综合分与平均 C，空间可达列出共同 J，灵巧对指采用 Newton 总分。各列使用不同的计分规则，不能直接相加。
-
-| 手型 | 抓握综合分 | 平均 C | 共同 J | 对指总分 |
-| --- | --- | --- | --- | --- |
-| AgiBot OmniHand O10 | — | — | — | 18.51 |
-| Allegro Hand | 6.3501 | 8.9589% | — | 76.67 \* |
-| BrainCo Revo 2 | — | 9.1801% | — | 13.82 |
-| BrainCo Revo 3 | — | — | — | 68.54 |
-| Flex 2 | 3.6239 | 8.3081% | — | 59.07 |
-| Inspire RH56 | — | — | — | 15.29 |
-| LEAP Hand | — | — | — | 80.01 \* |
-| Linker Hand L20 | — | 2.4985% | — | 56.72 |
-| ORCA Hand | 2.1999 | 11.9664% | — | — |
-| ORCA Hand (v1) | — | — | — | 38.64 |
-| ORCA Hand (v2) | — | — | — | 56.09 |
-| Prima 1 | 10.0344 | 11.4385% | 0.002161161 | 73.37 |
-| PSYONIC Ability Hand | 2.4174 | 6.2423% | — | 14.11 |
-| Shadow Dexterous Hand | 5.0139 | 10.2572% | — | 60.89 |
-| Sharpa Wave | 8.8224 | 9.1659% | — | 82.16 |
-| Sharpa Wave (W01) | — | — | 0.001717062 | — |
-| Unitree Dex5-1 | — | 8.0794% | — | 55.39 |
-| Wuji Hand 2.2 | — | 15.1772% | — | 72.87 |
-| Wuji Hand 2.2 (Cover) | — | — | 0.004872277 | — |
-| XHAND1 Pro-U | — | 4.5221% | — | 31.03 |
-
-— 表示该版本未列出数据。\* 表示四指核心赛道，其余对指分数来自五指主赛道。
-
+<p><strong>分项基线 · 2026-12-18</strong></p>
+<p>按手型名称排列。包络抓握列出五档综合分与平均 C，空间可达列出共同 J，灵巧对指采用 Newton 总分。各列使用不同的计分规则，不能直接相加。</p>
+<table width="100%">
+<thead>
+<tr>
+<th align="left">手型</th>
+<th align="right">抓握综合分</th>
+<th align="right">平均 C</th>
+<th align="right">共同 J</th>
+<th align="right">对指总分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">AgiBot OmniHand O10</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">18.51</td>
+</tr>
+<tr>
+<td align="left">Allegro Hand</td>
+<td align="right">6.3501</td>
+<td align="right">8.9589%</td>
+<td align="right">—</td>
+<td align="right">76.67 *</td>
+</tr>
+<tr>
+<td align="left">BrainCo Revo 2</td>
+<td align="right">—</td>
+<td align="right">9.1801%</td>
+<td align="right">—</td>
+<td align="right">13.82</td>
+</tr>
+<tr>
+<td align="left">BrainCo Revo 3</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">68.54</td>
+</tr>
+<tr>
+<td align="left">Flex 2</td>
+<td align="right">3.6239</td>
+<td align="right">8.3081%</td>
+<td align="right">—</td>
+<td align="right">59.07</td>
+</tr>
+<tr>
+<td align="left">Inspire RH56</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">15.29</td>
+</tr>
+<tr>
+<td align="left">LEAP Hand</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">80.01 *</td>
+</tr>
+<tr>
+<td align="left">Linker Hand L20</td>
+<td align="right">—</td>
+<td align="right">2.4985%</td>
+<td align="right">—</td>
+<td align="right">56.72</td>
+</tr>
+<tr>
+<td align="left">ORCA Hand</td>
+<td align="right">2.1999</td>
+<td align="right">11.9664%</td>
+<td align="right">—</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td align="left">ORCA Hand (v1)</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">38.64</td>
+</tr>
+<tr>
+<td align="left">ORCA Hand (v2)</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">56.09</td>
+</tr>
+<tr>
+<td align="left">Prima 1</td>
+<td align="right">10.0344</td>
+<td align="right">11.4385%</td>
+<td align="right">0.002161161</td>
+<td align="right">73.37</td>
+</tr>
+<tr>
+<td align="left">PSYONIC Ability Hand</td>
+<td align="right">2.4174</td>
+<td align="right">6.2423%</td>
+<td align="right">—</td>
+<td align="right">14.11</td>
+</tr>
+<tr>
+<td align="left">Shadow Dexterous Hand</td>
+<td align="right">5.0139</td>
+<td align="right">10.2572%</td>
+<td align="right">—</td>
+<td align="right">60.89</td>
+</tr>
+<tr>
+<td align="left">Sharpa Wave</td>
+<td align="right">8.8224</td>
+<td align="right">9.1659%</td>
+<td align="right">—</td>
+<td align="right">82.16</td>
+</tr>
+<tr>
+<td align="left">Sharpa Wave (W01)</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">0.001717062</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td align="left">Unitree Dex5-1</td>
+<td align="right">—</td>
+<td align="right">8.0794%</td>
+<td align="right">—</td>
+<td align="right">55.39</td>
+</tr>
+<tr>
+<td align="left">Wuji Hand 2.2</td>
+<td align="right">—</td>
+<td align="right">15.1772%</td>
+<td align="right">—</td>
+<td align="right">72.87</td>
+</tr>
+<tr>
+<td align="left">Wuji Hand 2.2 (Cover)</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">0.004872277</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td align="left">XHAND1 Pro-U</td>
+<td align="right">—</td>
+<td align="right">4.5221%</td>
+<td align="right">—</td>
+<td align="right">31.03</td>
+</tr>
+</tbody>
+</table>
+<p>— 表示该版本未列出数据。* 表示四指核心赛道，其余对指分数来自五指主赛道。</p>
 </details>
+</td>
+</tr>
+</table>
 
-**结果示例与计分说明**
+<details open>
+<summary><strong>结果示例与计分说明</strong></summary>
 
 前三行列出 Prima 1 的基线结果，最后一行列出指尖主动力的输出字段。比较手型前，先核对任务版本、参与手指、球径和控制配置。各任务的指标单位和计分规则不同，结果不能直接相加。
 
@@ -96,6 +229,8 @@
 **跨手型比较**　比较包络抓握结果时，尽量保持球径、放置点和控制配置一致，并记录调整过的参数。比较四指手与五指手的空间可达性时，优先采用共同指型分。
 
 如需复核结果，请保留模型、配置、软件版本和原始输出。各子任务指南列出了对应的指标定义与核对方法。
+
+</details>
 
 <a id="updates"></a>
 
