@@ -8,7 +8,7 @@
 
 [快速开始](#readme-4-setup) · [数据结果](#readme-4-outputs) · [任务说明](#readme-4-metrics) · [代码使用说明](#readme-4-code) · [参考文献](#readme-4-refs)
 
-[![指尖主动力](force.gif)](force.gif)
+[![指尖主动力](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225)](force.gif)
 
 <a id="readme-4-setup"></a>
 
