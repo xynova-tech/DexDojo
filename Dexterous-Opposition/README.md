@@ -8,7 +8,7 @@ Dexterous Opposition 基于 URDF 离线评测多指拟人灵巧手的物理对�
 
 [快速开始](#readme-3-section8) · [数据结果](#readme-3-baseline) · [任务说明](#readme-3-score) · [代码使用说明](#readme-3-code) · [参考文献](#readme-3-refs)
 
-[![灵巧对指](opposition.gif)](opposition.gif)
+[![灵巧对指](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Dexterous-Opposition/opposition.gif?v=20261225)](opposition.gif)
 
 <a id="readme-3-section8"></a>
 
