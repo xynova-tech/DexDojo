@@ -16,22 +16,22 @@
 <table width="100%">
 <tr>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><img src="Enveloping-Grasp/grasp.gif?v=20261225" width="170" alt="包络抓握"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif?v=20261225" width="170" alt="包络抓握"></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><strong>包络抓握</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">▶ Flex 2 | 包络抓握</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><img src="Spatial-Reachability/reach.gif?v=20261225" width="170" alt="空间可达"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225" width="170" alt="空间可达"></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><strong>空间可达</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">▶ Prima 1 | 掌内滚球（拇食）</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition"><img src="Dexterous-Opposition/opposition.gif?v=20261225" width="170" alt="灵巧对指"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Dexterous-Opposition/opposition.gif?v=20261225" width="170" alt="灵巧对指"></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition"><strong>灵巧对指</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Dexterous-Opposition">▶ Flex 2 | 灵巧对指（不含小臂）</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><img src="Fingertip-Active-Force/force.gif?v=20261225" width="170" alt="指尖主动力"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225" width="170" alt="指尖主动力"></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><strong>指尖主动力</strong></a><br>
   <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">▶ Prima 1 | 食指屈曲</a>
 </td>
