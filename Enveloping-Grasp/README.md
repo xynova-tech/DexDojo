@@ -8,7 +8,7 @@
 
 [快速开始](#readme-1-run) · [数据结果](#baseline) · [任务说明](#readme-1-score) · [代码使用说明](#readme-1-code) · [参考文献](#readme-1-refs)
 
-[![包络抓握](grasp.gif)](grasp.gif)
+[![包络抓握](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif?v=20261225)](grasp.gif)
 
 <a id="readme-1-run"></a>
 
