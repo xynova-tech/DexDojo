@@ -8,7 +8,7 @@
 
 [快速开始](#readme-2-run) · [数据结果](#readme-2-baseline) · [任务说明](#readme-2-score) · [代码使用说明](#readme-2-code) · [参考文献](#readme-2-refs)
 
-[![空间可达](reach.gif)](reach.gif)
+[![空间可达](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225)](reach.gif)
 
 <a id="readme-2-run"></a>
 
