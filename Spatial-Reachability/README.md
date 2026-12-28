@@ -1,30 +1,30 @@
-[← DexDojo](../README.md) · [全部任务指南](../README.md#task-guides)
+[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
 
-# 空间可达 · Spatial Reachability
+# Spatial Reachability
 
-**Task 2** · [▶ 演示 GIF](reach.gif)
+**Task 2** · [▶ Demo](reach.gif)
 
-基于 KaRMA 与 Isaac Sim，使用不同手指组合在手内滚动标准球体，评估灵巧手硬件的运动学可达性、静态支撑与触觉覆盖能力。
+Spatial Reachability uses KaRMA and Isaac Sim to assess kinematic reachability, static support and tactile coverage as different finger combinations roll a sphere within the hand.
 
-[快速开始](#readme-2-run) · [数据结果](#readme-2-baseline) · [任务说明](#readme-2-score) · [代码使用说明](#readme-2-code) · [参考文献](#readme-2-refs)
+[Quick Start](#readme-2-run) · [Results](#readme-2-baseline) · [Task Description](#readme-2-score) · [Code Usage](#readme-2-code) · [References](#readme-2-refs)
 
-[![空间可达](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225)](reach.gif)
+[![Spatial Reachability](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225)](reach.gif)
 
 <a id="readme-2-run"></a>
 
-## 快速开始
+## Quick Start
 
-先用 Prima 1 右手做一次拇指与食指滚球测试，检查模型加载、运动学求解和碰撞检测。首次试跑只需 CPU，无需启动 Isaac Sim，结果不计入正式评分。
+Run a short thumb–index rolling test with the Prima 1 right hand to check model loading, kinematics and collision detection. This CPU-only test runs without Isaac Sim and does not contribute to the official score.
 
 <a id="readme-2-section1"></a>
 
-### 1. 准备环境
+### 1. Prepare the environment
 
-在 Linux 的 Bash 终端中进入项目根目录。获取源码后，按 `environment.yml` 和 `pyproject.toml` 配置依赖。运动学搜索、准静态受力计算和触觉覆盖评测使用项目的 Python 环境。静态支撑仿真使用 Isaac Sim 自带的 Python 解释器。
+Open a Bash terminal on Linux and change to the project root. Use `environment.yml` and `pyproject.toml` to check dependencies. Run kinematics, quasi-static force calculations and tactile coverage tests in the project’s Python environment. Use the Python interpreter bundled with Isaac Sim for static support simulations.
 
-### 2. 安装并检查项目
+### 2. Install and verify the project
 
-推荐使用 Conda。
+Conda is recommended.
 
 ```bash
 conda env create -f environment.yml
@@ -32,7 +32,7 @@ conda activate karma-hand-metric
 python -m pip install -e .
 ```
 
-使用 Python 虚拟环境安装（可选）
+Alternative installation with a Python virtual environment
 
 ```bash
 python3.10 -m venv .venv
@@ -41,7 +41,7 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-选择一种方式安装后，检查依赖和命令行入口。在同一终端设置线程数，避免多个搜索进程重复占用 CPU 线程。
+After installing with either method, check the dependencies and command-line tools. Set the thread limits in the same terminal to avoid CPU oversubscription during parallel searches.
 
 ```bash
 python -m pip check
@@ -52,9 +52,9 @@ export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 ```
 
-### 3. 准备模型与配置文件
+### 3. Prepare the model and configuration
 
-单独准备厂商提供的 URDF 和网格文件。示例使用 `robots/metric_profiles/prima1.yaml`，模型目录与项目根目录并列。检查以下路径，其他资产要求见 `robots/metric_profiles/README.md`。
+Obtain the manufacturer’s URDF and meshes separately. This example uses `robots/metric_profiles/prima1.yaml` and expects the model directory alongside the project root. Check the paths below. See `robots/metric_profiles/README.md` for asset requirements.
 
 ```bash
 ls robots/metric_profiles/prima1.yaml
@@ -62,9 +62,9 @@ ls ../xynova_hand_prima1_description/urdf/xynova_prima1_right.urdf
 ls ../xynova_hand_prima1_description/meshes/
 ```
 
-### 4. 运行拇指与食指滚球测试
+### 4. Run the thumb–index rolling test
 
-本次试跑使用 1 个初值，最多搜索 50 个球心格，跳过重力和触觉计算。
+Use one initial state and search up to 50 sphere-center cells. Skip gravity and tactile calculations for this test.
 
 ```bash
 python -m karma.hand_metrics \
@@ -78,23 +78,23 @@ python -m karma.hand_metrics \
   --out workspace/prima1-smoke/metrics.json
 ```
 
-### 5. 检查输出
+### 5. Check the output
 
 ```bash
 python -m json.tool workspace/prima1-smoke/metrics.json
 ```
 
-检查 `model`、`protocol` 和 `grasps` 字段。只使用一个初值时，可能找不到可行抓姿，也可能达到搜索上限。检查输出后，按[正式运动学评测](#readme-2-kinematics)运行完整测试。
+Inspect `model`, `protocol` and `grasps`. With a single initial state, the search may find no feasible grasp or reach the cell limit. After checking the output, proceed to the [full kinematic evaluation](#readme-2-kinematics).
 
 <a id="readme-2-baseline"></a>
 
-## 数据结果
+## Results
 
-### 空间可达评测基线
+### Spatial Reachability Baselines
 
-下表列出截至 2026 年 12 月 23 日的右手模型评测结果。Task 2 得分仅反映空间可达表现，满分 100 分。各分项权重和计算方法见[任务说明](#readme-2-score)。
+The table shows right-hand model results as of December 23, 2026. The Task 2 score measures spatial reachability on a 100-point scale. See [Task Description](#readme-2-score) for weights and formulas.
 
-| 右手型号 | 可达性 A | 可达质量 Q | 仿真静力学 G | 拇食触觉 H | Task 2 得分 |
+| Right-hand model | Reachability A | Reachability quality Q | Simulated statics G | Thumb–index tactile coverage H | Task 2 score |
 | --- | --- | --- | --- | --- | --- |
 | Wuji Hand 2.2 (Cover) | 100.00 | 94.26 | 100.00 | 81.42 | **96.31** |
 | Prima 1 Plus | 81.50 | 87.55 | 88.45 | 92.17 | **85.20** |
@@ -105,25 +105,25 @@ python -m json.tool workspace/prima1-smoke/metrics.json
 | Allegro Hand (ROS) | 80.60 | 90.46 | 0† | 0† | **67.64** |
 | BrainCo Revo 3 | 50.64 | 91.90 | 53.95 | 0† | **59.11** |
 | Shadow Dexterous Hand (E Motor) | 56.65 | 74.62 | 0† | 0† | **51.07** |
-| XHAND1 (12 轴) | 50.31 | 55.49 | 54.47 | 0† | **47.35** |
+| XHAND1 (12-axis) | 50.31 | 55.49 | 54.47 | 0† | **47.35** |
 | Flex 2 | 45.49 | 64.73 | 30.22 | 0† | **45.57** |
 | LinkerHand O20 | 46.37 | 55.89 | 42.99‡ | 0† | **44.44‡** |
 | ORCA Hand (v1) | 42.05 | 66.73 | 14.40‡ | 0† | **42.98‡** |
 | Unitree Dex5-1 | 20.17 | 78.19 | 3.85‡ | 0† | **35.08‡** |
-| XHANDLite (11 轴) | 39.26 | 36.60 | 40.25 | 0† | **34.58** |
+| XHANDLite (11-axis) | 39.26 | 36.60 | 40.25 | 0† | **34.58** |
 | AgiBot OmniHand O10 | 34.94 | 31.35 | 28.94 | 0† | **29.70** |
 | PSYONIC Ability Hand | 32.66 | 27.15 | 19.36 | 22.51 | **28.55** |
 | BrainCo Revo 2 | 29.14 | 27.15 | 15.58 | 0† | **24.24** |
 
-† 表示该项缺测，计分时按 0 处理。‡ 表示静态支撑仍有待验证格，表中列出已验证下界。得分区间见下方静态支撑评测结果。
+† Missing measurements count as zero. ‡ Some static support cells are pending verification. The table shows verified lower bounds. See the static support results below for score ranges.
 
-运动学评测结果 · 各指型的 J 值
+Kinematic results by finger combination
 
-各列显示 J × 10³。J 衡量可达空间内的姿态覆盖，数值越大，联合可达空间越大。全握使用该型号的全部手指。— 表示指型不适用。
+Values are J × 10³. J measures orientation coverage across reachable positions. Higher values indicate a larger joint position–orientation workspace. Full grasp uses all fingers on the model. A dash (—) marks an inapplicable combination.
 
-每个适用指型默认使用 160 个初值。Prima 1 和 Prima 1 Plus 的五指全握使用 2,944 个初值，Unitree Dex5-1 的五指全握使用 416 个初值。BrainCo Revo 3 采用 160 个初值的结果。
+The default search uses 160 initial states per applicable combination. The five-finger grasp uses 2,944 initial states for Prima 1 and Prima 1 Plus and 416 for Unitree Dex5-1. BrainCo Revo 3 uses the 160-state results.
 
-| 右手型号 | 拇食 | 拇中 | 拇无名 | 拇小 | 拇食中 | 全握 |
+| Right-hand model | Thumb–index | Thumb–middle | Thumb–ring | Thumb–little | Thumb–index–middle | Full grasp |
 | --- | --- | --- | --- | --- | --- | --- |
 | Wuji Hand 2.2 (Cover) | 8.0283 | 6.2142 | 5.8507 | 3.4174 | 2.5911 | 0.0950 |
 | Prima 1 Plus | 4.5084 | 2.1679 | 2.1913 | 4.5485 | 1.2445 | 0.2216 |
@@ -134,21 +134,22 @@ python -m json.tool workspace/prima1-smoke/metrics.json
 | Allegro Hand (ROS) | 3.3291 | 3.9620 | 3.0828 | — | 1.7066 | 0.2502 |
 | BrainCo Revo 3 | 2.5902 | 0.1221 | 0.2268 | 2.8105 | 0.5689 | 0.0533 |
 | Shadow Dexterous Hand (E Motor) | 1.3475 | 0.9684 | 0.5251 | 2.5804 | 0.0755 | 0.0097 |
-| XHAND1 (12 轴) | 1.0976 | 0.5496 | 0.4312 | 0.2322 | 0.0697 | 0.0034 |
+| XHAND1 (12-axis) | 1.0976 | 0.5496 | 0.4312 | 0.2322 | 0.0697 | 0.0034 |
 | Flex 2 | 0.9436 | 0.3942 | 0.2556 | 0.9571 | 0.0842 | 0.0079 |
 | LinkerHand O20 | 1.0362 | 0.0347 | 0.3733 | 0.4487 | 0.1047 | 0.0157 |
 | ORCA Hand (v1) | 0.4224 | 0.4768 | 0.8774 | 0.6030 | 0.0439 | 0.0013 |
 | Unitree Dex5-1 | 0.3999 | 0.0952 | 0.1107 | 0.0619 | 0.0645 | 0.0035 |
-| XHANDLite (11 轴) | 0.1950 | 0.2105 | 0.1398 | 0.0614 | 0.0201 | 0.0022 |
+| XHANDLite (11-axis) | 0.1950 | 0.2105 | 0.1398 | 0.0614 | 0.0201 | 0.0022 |
 | AgiBot OmniHand O10 | 0.1641 | 0.0803 | 0.0551 | 0.0723 | 0.0006 | 0.0002 |
 | PSYONIC Ability Hand | 0.0928 | 0.0702 | 0.0544 | 0.0264 | 0.0002 | 0.0002 |
 | BrainCo Revo 2 | 0.0656 | 0.0638 | 0.0426 | 0.0202 | 0.0012 | 0.0003 |
 
-静态支撑评测结果 · Isaac Sim
 
-拇指与食指夹持直径 30 mm、质量 15 g 的球体。每格的三个初始偏移均通过时，才计入通过格数。覆盖率下界为已通过格数占最佳初值可达格数的比例。下表仅列出有静态支撑结果的参评模型。
+Static support results in Isaac Sim
 
-| 右手型号 | 通过格数 / 可达格数 | 待验证格数 | 覆盖率下界 | $`T_{g,\text{sim}}`$ | 静力学 G |
+The thumb and index finger hold a 30 mm, 15 g sphere. A cell passes only if all three initial offsets pass. The lower bound on coverage is the fraction of cells reachable from the best initial state that have passed verification. Only scored models with static support results are shown.
+
+| Right-hand model | Passed / reachable cells | Pending cells | Coverage lower bound | $`T_{g,\text{sim}}`$ | Statics G |
 | --- | --- | --- | --- | --- | --- |
 | Wuji Hand 2.2 (Cover) | 1,681 / 3,565 | 0 | 47.15% | 0.06916067 | 100.00 |
 | Prima 1 Plus | 1,364 / 2,785 | 0 | 48.98% | 0.05411213 | 88.45 |
@@ -157,30 +158,31 @@ python -m json.tool workspace/prima1-smoke/metrics.json
 | Sharpa Wave (W01) | 911 / 2,806 | 0 | 32.47% | 0.02945458 | 65.26 |
 | Allegro Hand (Drake) | 1,159 / 3,701 | 0 | 31.32% | 0.02272726 | 57.32 |
 | BrainCo Revo 3 | 540 / 1,267 | 0 | 42.62% | 0.02013046 | 53.95 |
-| XHAND1 (12 轴) | 660 / 1,316 | 0 | 50.15% | 0.02051629 | 54.47 |
+| XHAND1 (12-axis) | 660 / 1,316 | 0 | 50.15% | 0.02051629 | 54.47 |
 | Flex 2 | 118 / 803 | 0 | 14.69% | 0.00631816 | 30.22 |
 | LinkerHand O20 | 339 / 1,280 | 46 | 26.48% | 0.01278052 | 42.99‡ |
 | ORCA Hand (v1) | 32 / 454 | 200 | 7.05% | 0.00143373 | 14.40‡ |
 | Unitree Dex5-1 | 3 / 346 | 68 | 0.87% | 0.00010249 | 3.85‡ |
-| XHANDLite (11 轴) | 255 / 552 | 0 | 46.20% | 0.01120450 | 40.25 |
+| XHANDLite (11-axis) | 255 / 552 | 0 | 46.20% | 0.01120450 | 40.25 |
 | AgiBot OmniHand O10 | 110 / 438 | 0 | 25.11% | 0.00579259 | 28.94 |
 | PSYONIC Ability Hand | 50 / 412 | 0 | 12.14% | 0.00259282 | 19.36 |
 | BrainCo Revo 2 | 25 / 225 | 0 | 11.11% | 0.00167927 | 15.58 |
 
-下界仅计入已通过的格。上界假设所有待验证格均通过。
+The lower bound counts only verified passes. The upper bound assumes that every pending cell passes.
 
-| 右手型号 | Task 2 得分区间 |
+| Right-hand model | Task 2 score range |
 | --- | --- |
 | LEAP Hand (V1) | 81.97–85.74 |
 | LinkerHand O20 | 44.44–44.72 |
 | ORCA Hand (v1) | 42.98–45.41 |
 | Unitree Dex5-1 | 35.08–36.57 |
 
-触觉覆盖评测结果 · 拇指与食指
 
-$`T_{\text{touch}}`$ 表示有触觉覆盖的归一化球心空间，$`U_2`$ 表示双指触觉表面利用率。下表仅列出有拇食触觉结果的参评模型。
+Thumb–index tactile coverage results
 
-| 右手型号 | $`T_{\text{touch}}`$ | $`U_2`$ | 拇食触觉 H |
+$`T_{\text{touch}}`$ measures the normalized volume of sphere-center positions with tactile coverage. $`U_2`$ measures tactile surface utilization across the two fingers. Only scored models with thumb–index tactile results are shown.
+
+| Right-hand model | $`T_{\text{touch}}`$ | $`U_2`$ | Thumb–index tactile coverage H |
 | --- | --- | --- | --- |
 | Wuji Hand 2.2 (Cover) | 0.049124 | 52.52% | 81.42 |
 | Prima 1 Plus | 0.087555 | 76.21% | 92.17 |
@@ -190,296 +192,283 @@ $`T_{\text{touch}}`$ 表示有触觉覆盖的归一化球心空间，$`U_2`$ 表
 
 <a id="readme-2-score"></a>
 
-## 任务说明
+## Task Description
 
-### 可达判据与评分
+### Reachability criteria and scoring
 
-#### 滚球扩展的通过条件
+#### Criteria for a valid rolling step
 
-一个滚球扩展成功需满足：参与指接触有效、滚动残差合格、关节限位及联动约束满足，且不存在不允许的球体碰撞或全手自碰撞。目标球心格必须从同一起点经连续有效的子步到达。
+A rolling extension must maintain valid contacts, satisfy the rolling residual threshold, joint limits and couplings, and avoid prohibited sphere contacts and self-collisions. A continuous sequence of valid substeps must connect the same start to the target cell.
 
-Isaac Sim 静态支撑评测要求目标球心格对应的抓姿在规定重力、摩擦及驱动条件下满足持续承托、接触有效性及球体稳定性要求，且三个初始球心位置的独立试次均通过。
+A static support trial must maintain contact and sphere stability under the prescribed gravity, friction and actuation. All three placements must pass. For quasi-static feasibility, every saved substep must satisfy force and torque balance, soft-finger friction and joint torque limits.
 
-准静态数值计算要求到达目标球心格的路径上所有保存子步均满足球体力与力矩平衡、软指摩擦约束及关节力矩预算。
+Exclude invalid extensions. Distinguish no feasible starts, insufficient samples, truncated searches, missing assets and pending static verification.
 
-违反约束的扩展不计入可达空间。应分别记录无有效初值、样本不足、搜索截断、资产缺失或静力学待验证的原因。
+#### Kinematic metrics
 
-#### 运动学指标
+**Variable definitions**
 
-**变量定义**
+- $`\Delta`$ is the edge length of a sphere-center grid cell, currently 6 mm.
+- $`L_{\text{ref}}`$ is the reference hand length. It equals the maximum distance between finger bases plus the median kinematic chain length across fingers.
+- $`N_s`$ is the number of connected sphere-center cells reachable from valid initial state `s`.
+- `K` contains the three valid, untruncated starts with the most reachable cells.
+- $`B_{sv}`$ is the number of orientation bins reachable in sphere-center cell `v` from initial state `s`. The current configuration allows up to 228 bins.
+- $`N_{\text{champ}}`$ is the largest reachable cell count across all valid initial states, given by $`\max(N_s)`$.
 
-- $`\Delta`$　球心空间网格边长，当前为 6 mm。
-- $`L_{\text{ref}}`$　参考手长，定义为最大指根间距与各指运动链长度中位数之和。
-- $`N_s`$　有效初值 s 对应的连通可达球心格数。
-- `K`　可达格数最多的三个未截断有效初值的集合。
-- $`B_{sv}`$　初值 s 在球心格 v 对应的可达姿态桶数，当前配置上限为 228。
-- $`N_{\text{champ}}`$　所有有效初值中的最大可达球心格数，即 $`\max(N_s)`$。
+For each model version, finger combination and batch, the valid start reaching the most cells is the translational champion. Isaac Sim tests the first grasp reaching each cell of this workspace. Quasi-static and tactile evaluations use their own batch’s champion workspace and saved trajectories. Record each batch separately.
 
-在同一模型版本、指型及评测批次下，将可达球心格数最多的有效初值称为“平移冠军（Translational Champion）”。Isaac Sim 静态支撑评测采用平移冠军工作空间内各球心格的首次到达抓姿，准静态数值计算及触觉评测采用各自评测批次对应的冠军工作空间及保存轨迹。不同评测批次的冠军工作空间应分别记录。
-
-| 指标 | 定义 | 含义 |
+| Metric | Definition | Interpretation |
 | --- | --- | --- |
-| $`V_{\max}`$ | $`\max(N_s)\times\Delta^3`$ | 最大绝对平移工作空间 |
-| `T` | $`\mathrm{mean}_{K}\left[N_s\left(\Delta/L_{\text{ref}}\right)^3\right]`$ | 归一化平移能力 |
-| `R` | $`\mathrm{mean}_{K}\left[\text{每个初值下姿态桶数最多的至多 5 个球心格的平均姿态桶数}/228\right]`$ | 局部最优位置的重定向能力 |
-| `S` | $`\mathrm{median}(N_s)/\max(N_s)`$ | 有效初值间的空间稳定性 |
-| `J` | $`\mathrm{mean}_{K}\left[\left(\Delta/L_{\text{ref}}\right)^3\sum_v\left(B_{sv}/228\right)\right]`$ | 位置与姿态联合覆盖能力 |
+| $`V_{\max}`$ | $`\max(N_s)\times\Delta^3`$ | Maximum absolute translational workspace volume |
+| `T` | $`\mathrm{mean}_{K}\left[N_s\left(\Delta/L_{\text{ref}}\right)^3\right]`$ | Normalized translation |
+| `R` | `mean_K[mean orientation bin count for up to 5 cells with the highest bin counts per initial state / 228]` | Reorientation at the best local positions |
+| `S` | $`\mathrm{median}(N_s)/\max(N_s)`$ | Stability of workspace size across valid initial states |
+| `J` | $`\mathrm{mean}_{K}\left[\left(\Delta/L_{\text{ref}}\right)^3\sum_v\left(B_{sv}/228\right)\right]`$ | Joint coverage of positions and orientations |
 
-其中，J 不等于 T × R。S 反映有效初值之间的工作空间差异，不代表初始抓持成功率。多指姿态桶定义及跨指型可比性仍需进一步核查。
+J differs from T × R. S measures how workspace size varies across valid initial states. It does not measure the success rate of initial grasps. The definition of orientation bins for multi-finger grasps and the comparability of results across finger combinations still require verification.
 
-**有效初值数量及结果处理规则**
+**Valid initial states and reporting rules**
 
-正式运动学评测要求每个适用指型至少具有 3 个未截断有效初值。
+Each required combination needs at least 3 valid, untruncated initial states. Compute T, R and J from the three with the largest cell counts, and S from all valid starts.
 
-- **有效初值不少于 3 个：** 选取可达球心格数最多的三个未截断有效初值计算 T、R、J，S 基于该评测工况下的全部有效初值计算。
-- **仅有 1–2 个有效初值：** 可展示已有的 T、R、S、J 等参考指标，同时标注有效初值数量及“样本不足，仅供参考”状态，该指型不参与正式整手运动学评分。
-- **无有效初值：** 标注为“预算内未找到可行初值”，相关指标记为缺项。
-- **搜索格数达到上限：** 标注为“搜索截断”，已搜索到的可达格数及对应空间体积作为下界展示，该截断初值不参与正式前三名初值统计。
+- With 1–2 valid starts, report the count and mark the metrics as reference only.
+- With none, mark the metrics missing and record that the budget yielded no feasible start.
+- A search that hits the cell limit gives a lower bound. Exclude that start from the top three.
 
-当任一必要适用指型缺少满足要求的运动学结果时，不计算该型号的正式整手运动学分及综合总分。
+If any required combination lacks qualifying results, leave both whole-hand kinematic and composite scores blank and exclude that hand from the ranking.
 
-#### Isaac Sim 静态支撑评测
+#### Static support in Isaac Sim
 
-从统一运动学评测结果中选取各型号灵巧手的拇食平移冠军工作空间，逐格采用首次到达抓姿，并固定非参与指的避让目标。使用直径 30 mm、质量 15 g 的标准球体，分别在标称球心位置及沿重力轴上下偏移 0.1 mm 的位置进行三次独立装夹验证。
+Use the first grasp reaching each cell of the thumb–index champion workspace, with fixed clearance targets for the other fingers. Test a 30 mm, 15 g sphere at the nominal center and at offsets of ±0.1 mm along the gravity axis in three independent trials.
 
-放球后，在零重力条件下闭合 1 s、保持 1 s，随后在 0.5 s 内线性加载重力，并在满重力条件下保持 6 s。
+Close for 1 s and hold for 1 s at zero gravity. Ramp gravity up linearly over 0.5 s and hold at full gravity for 6 s.
 
-静态支撑通过判据如下：
+- A drop of more than 30 mm below nominal from the start of the ramp counts as a failure.
+- At full gravity, each of the thumb and index finger must supply at least 0.01 N of normal force at every step. No other finger or palm may support the sphere. Center deviation must stay within 3 mm.
+- During the last 0.75 s, center drift must stay within 0.5 mm and rotation within 5°. The 95th percentiles of linear and angular speed must not exceed 5 mm/s and 1 rad/s.
 
-- 从重力加载开始，球心低于标称位置超过 30 mm 时判定为掉落。
-- 满重力保持期间，拇指和食指每个仿真步均应分别提供至少 0.01 N 的法向接触力。
-- 不允许其他手指或掌部提供额外承托。
-- 满重力保持期间球心位置偏差不超过 3 mm。
-- 最后 0.75 s 内，球心漂移不超过 0.5 mm，转角不超过 5°。
-- 最后 0.75 s 内，线速度及角速度的第 95 百分位分别不超过 5 mm/s 和 1 rad/s。
+Count a cell only if all three trials pass. The composite score uses the relaxed rest criteria.
 
-三个初始球心位置均通过上述判据时，该球心格计为静态支撑通过格。当前综合评分采用放宽静止判据对应的通过格数。
+`N_pass` counts cells passing all three trials. `V_sim = N_pass × Δ³` · `C_sim = N_pass / N_champ` · `T_g,sim = V_sim / L_ref³`
 
-`N_pass` 为三次均通过的格数。 `V_sim = N_pass × Δ³` · `C_sim = N_pass / N_champ` · `T_g,sim = V_sim / L_ref³`
+> Rank partially verified hands by the lower bound from confirmed passes. Counting all pending cells as passes gives the upper bound. Report the interval.
 
-> 对于尚未完成全部球心格验证的型号，以已通过格数计算静力学指标及综合评分下界，将全部待验证格视为通过可计算相应上界。正式排序采用当前已验证结果对应的下界。
+#### Quasi-static physical metrics
 
-#### 准静态物理指标
+The quasi-static evaluation uses the kinematic workspace of the Translational Champion and the paths by which the search first reached each cell. It checks force feasibility at each saved substep under gravity, friction, and joint actuation torque constraints.
 
-准静态物理评测基于平移冠军对应的运动学工作空间及首次到达路径，在引入重力、摩擦和关节驱动力矩约束后，对路径上的保存子步逐一进行受力可行性校验。
+**Variable definitions**
 
-**变量定义**
+- `m` is the mass of the standard sphere.
+- $`N_{\text{champ}}`$ is the number of sphere-center cells reachable from the Translational Champion.
+- $`N_g(m)`$ counts the cells in that workspace that pass the quasi-static force checks for a sphere of mass `m`. Every saved substep on the first path from the initial grasp to a given cell must pass for that cell to count.
+- $`V_g(m)`$ is the absolute volume of the workspace that satisfies the quasi-static constraints, given by $`N_g(m)\times\Delta^3`$.
 
-- `m`　标准球体质量。
-- $`N_{\text{champ}}`$　平移冠军对应的可达球心格数。
-- $`N_g(m)`$　球体质量为 m 时，平移冠军工作空间内通过准静态受力校验的球心格数。对于每个球心格，从初始抓姿到该格的首次到达路径上，所有保存的子步均须通过校验。
-- $`V_g(m)`$　满足准静态物理约束的绝对可达空间体积，即 $`N_g(m)\times\Delta^3`$。
-
-| 指标 | 定义 | 含义 |
+| Metric | Definition | Interpretation |
 | --- | --- | --- |
-| $`V_g(m)`$ | $`N_g(m)\times\Delta^3`$ | 指定球体质量下的绝对准静态可达空间 |
-| $`T_g(m)`$ | $`N_g(m)\left(\Delta/L_{\text{ref}}\right)^3`$ | 指定球体质量下的归一化准静态可达空间 |
-| $`C_g(m)`$ | $`N_g(m)/N_{\text{champ}}`$ | 准静态空间保留率 |
-| $`m_{90}`$ | $`C_g(m)\geq 90\%`$ 时的最大扫描球质量 | 保持至少 90% 运动学工作空间的准静态承载能力 |
+| $`V_g(m)`$ | $`N_g(m)\times\Delta^3`$ | Absolute quasi-static workspace volume at the specified sphere mass |
+| $`T_g(m)`$ | $`N_g(m)\left(\Delta/L_{\text{ref}}\right)^3`$ | Normalized quasi-static workspace volume at the specified sphere mass |
+| $`C_g(m)`$ | $`N_g(m)/N_{\text{champ}}`$ | Fraction of the workspace retained under quasi-static constraints |
+| $`m_{90}`$ | Largest tested sphere mass for which $`C_g(m)\geq 90\%`$ | Quasi-static load capacity while retaining at least 90% of the kinematic workspace |
 
-准静态数值计算采用质量为 15 g 的标准球体作为基准工况，并在 0–250 g 范围内进行质量扫描，用于分析不同球体质量下的可达空间保留率及承载能力。当前综合评分中的静力学分采用 Isaac Sim 静态支撑评测得到的归一化静态支撑空间 $`T_{g,\text{sim}}`$。
+The quasi-static test uses a 15 g baseline and a mass scan from 0 to 250 g. The static score uses normalized support space $`T_{g,\text{sim}}`$ from Isaac Sim.
 
-当质量扫描达到 250 g，且对应空间保留率仍不低于 90% 时，m90 记为 `≥250 g`，表示其承载能力达到当前质量扫描范围的上限，实际最大承载质量尚未确定。
+If the hand retains at least 90% of its workspace at 250 g, report m90 as `≥250 g`. This indicates that the hand reached the upper limit of the current mass sweep. Its actual maximum load remains unknown.
 
-质量扫描达到上限不属于运动学搜索截断，也不影响其他满足评分条件的指标参与正式汇总。
+Reaching the mass limit does not truncate the kinematic search or exclude other eligible metrics from formal aggregation.
 
-当前 Tg 基于运动学平移冠军的首次到达路径进行逐子步受力校验，尚未对所有潜在物理可行路径进行独立搜索。该指标反映指定路径下的准静态物理可行性，并非自由球动力学执行成功率。
+The current Tg calculation checks forces at every saved substep along the first path to each cell from the kinematic Translational Champion. It does not independently search all potentially feasible paths. Tg describes quasi-static feasibility along these paths. It does not measure the success rate of dynamic trials with a freely moving sphere.
 
-#### 触觉指标
+#### Tactile metrics
 
-触觉评测分别从球心工作空间及触觉感知表面两个层面进行统计。球心空间触觉覆盖采用平移冠军工作空间中各球心格的首次到达抓姿进行判定；触觉表面利用率采用已验证滚球子步的有效接触点进行统计，并将接触点投影至对应手指连杆局部坐标系下的已配准触觉感知区域。
+For tactile workspace, use the first grasp reaching each cell of the champion workspace. For surface utilization, project valid contacts from verified rolling substeps onto the registered regions in each finger link’s local frame.
 
-**变量定义**
+**Variable definitions**
 
-- $`N_{\text{champ}}`$　平移冠军对应的可达球心格数。
-- $`N_{\text{touch}}`$　平移冠军工作空间内满足以下条件的球心格数。在首次到达该格的姿态下，至少一个参与指的球面接触点命中已配准的触觉区域。
-- $`A_{\text{ref}}`$　参与指已配准触觉区域的参考表面积。
-- $`d(x)`$　触觉表面位置 x 到最近有效接触投影的沿面距离。
-- `r`　用于统计触觉表面覆盖范围的几何距离阈值，当前为 2 mm。
+- $`N_{\text{champ}}`$ is the number of sphere-center cells reachable from the Translational Champion.
+- $`N_{\text{touch}}`$ counts cells in that workspace where at least one participating finger contacts the sphere within a registered tactile region in the first pose to reach the cell.
+- $`A_{\text{ref}}`$ is the reference surface area of the registered tactile regions on the participating fingers.
+- $`d(x)`$ is the distance along the tactile surface from point `x` to the nearest valid contact projection.
+- `r` is the geometric distance threshold for measuring tactile surface coverage, currently 2 mm.
 
-| 指标 | 定义 | 含义 |
+| Metric | Definition | Interpretation |
 | --- | --- | --- |
-| $`V_{\text{touch}}`$ | $`N_{\text{touch}}\times\Delta^3`$ | 具有触觉覆盖的绝对球心工作空间 |
-| $`T_{\text{touch}}`$ | $`N_{\text{touch}}\left(\Delta/L_{\text{ref}}\right)^3`$ | 归一化触觉可达空间 |
-| $`C_{\text{touch}}`$ | $`N_{\text{touch}}/N_{\text{champ}}`$ | 球心空间触觉覆盖率 |
-| $`C(r)`$ | 距最近有效接触投影不超过 r 的触觉表面积 / $`A_{\text{ref}}`$ | 触觉表面覆盖率 |
-| $`U_2`$ | 在触觉表面上对 $`\max\left(1-d(x)/(2\,\text{mm}),0\right)`$ 进行面积加权平均 | 触觉表面利用率 |
+| $`V_{\text{touch}}`$ | $`N_{\text{touch}}\times\Delta^3`$ | Absolute volume of the sphere-center workspace with tactile coverage |
+| $`T_{\text{touch}}`$ | $`N_{\text{touch}}\left(\Delta/L_{\text{ref}}\right)^3`$ | Normalized tactile workspace volume |
+| $`C_{\text{touch}}`$ | $`N_{\text{touch}}/N_{\text{champ}}`$ | Tactile coverage of the sphere-center workspace |
+| $`C(r)`$ | Tactile surface area within distance r of the nearest valid contact projection / $`A_{\text{ref}}`$ | Tactile surface coverage |
+| $`U_2`$ | Area-weighted mean of $`\max\left(1-d(x)/(2\,\text{mm}),0\right)`$ over the tactile surface | Tactile surface utilization |
 
-对于多指组合，U₂ 等于所有参与指的等效覆盖面积之和除以参考触觉表面积之和。计算时不直接对各手指的利用率取算术平均。
+For multiple fingers, compute $`U_2`$ by dividing the sum of the equivalent covered areas by the sum of the reference tactile surface areas across all participating fingers. Do not take the arithmetic mean of individual finger utilization values.
 
-接触投影使用 0.40 mm 距离门限和 0.50 法向余弦门限。U₂ 是基于接触投影距离的几何加权指标，其中 2 mm 为几何距离权重参数，不代表实际传感器的感应半径。
+Contact projection uses a distance threshold of 0.40 mm and a surface-normal cosine threshold of 0.50. $`U_2`$ weights each surface point by its distance to the nearest valid contact projection. The 2 mm parameter sets the geometric weighting scale and does not specify a physical sensor’s sensing radius.
 
-当前触觉评测以归一化触觉可达空间 $`T_{\text{touch}}`$ 和触觉表面利用率 $`U_2`$ 作为两个主要指标。前者描述具有触觉覆盖的归一化球心工作空间，后者描述滚球过程中触觉感知表面的距离加权利用程度。综合评分中的触觉分采用拇食指型对应的两项指标进行计算。
+The thumb–index tactile score uses normalized tactile workspace $`T_{\text{touch}}`$ and surface utilization $`U_2`$. Prima 1 uses a registered surface template, Wuji Hand 2.2 (Cover) a fingertip pad proxy, Sharpa Wave (W01) a registered subset of the manufacturer’s tactile point cloud, and PSYONIC Ability Hand the original FSR detection boxes.
 
-当前 Prima 1 采用已配准的触觉表面模板，Wuji Hand 2.2 (Cover) 采用指尖垫几何代理，Sharpa Wave (W01) 采用厂商提供的触觉点云已配准子集，PSYONIC Ability Hand 采用原厂 FSR 检测盒。
+These metrics describe how well the sensing regions align with the in-hand manipulation workspace. They do not measure tactile pressure, sensitivity, accuracy, or slip detection performance.
 
-当前触觉指标主要反映传感区域布局与手内操作空间的匹配程度，不代表真实触觉压力、灵敏度、测量精度或滑移识别能力。
+#### Aggregation and scoring
 
-#### 指型聚合与评分规则
-
-各拇指配对双指权重为 0.4，拇食中三指为 0.6，全握为实际参与手指数除以 5。按适用指型的权重分别求 T 和 J 的加权平均。
+Weight each thumb–finger pair by 0.4, the thumb–index–middle combination by 0.6 and the full grasp by the number of participating fingers divided by 5. Compute weighted means over applicable combinations.
 
 `T_w = Σ(wᵢTᵢ) / Σwᵢ` · `J_w = Σ(wᵢJᵢ) / Σwᵢ` · `Q_w = J_w / T_w`
 
-Q\_w 表示整体可达空间的姿态覆盖质量。A、Q、G 按固定基准归一化并作平方根变换，最高 100 分。
+$`Q_w`$ measures orientation coverage across the reachable workspace. A, Q and G use fixed reference values and a square-root transform capped at 100.
 
-| 分项 | 权重 | 计算方式 | 固定基准 |
+| Component | Weight | Calculation | Reference |
 | --- | --- | --- | --- |
-| 可达性 A | 48% | `100 × √min(1, T_w / 0.06536012074719082)` | Wuji Hand 2.2 (Cover) |
-| 可达质量 Q | 32% | `100 × √min(1, Q_w / 0.05948311208863727)` | LEAP Hand (V1) |
-| 仿真静力学 G | 10% | `100 × √min(1, T_g,sim / 0.06916066596964529)` | Wuji Hand 2.2 (Cover)，拇食，15 g |
-| 拇食触觉 H | 10% | T\_touch 和 U₂ 的加权几何积 | T\_touch = 0.05 |
+| Reachability A | 48% | `100 × √min(1, T_w / 0.06536012074719082)` | Wuji Hand 2.2 (Cover) |
+| Reach quality Q | 32% | `100 × √min(1, Q_w / 0.05948311208863727)` | LEAP Hand (V1) |
+| Static support G | 10% | `100 × √min(1, T_g,sim / 0.06916066596964529)` | Wuji Hand 2.2 (Cover), thumb–index, 15 g |
+| Thumb–index tactile H | 10% | Weighted geometric product of $`T_{\text{touch}}`$ and $`U_2`$ | $`T_{\text{touch}}`$ = 0.05 |
 
-运动学分 `K = 0.60A + 0.40Q`  
-综合评分 `Score = 0.48A + 0.32Q + 0.10G + 0.10H`
+Kinematic score `K = 0.60A + 0.40Q`  
+Composite score `Score = 0.48A + 0.32Q + 0.10G + 0.10H`
 
-- 整手运动学缺少必要有效结果时，综合总分留空，不参与综合排名。
-- 仿真静力学或触觉指标缺测时，对应分项按 0 分计入综合评分，并保留缺测标识及原因。
-- 静力学存在待验证格时，按照当前已验证结果计算评分下界并参与排序，同时报告可能的评分区间。
-- 运动学搜索达到格数上限时，截断结果仅作为搜索下界展示。
-- m90 达到质量扫描上限时记为 ≥250 g，不影响其他满足评分条件的指标参与综合评分。
-- 在完整有效的评测过程中，若某项指标计算结果确实为零，则保留其实际零值。
+- Omit the total if required kinematic results are missing. Missing static or tactile components contribute zero. Record the missing flag and reason.
+- Rank by the verified lower bound if static checks remain pending. Report the possible interval. A truncated kinematic search gives only a lower bound.
+- Report m90 as ≥250 g at the scan limit. This does not invalidate other eligible metrics. Retain actual zeros from complete, valid tests.
 
-### 评测方法与配置
+### Methods and Configuration
 
 <a id="readme-2-section2"></a>
 
-**手内滚球与可达空间**
+**In-hand rolling and reachable workspace**
 
-从同一初始抓姿出发，搜索标准球沿连续路径可到达的位置和姿态。搜索时固定手掌基座，保持规定的接触，并避免不允许的碰撞。可达范围反映手部硬件本身的操作潜力。
+Starting from an initial grasp, the search finds the positions and orientations the sphere can reach along continuous paths. The palm base stays fixed, required contacts are maintained, and prohibited collisions are excluded. The resulting workspace characterizes the manipulation potential of the hand hardware.
 
-**评测维度**
+**Reachability measures**
 
-- **运动学可达性（Kinematic Reachability）**　评估手内平移、重定向及对初始抓姿的敏感性。
-- **静力学能力（Static Support Capability）：** 通过 Isaac Sim 静态支撑仿真，评估灵巧手在重力、摩擦及驱动力矩约束下的稳定承托空间；同时通过准静态数值计算，分析滚球路径上的受力可行性及承载能力。
-- **触觉可达性（Tactile Reachability）**　评估滚球接触轨迹与触觉感知区域的空间匹配程度。
+- **Kinematic reachability** assesses in-hand translation, reorientation, and sensitivity to the initial grasp.
+- **Static support** measures the stable workspace under gravity, friction and torque constraints in Isaac Sim. Quasi-static analysis checks path feasibility and load capacity.
+- **Tactile reachability** assesses the spatial overlap between rolling contact trajectories and tactile sensing regions.
 
-**适用场景**　精密捏持、手内位置调整、物体重定向和多指协同操作。
+**Applications.** Precision pinching, in-hand position adjustment, object reorientation, and coordinated multi-finger manipulation.
 
-**评测边界**　评测尽量排除上层控制策略、视觉识别和学习算法的影响。评测范围不含从张手到抓取的完整过程、动态操作成功率或真实传感器性能。
+**Scope.** The evaluation minimizes the influence of high-level control policies, visual recognition, and learning algorithms where possible. It excludes the full sequence from an open hand to a grasp, dynamic manipulation success rates, and physical sensor performance.
 
 <a id="readme-2-section4"></a>
 
-**初始抓姿与测试条件**
+**Initial grasps and test conditions**
 
-#### 初始状态与目标状态
+#### Initial and target states
 
-- 固定手掌基座，禁止腕部和机械臂运动。准静态工况手指朝上。
-- 参与指与标准球体形成满足接触和抓持几何约束的初始抓姿。
-- 非参与指保持中立姿态，或在搜索前选择固定避让姿态。单条路径内保持不变。
-- 目标是从同一初始抓姿出发，持续保持规定接触，搜索尽可能大的连通球心工作空间及可达姿态集合。不同初值或避让姿态的工作空间不得拼接。
+- Fix the palm base and prevent wrist and arm motion. For quasi-static tests, orient the fingers upward.
+- The participating fingers form an initial grasp on the standard sphere that satisfies contact and grasp geometry constraints.
+- Nonparticipating fingers remain in a neutral pose or assume a fixed avoidance pose selected before the search. Their pose stays constant along each path.
+- Starting from the same initial grasp, maintain the required contacts and search for the largest possible connected workspace of the sphere center and the largest possible set of reachable orientations. Do not combine workspaces from different initial states or avoidance poses.
 
-#### 手指组合与球径
+#### Finger combinations and sphere diameters
 
-| 类型 | 手指组合 | 球体直径 |
+| Type | Finger combinations | Sphere diameter |
 | --- | --- | --- |
-| 双指 | 拇食、拇中、拇无名、拇小 | 30 mm |
-| 三指 | 拇指 + 食指 + 中指 | 30 mm |
-| 全指 | 全部可用手指（三指、四指或五指等） | 50 mm |
+| Two fingers | Thumb–index, thumb–middle, thumb–ring, thumb–little | 30 mm |
+| Three fingers | Thumb + index + middle | 30 mm |
+| All fingers | All available fingers (e.g., four or five) | 50 mm |
 
-#### 评测环境与约束
+#### Evaluation environment and constraints
 
-| 参数 | 当前配置 |
+| Parameter | Current configuration |
 | --- | --- |
-| 接触几何 | URDF 三角碰撞网格 |
-| 球心网格 / 平移子步 | 6 mm / 1 mm |
-| 接触间隙绝对值 | ≤ 0.30 mm |
-| 非接触球面及受检自碰撞对间隙 | ≥ 0.30 mm |
-| 切向滚动残差阈值 | 0.45 mm |
-| 初值搜索预算 | 每个指型 128 个 Sobol 初值 + 32 个引导初值 |
-| 非参与指避让姿态 | 每个初值最多尝试 4 套 |
-| 单次搜索格数上限 | 10,000 格 |
-| 碰撞约束 | 全手碰撞检查，保留明确的装配豁免对 |
-| 准静态标准球质量 | 15 g，质量扫描范围 0–250 g |
-| 关节力矩预算 | URDF 力矩上限的 70% |
-| 软指等效抗扭长度 | 0.60 mm |
+| Contact geometry | Triangular collision meshes from the URDF |
+| Sphere-center grid spacing / translation substep | 6 mm / 1 mm |
+| Absolute contact gap | ≤ 0.30 mm |
+| Clearance between the sphere and noncontacting parts, and between checked self-collision pairs | ≥ 0.30 mm |
+| Tangential rolling residual threshold | 0.45 mm |
+| Starts per combination | 128 Sobol + 32 guided |
+| Clearance poses | Up to 4 per start |
+| Cell limit | 10,000 per search |
+| Collisions | Whole hand, except explicit assembly exclusions |
+| Quasi-static mass | 15 g, scan range 0–250 g |
+| Torque budget | 70% of the URDF limit |
+| Soft-finger torsional resistance length | 0.60 mm |
 
-**Isaac Sim 静态支撑仿真配置**
+**Isaac Sim static support settings**
 
-| **参数** | **当前配置** |
+| Parameter | Setting |
 | --- | --- |
-| 测试指型 | 拇指 + 食指 |
-| 标准球体 | 直径 30 mm，质量 15 g |
-| 重力 | 沿世界坐标系 −Z 方向，9.81 m/s² |
-| 静摩擦系数 / 动摩擦系数 | 0.70 / 0.50 |
-| 恢复系数 | 0 |
-| 法向柔顺刚度 / 阻尼 | 500 N/m / 1 N·s/m |
-| 扭转摩擦接触斑半径及最小半径 | 2 mm |
-| 接触偏移 / 静止偏移 | 0.20 mm / 0 mm |
-| 驱动力矩上限 | URDF effort 上限的 70% |
-| 仿真求解器 | CPU PhysX，基准采用 TGS |
-| 仿真频率 | 480 Hz |
-| 位置 / 速度最小迭代次数 | 32 / 12 |
-| 初始球心扰动 | 标称位置及沿重力轴上下各偏移 0.1 mm |
+| Fingers | Thumb and index |
+| Sphere | 30 mm diameter, 15 g |
+| Gravity | World −Z, 9.81 m/s² |
+| Static / dynamic friction | 0.70 / 0.50 |
+| Restitution | 0 |
+| Normal compliance stiffness / damping | 500 N/m / 1 N·s/m |
+| Torsional patch radius and minimum radius | 2 mm |
+| Contact / rest offset | 0.20 mm / 0 mm |
+| Actuation torque limit | 70% of the URDF effort limit |
+| Solver | CPU PhysX, TGS baseline |
+| Simulation rate | 480 Hz |
+| Minimum position / velocity iterations | 32 / 12 |
+| Initial offsets | Nominal and ±0.1 mm along the gravity axis |
 
-机械相邻连杆及明确的装配豁免对按模型规则处理，已知机械联动关系纳入运动学及受力约束。上述配置为当前正式评测的基准设置，针对部分型号开展的定向补测、扩预算对照及特殊求解器复核应单独记录。
+Follow model rules for adjacent links and explicit assembly exclusions. Include known mechanical couplings in kinematics and force constraints. Record targeted tests, increased budgets and special solver checks separately.
 
 <a id="readme-2-section5"></a>
 
-**搜索变量与观测量**
+**Search variables and observations**
 
-评测采用约束搜索，无需策略网络、相机输入、固定控制频率或统一维数的策略动作接口。
+The constrained search requires no policy network, camera input, fixed control frequency, or fixed-dimensional policy action interface.
 
-**动作空间（Action Space）**　球体平移与旋转的候选增量，以及约束求解得到的参与指关节增量。关节维度随手型及传动关系变化，满足关节限位、机械耦合与滚动接触约束。
+**Action space.** Candidate increments in sphere translation and rotation, together with the joint increments of the participating fingers obtained by solving the constraints. The number of joint variables depends on the hand model and transmission relationships. The joint increments must satisfy joint limits, mechanical coupling constraints, and rolling contact constraints.
 
-**观测 / 状态（State）：**运动学评测主要记录关节位置、球心位置与球体姿态、各参与指的接触点及法向、接触连杆、碰撞间隙及滚动残差。静态支撑仿真进一步记录球体位移、转角、线速度、角速度、法向接触力及承托状态。准静态数值计算与触觉评测分别记录受力可行性、关节力矩约束、触觉区域命中及接触投影信息。
+**State**. Log joint positions, sphere center and orientation, contact points, normals, links, clearance and rolling residuals. Also log displacement, rotation, linear and angular velocities, normal forces and support status in simulation. Record force feasibility, torque constraints, tactile hits and projections in the respective evaluations.
 
-**坐标与接口约定**　以固定手掌为参考描述球体空间位置，触觉投影在对应连杆局部坐标系计算。关节与长度单位、API 字段及调用签名以所用版本的实现为准。
+**Coordinates and interface conventions.** Sphere positions are expressed relative to the fixed palm. Tactile projections are computed in the local frame of the corresponding link. The repository implementation determines internal units for joint variables and lengths, API fields, and exact call signatures.
 
 <a id="readme-2-section9"></a>
 
-**设计取舍**
+**Design choices**
 
-| **设计决策** | **选型理由** |
+| Design | Rationale |
 | --- | --- |
-| KaRMA 约束搜索 + Isaac Sim | 继承可解释的运动学评测方法，并通过静态支撑仿真验证实际重力及接触约束下的承托能力 |
-| 静态支撑仿真与准静态数值计算相结合 | 分别评估独立抓姿的稳定承托能力以及连续滚球路径上的受力可行性 |
-| 统一基准搜索预算 | 降低初值数量、避让姿态数量及搜索规模差异对跨型号比较的影响 |
-| 按指型加权聚合 | 综合考虑不同手指组合的操作能力及各型号实际可执行的指型 |
-| 固定基准归一化 | 保持跨批次评分基准的一致性，降低新增参评型号对既有分数的影响 |
-| 分项评分与综合评分相结合 | 保留不同硬件的单项能力差异，同时支持跨型号综合比较与排序 |
+| KaRMA search with Isaac Sim | Test support under gravity and contact constraints after kinematic search. |
+| Static and quasi-static tests | Distinguish isolated grasp stability from path feasibility. |
+| Common budget | Reduce differences in starting samples, clearance poses and search limits. |
+| Combination weights | Account for each hand’s supported finger combinations. |
+| Fixed normalization | Keep reference values stable across batches and models. |
+| Component and composite scores | Show individual strengths alongside the overall result. |
 
-不同指型代表不同操作模式，不预先指定等价的难度等级；全指接触更严格，但不意味着各手型具有相同的操作难度。
+Finger combinations describe manipulation modes. Stricter full-hand contact constraints do not imply equal difficulty across models.
 
 <a id="readme-2-limits"></a>
 
-### 已知限制
+### Known limitations
 
-- **搜索公平性：**当前运动学评测已采用统一的基准初值预算、避让姿态预算及搜索格数上限。部分型号采用定向补测或扩预算对照，应明确记录实际搜索预算及结果用途。后续可进一步开展搜索预算敏感性及收敛性分析，评估有限搜索预算对不同手型测评结果的影响。
-- **有效初值统计：** 当前正式运动学评测要求每个适用指型至少具有 3 个未截断有效初值。有效初值不足时仅保留参考结果，并记录实际有效初值数量。有限初值搜索可能导致部分具备可行抓姿的型号在当前预算内未获得有效结果。
-- **几何及滚动精度：** 补充 Capsule / Mesh 对照、真实碰撞资产检查及实际滚动残差统计，必要时开展网格分辨率与残差阈值敏感性实验。
-- **多指姿态定义：** 核查当前 228 个姿态桶在三指及全指工况下的定义，以及 R、J 指标的跨指型可比性。
-- **静力学评测边界：**当前 Isaac Sim 静态支撑评测主要验证拇食指型在独立抓姿下的稳定承托能力，其他指型尚未完成同等规模的仿真验证。准静态数值计算基于已保存的运动学滚球路径进行受力可行性校验，尚未独立搜索全部物理可行路径。现有评测尚不能完整反映连续滚球过程中的惯性、动态滑移及控制误差等因素。
-- **触觉评测边界：** 当前触觉评测基于已配准触觉区域及滚球接触轨迹进行几何覆盖分析。不同型号采用的触觉模板、厂商点云及几何代理在资产精度和表达方式上存在差异，综合评分中的触觉分反映当前资产条件下的触觉空间覆盖能力，不直接代表真实触觉传感器性能。后续可进一步补充多指同时触觉覆盖率、沿路径覆盖连续性、触觉盲区及真实传感器响应等指标。
-- **承载能力评测边界：** 当前质量扫描上限为 250 g，达到上限的结果仅表示当前测试范围内的承载能力下界，不代表硬件的实际最大负载能力。
-- **模型完整性：** 部分机型因碰撞几何、机械传动或动力学参数缺失，暂时无法进行完整评测。
-- **缺测及排名影响：** 当前综合评分对仿真静力学及触觉缺测项按 0 分处理，部分型号的综合成绩可能受到资产完整性及评测完成度影响。对于存在静力学待验证格的型号，当前排名采用已验证结果下界，后续排名可能随验证结果更新而变化。进行硬件能力对比时，应结合原始指标、分项成绩及缺测状态进行综合分析。
+- **Search budget.** Report the actual budget and purpose of supplemental runs. Sensitivity and convergence tests can help quantify the effects of finite budgets.
+- **Valid starts.** At least 3 untruncated valid starts are required per combination. Report smaller samples as reference only. A limited search can miss feasible grasps.
+- **Geometry.** Check capsule versus mesh contacts, collision assets and rolling residuals. Test grid and residual threshold sensitivity as needed.
+- **Orientation bins.** Verify the definition of the 228 bins for three-finger and full grasps before comparing R and J across combinations.
+- **Static support.** Only the thumb–index combination has been validated at this scale in Isaac Sim. Quasi-static checks use saved paths. Inertia, dynamic slip and control errors during continuous rolling are not fully represented.
+- **Tactile coverage.** Templates, point clouds and proxies vary in fidelity. Coverage measures geometry. Simultaneous coverage, path continuity, blind spots and actual sensor responses require additional tests.
+- **Mass limit.** A result at 250 g is a lower bound on capacity within the scan.
+- **Model completeness.** Some models lack collision, transmission or dynamics data.
+- **Ranking.** Missing static or tactile components count as zero. For pending cells, the ranking uses the verified lower bound and may change after verification. Compare raw metrics, component scores and missing-data flags together.
 
 <a id="readme-2-code"></a>
 
-## 代码使用说明
+## Code Usage
 
-[运动学](#readme-2-kinematics) · [静态支撑](#readme-2-static) · [触觉覆盖](#readme-2-tactile) · [综合评分](#readme-2-composite) · [输出与可视化](#readme-2-outputs) · [自定义手型](#readme-2-custom)
+[Kinematics](#readme-2-kinematics) · [Static support](#readme-2-static) · [Tactile coverage](#readme-2-tactile) · [Scoring](#readme-2-composite) · [Outputs and visualization](#readme-2-outputs) · [Custom hands](#readme-2-custom)
 
 <a id="readme-2-section7"></a>
 
-### 模型资源与配置
+### Model assets and configuration
 
-使用具备有效 URDF、关节限位、传动约束及碰撞几何的灵巧手模型。支持全驱动、欠驱动和机械耦合结构。按手指数及机构选择适用指型。
+Use a valid URDF with joint limits, transmission constraints and collision geometry. Fully actuated, underactuated and mechanically coupled hands are supported. Select finger combinations that match the hand’s design and finger count.
 
-- **手部模型**　准备碰撞网格和可视网格。准静态评测还需提供质量、安装方向和力矩参数。
-- **测试球体**　按工况选择直径 30 mm 或 50 mm 的标准球，并设置质量和摩擦参数。
-- **触觉资产**　准备感知区域几何、局部配准模板或厂商点云。使用几何代理时需单独标注。
+- **Hand model.** Supply collision and visual meshes. Quasi-static evaluation also requires mass, mounting orientation and torque parameters.
+- **Test sphere.** Choose a 30 mm or 50 mm sphere and set its mass and friction for the test case.
+- **Tactile assets.** Provide sensing-region geometry, local registration templates or manufacturer point clouds. Identify any geometric proxies.
 
 <a id="readme-2-kinematics"></a>
 
-### 正式运动学评测
+### Full kinematic evaluation
 
 <a id="readme-2-samples"></a>
 
-在全手碰撞约束下，每个适用指型使用 128 个 Sobol 初值和 32 个引导初值。每个初值最多尝试 4 套避让姿态，每次搜索最多扩展 10,000 个球心格。记录初值编号、随机种子、避让姿态、有效初值数和截断状态。补测时另记实际搜索预算。
+The search checks collisions across the entire hand. Use 128 Sobol and 32 guided initial states per applicable finger combination, up to 4 clearance poses per state and up to 10,000 sphere-center cells per search. Record initial state IDs, random seeds, clearance poses, valid state counts and truncation flags. Log the actual budget for supplemental tests separately.
 
-**单指型**　使用 `--grasp` 选择手指组合。以下示例评测 Prima 1 的拇指和食指。
+**Single combination.** Select the fingers with `--grasp`. This example evaluates the thumb and index finger of Prima 1.
 
 ```bash
 python experiments/multi_hand_urdf/benchmark.py \
@@ -493,7 +482,7 @@ python experiments/multi_hand_urdf/benchmark.py \
   --workers 8
 ```
 
-**整手**　省略 `--grasp`，按模型配置评测所有适用指型。动力学参数和重力方向齐全时，程序同时执行准静态受力计算。后续静态支撑示例使用本次输出。
+**Whole hand.** Omit `--grasp` to test all combinations supported by the model. The program also computes quasi-static forces when dynamics parameters and gravity direction are available. The static support example below uses this run’s output.
 
 ```bash
 python experiments/multi_hand_urdf/benchmark.py \
@@ -506,7 +495,7 @@ python experiments/multi_hand_urdf/benchmark.py \
   --workers 8
 ```
 
-**多型号批量评测**　先准备每款手的配置和资产。按计算资源调整 `--workers`，不同批次使用不同的输出目录，避免覆盖已有结果。
+**Batch evaluation.** Prepare the configuration and assets for each hand. Adjust `--workers` to available resources and use a separate output directory for each batch to avoid overwriting results.
 
 ```bash
 for hand in prima1 wuji-cover sharpa-w01
@@ -524,11 +513,11 @@ done
 
 <a id="readme-2-static"></a>
 
-### Isaac Sim 静态支撑评测
+### Static support in Isaac Sim
 
-使用拇食指型平移冠军工作空间，测试直径 30 mm、质量 15 g 的标准球。每个球心格进行 3 次独立装载验证。
+Use the thumb–index workspace with the greatest translational coverage. Run 3 independent loading trials per sphere-center cell with a 30 mm, 15 g sphere.
 
-**准备数据**　在项目 Python 环境中确认整手汇总文件完整、冠军轨迹未截断。示例重力方向适用于当前 Prima 1 配置。其他手型需按 URDF 基坐标系和安装方向调整。
+**Prepare the data.** In the project’s Python environment, check that the whole-hand summary is complete and the winning trajectory is untruncated. The gravity vector below applies to the current Prima 1 configuration. For other hands, adjust it to the URDF base frame and mounting orientation.
 
 ```bash
 ls workspace/prima1-full/summary.json
@@ -539,7 +528,7 @@ python simulation/static_support/prepare.py \
   --gravity 0 0 -9.81
 ```
 
-**运行仿真**　将安装路径改为本机路径，使用 Isaac Sim 自带的 Python。以下以 Isaac Sim 6.1 为例。可从已有试次记录继续运行，也可用 `--shard-count` 和 `--shard-index` 拆分批次。
+**Run the simulation.** Set the local installation path and use Isaac Sim’s bundled Python. This example uses Isaac Sim 6.1. Resume from recorded trials or partition the run with `--shard-count` and `--shard-index`.
 
 ```bash
 export ISAAC_SIM_PATH="$HOME/isaacsim-6.1"
@@ -549,7 +538,7 @@ export ISAAC_SIM_PATH="$HOME/isaacsim-6.1"
   --output workspace/prima1-static/trials.jsonl
 ```
 
-**汇总试次**　所有试次完成后，回到项目 Python 环境生成逐格验证记录和静态支撑汇总。
+**Summarize the trials.** Once all trials finish, return to the project’s Python environment to generate cell-level records and the static support summary.
 
 ```bash
 python simulation/static_support/summarize.py \
@@ -561,9 +550,9 @@ python simulation/static_support/summarize.py \
 
 <a id="readme-2-tactile"></a>
 
-### 触觉覆盖评测
+### Tactile coverage
 
-先将触觉感知区域配准到对应的手指连杆。Prima 1 默认使用 `robots/touch/xn_thumb.npz` 和 `robots/touch/xn_index.npz`。
+Register the sensing regions to their finger links. Prima 1 uses `robots/touch/xn_thumb.npz` and `robots/touch/xn_index.npz` by default.
 
 ```bash
 python -m karma.hand_metrics \
@@ -579,38 +568,38 @@ python -m karma.hand_metrics \
   --out workspace/prima1-tactile/metrics.json
 ```
 
-此命令按自身的碰撞配置独立执行运动学搜索和触觉后处理。合并正式运动学结果前，请核对模型版本、碰撞范围和轨迹来源。
+This command runs its own kinematic search and tactile postprocessing with a separate collision configuration. Check the model version, collision scope and trajectory source before combining these outputs with the full kinematic results.
 
 <a id="readme-2-composite"></a>
 
-### 综合评分
+### Composite scoring
 
-完成各项评测后，使用 `score_composite()` 或 `karma-hand-metrics score` 汇总整手运动学、仿真静力学和拇食触觉指标。以下命令仅显示评分参数。
+After the evaluations, use `score_composite()` or `karma-hand-metrics score` to combine whole-hand kinematics, simulated statics and thumb–index tactile metrics. The following command only displays the scoring options.
 
 ```bash
 karma-hand-metrics score --help
 ```
 
-评分结果以 JSON 格式输出，包含四项百分制分数、综合得分、权重及缺测状态。计算方法见[任务说明](#readme-2-score)。
+The scoring output is a JSON object containing four component scores out of 100, the composite score, weights and missing-data flags. See [Task Description](#readme-2-score) for the formulas.
 
 <a id="readme-2-outputs"></a>
 
-### 输出文件与可视化
+### Output files and visualization
 
-以下路径均相对于 `workspace/`。
+All paths below are relative to `workspace/`.
 
-| 文件 | 内容 |
+| File | Contents |
 | --- | --- |
-| `prima1-smoke/metrics.json` | 首次试跑的模型、协议及抓姿信息 |
-| `prima1-full/summary.json` | 整手运动学汇总 |
-| `prima1-full/thumb-index.json` | 拇食指型评测结果 |
-| `prima1-full/thumb-index.winner.pkl` | 拇食指型冠军轨迹 |
-| `prima1-static/trials.jsonl` | 静态支撑试次记录 |
-| `prima1-static/cells.csv` | 逐格验证状态 |
-| `prima1-static/summary.json` | 静态支撑覆盖率、归一化空间及分数 |
-| `prima1-tactile/metrics.json` | 触觉覆盖评测结果 |
+| `prima1-smoke/metrics.json` | Model, protocol and grasps from the initial test |
+| `prima1-full/summary.json` | Whole-hand kinematic summary |
+| `prima1-full/thumb-index.json` | Thumb–index results |
+| `prima1-full/thumb-index.winner.pkl` | Winning thumb–index trajectory |
+| `prima1-static/trials.jsonl` | Static support trials |
+| `prima1-static/cells.csv` | Verification status by cell |
+| `prima1-static/summary.json` | Static support coverage, normalized workspace and score |
+| `prima1-tactile/metrics.json` | Tactile coverage results |
 
-如有原版 KaRMA 格式的结果，可用 Viser 启动交互式三维查看器。按实际文件位置修改示例路径，在浏览器中打开终端显示的地址。全手碰撞评测输出的 `*.winner.pkl` 需要使用与其格式匹配的回放工具。
+For results in the original KaRMA format, launch the Viser 3D viewer. Replace the example path with your result file and open the URL printed in the terminal. The `*.winner.pkl` files from whole-hand collision tests require a player compatible with their format.
 
 ```bash
 python run_viser_app.py \
@@ -619,27 +608,27 @@ python run_viser_app.py \
 
 <a id="readme-2-custom"></a>
 
-### 接入自定义灵巧手
+### Add a custom hand
 
-复制已有配置作为模板。以下命令假定目标文件尚不存在。
+Copy an existing profile as a template. The command below assumes the destination file does not yet exist.
 
 ```bash
 cp robots/metric_profiles/prima1.yaml \
    robots/metric_profiles/my-hand.yaml
 ```
 
-相对路径以 YAML 文件所在目录为基准。按实际模型更新以下字段。
+Resolve relative paths from the directory containing the YAML file. Update the following fields for your model.
 
-| 配置字段 | 说明 |
+| Field | Description |
 | --- | --- |
-| `robot_name`, `urdf_path`, `base_link` | 模型名称、URDF 路径和手掌基座连杆 |
-| `fingers`, `active_joints` | 手指与关节映射、参与求解的关节 |
-| `contact_links`, `tip_link`, `seed` | 可接触球体的连杆、指尖连杆及初始抓姿与接触配置 |
-| `hand_metrics.mesh_roots` | 网格搜索目录 |
-| `hand_metrics.gravity_m_s2` | 模型基坐标系下的重力向量 |
-| `hand_metrics.tactile` | 触觉感知区域与配准参数 |
+| `robot_name`, `urdf_path`, `base_link` | Model name, URDF path and palm base link |
+| `fingers`, `active_joints` | Finger-to-joint mapping and joints used by the solver |
+| `contact_links`, `tip_link`, `seed` | Permitted contact links, fingertip link, initial grasp and contact settings |
+| `hand_metrics.mesh_roots` | Mesh search directories |
+| `hand_metrics.gravity_m_s2` | Gravity vector in the model base frame |
+| `hand_metrics.tactile` | Sensing regions and registration parameters |
 
-完成配置后，运行整手评测。
+Run the whole-hand evaluation with the new profile.
 
 ```bash
 python experiments/multi_hand_urdf/benchmark.py \
@@ -654,28 +643,28 @@ python experiments/multi_hand_urdf/benchmark.py \
 
 <a id="readme-2-refs"></a>
 
-## 参考文献
+## References
 
 <a id="readme-2-section3"></a>
 
-**方法与文献依据**
+**Methods and references**
 
-主要依据 Martin Peticco 和 Pulkit Agrawal 提出的 [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://arxiv.org/abs/2605.15548)（2026）。KaRMA 通过拇指与食指保持夹持并滚动球体，量化手内平移、重定向及初始抓姿相关能力。
+This task builds primarily on [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://arxiv.org/abs/2605.15548) by Martin Peticco and Pulkit Agrawal (2026). KaRMA quantifies in-hand translation, reorientation, and the influence of the initial grasp by rolling a sphere while maintaining a thumb–index pinch.
 
-**对 KaRMA 的扩展**
+**Extensions to KaRMA**
 
-- 采用 URDF 三角碰撞网格 替代简化胶囊体接触模型，引入 Isaac Sim 验证层。
-- 从拇食双指扩展至不同双指组合、三指及全指，引入全手碰撞与非参与指避让优化。
-- 新增位置—姿态联合覆盖指标 J，引入 Isaac Sim 静态支撑仿真、准静态受力可行性分析及触觉几何覆盖评测，并建立基于可达性、可达质量、仿真静力学及触觉覆盖的综合评分体系。
+- It replaces the simplified capsule contact model with triangular collision meshes from the URDF and adds a validation layer in Isaac Sim.
+- It expands the thumb–index pinch to other two-finger combinations, three-finger grasps, and all-finger grasps. It also adds whole-hand collision checking and optimizes the poses of nonparticipating fingers to avoid interference.
+- It adds joint position–orientation coverage J, simulated static support, quasi-static force analysis, tactile geometry and a four-component score.
 
-原始实现见 [karma-hand-metric](https://github.com/mfpeticco/karma-hand-metric)。
+The original implementation is available at [karma-hand-metric](https://github.com/mfpeticco/karma-hand-metric).
 
 <a id="readme-2-section12"></a>
 
-**参考资料与附录**
+**References and appendices**
 
-- [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://arxiv.org/abs/2605.15548) — Martin Peticco, Pulkit Agrawal, 2026。
-- [KaRMA 原始代码仓库](https://github.com/mfpeticco/karma-hand-metric)。
-- [NVIDIA Isaac Sim 文档](https://docs.isaacsim.omniverse.nvidia.com/)。
+- [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://arxiv.org/abs/2605.15548) — Martin Peticco and Pulkit Agrawal, 2026.
+- [Original KaRMA code repository](https://github.com/mfpeticco/karma-hand-metric).
+- [NVIDIA Isaac Sim documentation](https://docs.isaacsim.omniverse.nvidia.com/).
 
-[← DexDojo](../README.md) · [全部任务指南](../README.md#task-guides)
+[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)

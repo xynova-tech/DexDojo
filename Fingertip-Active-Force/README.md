@@ -1,40 +1,40 @@
-[← DexDojo](../README.md) · [全部任务指南](../README.md#task-guides)
+[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
 
-# 指尖主动力 · Fingertip Active Force
+# Fingertip Active Force
 
-**Task 4** · [▶ 演示 GIF](force.gif)
+**Task 4** · [▶ Demo](force.gif)
 
-在 Isaac Sim / PhysX 中，对指定手指沿目标运动方向施加主动关节力矩，测量指尖接触球体时传递给球体的力。
+Fingertip Active Force measures the contact force a robotic fingertip applies to a sphere in Isaac Sim / PhysX. Active joint torques drive the selected finger in the specified direction.
 
-[快速开始](#readme-4-setup) · [数据结果](#readme-4-outputs) · [任务说明](#readme-4-metrics) · [代码使用说明](#readme-4-code) · [参考文献](#readme-4-refs)
+[Quick Start](#readme-4-setup) · [Results](#readme-4-outputs) · [Task Description](#readme-4-metrics) · [Code Usage](#readme-4-code) · [References](#readme-4-refs)
 
-[![指尖主动力](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225)](force.gif)
+[![Fingertip Active Force](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225)](force.gif)
 
 <a id="readme-4-setup"></a>
 
-## 快速开始
+## Quick Start
 
-**运行环境**　Isaac Sim 6.1、NVIDIA GPU 和 Python 3.12。
+**Runtime environment**　Isaac Sim 6.1, an NVIDIA GPU, and Python 3.12.
 
-按平台选择下方的配置步骤。Bash runner 启动 Isaac Sim Kit，执行方向审计和接触力测试，并将配置、时序、日志和结果写入 `results/`。
+Follow the instructions for your platform. The Bash runners launch Isaac Sim Kit, run direction audits and contact force tests, and write configurations, time series, logs, and results to `results/`.
 
-> 更换 Isaac Sim 版本、驱动或安装路径后，先运行一个工况，检查模型导入、关节状态和接触行为。
+> After changing the Isaac Sim version, driver, or installation path, run one test case first to verify model import, joint states, and contact behavior.
 
 <a id="readme-4-linux"></a>
 
-### Linux 原生工作站
+### Native Linux workstation
 
-在 Linux x86_64、带 NVIDIA GPU 的主机安装兼容驱动，并按 [NVIDIA Isaac Sim 6.1 工作站安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html)安装 Isaac Sim。原生安装通常位于 `~/isaacsim`，GUI 入口为 `isaac-sim.sh`；当前 runner 使用 `/isaac-sim` 下的 headless 入口。因此，启动测试前需将 runner 的 Isaac Sim 路径和 Kit 进程预检配置为本机实际安装方式。
+On a Linux x86_64 host with an NVIDIA GPU, install a compatible driver and follow the [NVIDIA Isaac Sim 6.1 workstation installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html) to install Isaac Sim. A native installation typically resides in `~/isaacsim` and uses `isaac-sim.sh` to launch the GUI. The current runners use a headless launcher under `/isaac-sim`. Before starting the tests, configure the runners’ Isaac Sim path and Kit process checks to match your local installation.
 
 ```bash
-# 解压已下载的 Isaac Sim standalone 包并完成安装配置
+# Extract the downloaded standalone Isaac Sim package and complete the installation setup
 mkdir -p "$HOME/isaacsim"
 unzip "$HOME/Downloads/isaac-sim-standalone-6.1.0-linux-x86_64.zip" -d "$HOME/isaacsim"
 cd "$HOME/isaacsim"
 ./post_install.sh
 ```
 
-运行 `./isaac-sim.sh` 可在本机 GUI 中检查模型。批量运行前请关闭 GUI。接下来克隆仓库并安装 runner 依赖。
+Run `./isaac-sim.sh` to inspect models in the local GUI. Close the GUI before starting a batch. Then clone the repository and install the runner dependencies.
 
 ```bash
 mkdir -p "$HOME/work"
@@ -46,13 +46,13 @@ export ACCEPT_EULA=Y
 chmod +x scripts/run_*_isaac.sh
 ```
 
-配置启动路径和 Kit 进程检查后，从本任务项目目录启动 runner，例如 `./scripts/run_flex2_isaac.sh --max-parallel 5`。汇总图表和仿真数据保存在 `results/`。
+Configure the launch path and Kit process checks. From this task's project directory, start a runner with a command such as `./scripts/run_flex2_isaac.sh --max-parallel 5`. The runner saves summary plots and simulation data in `results/`.
 
 <a id="readme-4-container"></a>
 
-### Linux 容器
+### Linux container
 
-在 Linux x86_64、带 NVIDIA GPU 的主机安装兼容驱动和 NVIDIA Container Toolkit，参考 [NVIDIA Isaac Sim 6.1 容器安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_container.html)。容器内的 Isaac Sim 根目录为 `/isaac-sim`，`runheadless.sh` 和 `python.sh` 由 NVIDIA Isaac Sim 镜像提供。先在 Linux 主机克隆仓库：
+On a Linux x86_64 host with an NVIDIA GPU, install a compatible driver and the NVIDIA Container Toolkit. See the [NVIDIA Isaac Sim 6.1 container installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_container.html). Inside the container, the Isaac Sim root directory is `/isaac-sim`. The NVIDIA Isaac Sim image provides `runheadless.sh` and `python.sh`. First, clone the repository on the Linux host.
 
 ```bash
 mkdir -p "$HOME/work"
@@ -61,7 +61,7 @@ git clone https://github.com/xynova-tech/DexDojo.git DexDojo
 cd DexDojo
 ```
 
-从 DexDojo 仓库根目录启动容器并挂载仓库目录。命令会打开容器内的交互式 shell。
+From the DexDojo repository root, start the container and mount the repository directory. The command opens an interactive shell inside the container.
 
 ```bash
 docker run --rm -it --entrypoint bash --gpus all --network host \
@@ -70,7 +70,7 @@ docker run --rm -it --entrypoint bash --gpus all --network host \
   nvcr.io/nvidia/isaac-sim:6.1.0
 ```
 
-在容器的 shell 中，进入本任务项目目录，安装依赖并启动 runner。
+In the container shell, go to this task's project directory, install the dependencies, and start the runner.
 
 ```bash
 cd /workspace/DexDojo/Fingertip-Active-Force
@@ -82,21 +82,21 @@ export ACCEPT_EULA=Y
 ./scripts/run_flex2_isaac.sh --max-parallel 5
 ```
 
-容器内写入的 `results/` 会保存在挂载的主机仓库目录中。批量运行前检查并关闭同一环境中遗留的 Isaac Sim GUI 或 Kit 进程；runner 的 Kit 启动前检查也应适配当前容器。首次运行或更换版本、驱动时，先用一个工况验证，再提高并行度。
+Files written to `results/` in the container persist in the mounted repository directory on the host. Before running a batch, check for and close any remaining Isaac Sim GUI or Kit processes in the same environment. Adapt the runner’s pre-launch checks for Kit to the current container as well. On the first run or after a version or driver change, validate one test case before increasing parallelism.
 
 <a id="readme-4-windows"></a>
 
 ### Windows 11
 
-Windows 可安装 Isaac Sim 工作站版，用于本地打开 GUI、检查模型和查看 Stage。NVIDIA 的 [Isaac Sim 6.1 系统要求](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/requirements.html)列出 RTX 4080 / 16 GB 显存、32 GB 内存和 50 GB SSD 作为最低参考配置；Windows 10 不在该版本支持范围内。安装步骤见 [NVIDIA 工作站安装指南](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html)。
+You can install the workstation version of Isaac Sim on Windows to open the GUI locally, inspect models, and view the Stage. NVIDIA’s [Isaac Sim 6.1 system requirements](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/requirements.html) list an RTX 4080 with 16 GB of VRAM, 32 GB of RAM, and a 50 GB SSD as the minimum reference configuration. This version does not support Windows 10. For installation instructions, see the [NVIDIA workstation installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html).
 
 ```powershell
-# 解压 Isaac Sim standalone 到 C:\isaacsim 后
+# After extracting the standalone Isaac Sim package to C:\isaacsim
 cd C:\isaacsim
 .\post_install.bat
 ```
 
-运行 `.\isaac-sim.bat` 可在本机 GUI 中检查模型。检查后关闭 Isaac Sim，再克隆仓库并配置本地报告环境。
+Run `.\isaac-sim.bat` to inspect models in the local GUI. Close Isaac Sim when you finish. Then clone the repository and set up the local reporting environment.
 
 ```powershell
 New-Item -ItemType Directory -Force D:\work | Out-Null
@@ -107,134 +107,136 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements-isaac-host.txt
 ```
 
-- **本机运行**　仓库尚未提供 Windows runner。可将启动流程移植到 PowerShell `.ps1` 或其他 Windows 脚本，并调整 Isaac Sim 路径、环境变量、进程检查和 Python 调用。适配后可在本机 Isaac Sim 环境中执行方向审计和接触力测试。
-- **远程运行**　通过 SSH 登录 Linux 环境，执行现有的 `.sh` runner。
+The current `.sh` runners use Bash and Linux paths, so Windows PowerShell cannot run them directly.
+
+- **Run locally.** The repository does not yet include Windows runners. Port the launch procedure to PowerShell `.ps1` files or other Windows scripts. Adapt the Isaac Sim paths, environment variables, process checks, and Python calls. You can then run direction audits and contact force tests in your local Isaac Sim installation.
+- **Run remotely.** Connect to a Linux host over SSH and use the existing `.sh` runners.
 
 ```powershell
-ssh <用户>@<Linux主机>
+ssh <user>@<Linux-host>
 ```
 
-**代码使用说明**　[运行整手工况](#readme-4-run)
+**Code Usage**　[Run whole-hand tests](#readme-4-run)
 
 <a id="readme-4-outputs"></a>
 
-## 数据结果
+## Results
 
-评测对象
-:   每个工况对应一个手型、一根手指和一个运动方向。
+Test scope
+:   Each case tests one hand model, one finger, and one direction of motion.
 
-主要指标
-:   读取满载保持阶段的平均法向接触力，单位为牛顿（N）。
+Key metrics
+:   Mean normal contact force during the full-load hold, in newtons (N).
 
-比较方式
-:   按相同手指和方向比较已完成工况。缺失数据不补零，不计入综合榜。
+How to compare
+:   Match fingers and directions across completed cases. Never fill missing data with zeros. Force is excluded from the overall score.
 
-本任务独立报告各工况的指尖力，不计入综合榜。部分模型的 URDF 缺少 `effort` 信息，手型范围与三个核心任务不同。按同一手指和方向比较已完成工况，不设跨手型基线榜单。
+This task reports force by test case and does not contribute to the overall leaderboard. Some URDFs lack `effort` data, so the hands differ from those in the three core tasks. Compare completed cases for the same finger and direction. There is no cross-hand baseline ranking.
 
-### 读取结果
+### Read the results
 
-各手型的结果根目录见[模型配置与资源](#readme-4-section6)。每次运行都会在 `force_tests/parallel/` 下新建 `run_<UTC时间>/` 批次目录，保留之前的运行结果。
+The [model configuration table](#readme-4-section6) lists the results root for each hand. Under `force_tests/parallel/`, each run creates a new `run_<UTC-timestamp>/` batch directory and preserves previous runs.
 
-先查看套件汇总 Markdown 中的审计结果、工况状态和文件路径，再打开相应工况的 JSON 和 CSV。
+Start with the suite summary in Markdown. Check the audit results, case statuses, and file paths, then open the JSON and CSV files for the relevant case.
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| `suite_summary.json` | 整套运行的机器可读汇总，包含方向审计、工况状态及单工况文件路径 |
-| `*_detailed_summary.md` | 人工查看的工况汇总，列出状态、满载法向力、最大合力、接触率及相关文件链接 |
-| `cases/.../json/summary.json` | 单工况主要结果：力指标、状态、停止原因、effort 配置和仿真信息 |
-| `cases/.../csv/time_series.csv` | 逐步接触力、接触标记、关节位置/速度及驱动数据；具体列随手型 runner 略有差异 |
-| `cases/.../csv/contact_reports.jsonl` | PhysX 原始接触报告；runner 启用 Contact Report 时生成 |
-| 单工况配置快照、报告、GIF 和日志 | 记录该工况的配置与运行过程，具体文件名和路径由汇总 JSON 中的路径字段给出 |
+| `suite_summary.json` | Machine-readable summary of the entire suite run, including the direction audit, case statuses, and paths to individual case files |
+| `*_detailed_summary.md` | Human-readable summary of test cases with statuses, normal forces at full load, maximum resultant forces, contact rates, and links to related files |
+| `cases/.../json/summary.json` | Primary results for one test case, including force metrics, status, stop reason, effort settings, and simulation information |
+| `cases/.../csv/time_series.csv` | Per-step contact forces, contact flags, joint positions and velocities, and actuation data. Columns vary slightly across hand-specific runners. |
+| `cases/.../csv/contact_reports.jsonl` | Raw PhysX contact reports, generated when the runner enables Contact Report |
+| Configuration snapshot, report, GIF, and log for each case | Document the configuration and execution of the case. The path fields in the summary JSON specify the exact file names and paths. |
 
-- **主要字段**　先读取 `full_hold_force_mean_N` 和 `full_hold_force_max_N`。
-- **辅助字段**　结合 `max_force_resultant_N` 和 `contact_rate_full_hold` 解释结果。
-- **跨手型比较**　部分 suite 汇总使用手型专属字段名，请回到各工况的 `json/summary.json` 核对。完整数据可以记录为 0 N，未完成或缺失的数据不能补作 0 N。
+- **Primary fields.** Read `full_hold_force_mean_N` and `full_hold_force_max_N` first.
+- **Supporting fields.** Use `max_force_resultant_N` and `contact_rate_full_hold` for context.
+- **Comparing hands.** Some suite summaries use hand-specific field names. Check `json/summary.json` for each case. Complete data may include a recorded force of 0 N. Do not assign 0 N to incomplete or missing data.
 
-生成的运行结果位于 `.gitignore` 排除的 `results/` 下。需要共享或长期留档时，请按批次目录归档汇总 JSON/Markdown、单工况 JSON/CSV 及相应配置快照。
+Generated results are stored in `results/`, which is excluded by `.gitignore`. For sharing or long-term retention, archive the summary JSON and Markdown files, individual case JSON and CSV files, and corresponding configuration snapshots by batch directory.
 
 <a id="readme-4-metrics"></a>
 
-## 任务说明
+## Task Description
 
-### 完成条件与力指标
+### Completion criteria and force metrics
 
-按数据完整性判断工况是否完成。接触率描述接触情况，不设完成门槛。
+Completion depends on data integrity. Contact rate describes how often contact occurs. There is no minimum contact rate for completion.
 
-- **已完成**　`json/summary.json`、`csv/time_series.csv` 等核心文件完整，且时序覆盖配置要求的全部物理步数。数据完整但未发生接触时，记录 `0 N`。
-- **未完成**　数据缺失、截断、物理步数不足或 runner 报错。保留未完成状态，不补零。
+- **Complete.** Core outputs, including `json/summary.json` and `csv/time_series.csv`, are complete, and the time series covers all configured physics steps. Record `0 N` if no contact occurs in a complete case.
+- **Incomplete.** Data are missing or truncated, the step count falls short, or the runner reports an error. Keep the incomplete status and leave missing values unfilled.
 
-主要报告值为球体接触法向力，单位为牛顿（**N**）。关节 effort 命令不能代替指尖力测量值。各手型之间没有统一的积分分数。
+The primary measurement is the normal contact force on the sphere in newtons (**N**). Joint effort commands cannot substitute for fingertip force measurements. There is no unified score across hand models.
 
-| 指标 | 含义 | 结果字段 |
+| Metric | Definition | Result field |
 | --- | --- | --- |
-| 满载保持法向力均值 | 满载保持阶段报告的平均法向接触力；作为各工况的主要比较值 | `full_hold_force_mean_N` |
-| 满载保持法向力最大值 | 同一保持阶段采样到的最大法向接触力 | `full_hold_force_max_N` |
-| 最大接触合力 | 工况记录到的接触合力最大值，用于查看峰值载荷 | `max_force_resultant_N` |
-| 满载接触率 | 满载保持阶段被判定为有效接触的采样比例 | `contact_rate_full_hold` |
+| Mean normal force during the full-load hold | Average normal contact force reported during the full-load hold, used as the primary value for comparing test cases | `full_hold_force_mean_N` |
+| Maximum normal force during the full-load hold | Highest normal contact force sampled during the same hold phase | `full_hold_force_max_N` |
+| Maximum resultant contact force | Highest resultant contact force recorded over the test case, used to assess peak load | `max_force_resultant_N` |
+| Full-load contact rate | Proportion of samples classified as valid contact during the full-load hold | `contact_rate_full_hold` |
 
-具体数据以每工况 `json/summary.json` 和 `csv/time_series.csv` 为准。整手汇总 Markdown 用表格列出各工况结果；部分 runner 的 suite 汇总会使用手型专属字段名，必要时回到单工况 JSON 查看上述原始指标字段。
+Use `json/summary.json` and `csv/time_series.csv` for each test case as the authoritative data sources. The whole-hand Markdown summary lists the results for each case in a table. Some runners use hand-specific field names in their suite summaries. Refer to the individual case JSON file for the original metric fields listed above when needed.
 
-### 评测方法与配置
+### Methods and Configuration
 
 <a id="readme-4-section1"></a>
 
-**测量对象**
+**What the test measures**
 
-逐一测试手型支持的手指和运动方向组合，记录主动加载时的**指尖接触力**，用于比较不同手部模型和仿真配置的力输出。
+Test each combination of finger and direction supported by the hand. Record the **fingertip contact force** under active loading to compare force output across hand models and simulation configurations.
 
 <a id="readme-4-section2"></a>
 
-**测试流程与输出**
+**Test procedure and outputs**
 
-所有正式工况都在 Isaac Sim / PhysX 中运行。
+All official test cases run in Isaac Sim / PhysX.
 
-- **方向审计**　核对关节正负 effort 与屈曲、伸展、侧摆方向的对应关系。审计通过后才运行接触力工况。
-- **主要结果**　读取每个工况在满载保持阶段的法向力数据。结合关节力矩、关节运动、接触率和运行状态解释并核验结果。
+- **Direction audit.** Check how positive and negative joint effort map to flexion, extension, and lateral motion. Run contact force tests only after the audit passes.
+- **Primary output.** Read the normal force measurements during the full-load hold for each case. Use joint torque, joint motion, contact rate, and run status to interpret and verify the measurements.
 
 <a id="readme-4-section3"></a>
 
-**工况与初始状态**
+**Test cases and initial conditions**
 
-- **工况定义**　每个工况对应一只手、一个目标手指和一个运动方向，例如 `index_flexion` 或 `thumb_abduction`。仅测试该手型具备独立自由度的方向。
-- 场景中以球体作为接触对象。当前通用配置采用 **1 mm 初始表面间隙**，并隔离非目标碰撞；具体球体尺寸、接触几何和初始姿态记录在该工况的配置快照中。
-- 初始关节姿态按手型配置和 URDF 限位设置。非目标手指保持其规定初始姿态，未主动加载的关节保持在配置姿态；目标关节的机械限位处理遵循对应 runner 的规则。
-- 方向审计失败时，runner 会阻止相应手指的力测试，避免把反向运动误记为目标方向的力输出。
+- **Test case.** Each case specifies a hand, a target finger, and a direction, such as `index_flexion` or `thumb_abduction`. Test only directions for which the hand has an independent degree of freedom.
+- The contact object is a sphere. The current common configuration sets an **initial surface gap of 1 mm** and isolates non-target collisions. The configuration snapshot for each case records the sphere dimensions, contact geometry, and initial pose.
+- Initial joint positions follow the hand configuration and URDF limits. Non-target fingers remain in their prescribed initial poses, and joints without active loading remain at their configured positions. The corresponding runner determines how to handle mechanical limits on the target joints.
+- If the direction audit fails, the runner blocks force tests for the affected finger. This prevents the system from attributing force generated by reverse motion to the target direction.
 
 <a id="readme-4-section4"></a>
 
-**控制输入与观测量**
+**Control inputs and observations**
 
-- **动作输入**：runner 选择目标手指、运动方向和主动关节集合，并对这些关节施加 Direct Effort。加载幅值取自该手型 runner 配置的关节力矩上限，来源可能是 URDF 或手型专用数据/换算；加载符号由方向审计确认。加载时间表和物理步长以该 runner 的配置快照为准。
-- **主要观测**：球体与目标手指的 PhysX 接触数据，以及目标关节的位置、速度和 effort 命令/读数。逐步时序始终保存；runner 启用 Contact Report 时，还会保存原始接触报告。
-- **外部接口**：这是离线仿真评测任务，没有要求被测手接入实时遥操作器、相机或外部控制策略。
+- **Action inputs.** The runner applies Direct Effort to the active joints for the selected finger and direction. The torque limits come from the URDF or hand-specific data or conversions. The direction audit determines the sign. See the configuration snapshot for the loading schedule and physics time step.
+- **Primary observations.** The simulation records PhysX contact data between the sphere and the target finger, along with the positions, velocities, effort commands, and effort readings of the target joints. The per-step time series is always saved. When the runner enables Contact Report, it also saves the raw contact reports.
+- **External interfaces.** This offline simulation benchmark requires no connection between the hand under test and a real-time teleoperation device, camera, or external control policy.
 
 <a id="readme-4-section8"></a>
 
-**设计取舍与比较条件**
+**Design choices and comparison criteria**
 
-- 本项目的被测量是球体与目标指尖之间的 PhysX 接触力。关节 effort 是 runner 的驱动输入和力矩约束信息，不能直接替代指尖力结果。
-- 满载保持阶段的法向力均值作为主要工况结果；法向力最大值、最大接触合力和接触率保留为辅助解释项。
-- 每个手型只运行其模型与 runner 支持的手指/方向组合。关节映射、effort 限值、初始姿态、加载时间表和物理步长按手型配置记录，避免把不同模型差异隐藏在一个假定一致的参数中。
-- 方向审计作为力测试前置条件；结果中同时保留状态、停止原因和配置快照，便于区分有效测量、无接触和运行失败。
+- The measured quantity is the PhysX contact force between the sphere and the target fingertip. Joint effort provides the runner’s actuation input and torque constraint information. It cannot serve as a direct substitute for measured fingertip force.
+- The mean normal force during the full-load hold is the primary result for each test case. The maximum normal force, maximum resultant contact force, and contact rate provide additional context.
+- Each hand runs only the finger and direction combinations supported by its model and runner. Joint mappings, effort limits, initial poses, loading schedules, and physics time steps are recorded per hand configuration so that an assumption of uniform parameters does not obscure differences between models.
+- The direction audit is a prerequisite for force testing. Results include the status, stop reason, and configuration snapshot to help distinguish valid measurements, cases without contact, and failed runs.
 
 <a id="readme-4-section10"></a>
 
-### 已知限制
+### Known limitations
 
-- 结果反映当前 Isaac Sim / PhysX、资产、碰撞几何、求解参数和 runner 配置下的仿真接触力；它们不构成实物手的测力认证。
-- 各手型的 URDF effort 值及其 runner 采用的力矩上限来源并不完全相同；报告中的 effort 设定不能一概解释为电机连续额定力矩。
-- 可测工况数取决于每个模型暴露的独立关节自由度。模型不支持的方向不生成力值，也不以零值补齐。
-- 仓库 README 不固定单一基线数据集或跨手综合分数；每次运行的原始结果和时间戳汇总目录是结果依据。
+- The results reflect simulated contact forces for the current Isaac Sim / PhysX environment, assets, collision geometry, solver parameters, and runner configuration. They do not certify the force output of a physical hand.
+- Sources for URDF effort values and runner torque limits vary by hand. An effort setting does not necessarily represent a motor’s continuous rated torque.
+- The number of testable cases depends on the independent joint degrees of freedom exposed by each model. Unsupported directions produce no force values and are never filled in with zeros.
+- The repository README specifies no single fixed baseline dataset or composite score across hands. The raw results and timestamped summary directory for each run serve as the basis for that run’s results.
 
 <a id="readme-4-code"></a>
 
-## 代码使用说明
+## Code Usage
 
 <a id="readme-4-run"></a>
 
-### 运行整手工况
+### Run whole-hand tests
 
-默认并行度为 5。可用 `--max-parallel` 降低并行度，实际设置应结合 GPU 显存和同机负载。
+The default parallelism is 5. Use `--max-parallel` to reduce it based on available GPU memory and concurrent workloads.
 
 ```bash
 ./scripts/run_ability_hand_isaac.sh --max-parallel 5
@@ -253,22 +255,22 @@ ssh <用户>@<Linux主机>
 ./scripts/run_xhand1_pro_isaac.sh --max-parallel 5
 ```
 
-每个 runner 都支持查看参数。以下命令以其中一个 runner 为例。
+Each runner lists its parameters through its help option. The command below shows one example.
 
 ```bash
 ./scripts/run_flex2_isaac.sh --help
 ```
 
-- **执行顺序**　启动器先执行方向审计。审计失败时，跳过对应手指的力工况。每个 Kit 实例只执行一次方向审计或一个力工况，完成后关闭。
-- **进度与日志**　总控台约每 5 秒显示进度、活动 Kit 和累计用时。单工况日志记录运行状态和错误详情。
+- **Execution order.** The launcher runs the direction audit first. If it fails, the launcher skips force tests for the affected finger. Each Kit instance runs one audit or one force test case and then shuts down.
+- **Progress and logs.** The main console shows progress, active Kit instances, and elapsed time approximately every 5 seconds. Each case log records status and error details.
 
 <a id="readme-4-section6"></a>
 
-### 模型配置与资源
+### Model configuration and assets
 
-当前仓库提供以下整手 `.sh` runner。支持工况数按各手型实际独立自由度计算；结果默认写入各自独立的时间戳批次目录。
+The repository currently provides the following whole-hand `.sh` runners. The number of supported test cases depends on each hand’s actual independent degrees of freedom. By default, each runner writes results to its own timestamped batch directory.
 
-| 手型 | 支持工况数 | 启动器 | 默认结果目录 |
+| Hand model | Supported test cases | Launcher | Default results directory |
 | --- | --- | --- | --- |
 | PSYONIC Ability Hand | 11 | `run_ability_hand_isaac.sh` | `results/ability_hand/force_tests/parallel/` |
 | AgiBot OmniHand O10 | 14 | `run_agibot_omnihand_o10_isaac.sh` | `results/agibot_omnihand_o10/force_tests/parallel/` |
@@ -285,18 +287,18 @@ ssh <用户>@<Linux主机>
 | Wuji Hand 2.1 | 15 | `run_wuji_isaac.sh` | `results/wuji/force_tests/parallel/` |
 | XHAND 1 Pro | 15 | `run_xhand1_pro_isaac.sh` | `results/xhand1_pro/force_tests/parallel/` |
 
-每只手的上游模型、网格和来源说明位于相应 `assets/source/` 资产包；手型配置、关节映射和 runner 随对应套件保存在 `scripts/`。仿真导入产物保存在 `results/<hand>/isaac_assets/`，不覆盖源 URDF 或网格。
+Each hand’s `assets/source/` package contains the upstream model, meshes, and source information. The corresponding suite in `scripts/` includes the hand configuration, joint mappings, and runner. Simulation import artifacts are saved in `results/<hand>/isaac_assets/` without overwriting the source URDF or meshes.
 
 <a id="readme-4-refs"></a>
 
-## 参考文献
+## References
 
 <a id="readme-4-section11"></a>
 
-**参考资料与附录**
+**References and appendices**
 
-- 从 URDF 到 Isaac Sim 整手 runner 的适配说明 `docs/urdf_to_isaac_runner_skill.md`
-- 整手 runner 启动说明 `scripts/ISAAC_SUITE_LAUNCHERS.md`
-- 各手型资产的上游来源、许可证与版本记录：见 `assets/source/<hand>/README.md` 及仓库中的对应来源清单。
+- Adapting a URDF model to an Isaac Sim whole-hand runner `docs/urdf_to_isaac_runner_skill.md`
+- Launching whole-hand runners `scripts/ISAAC_SUITE_LAUNCHERS.md`
+- For the upstream sources, licenses, and version history of each hand’s assets, see `assets/source/<hand>/README.md` and the corresponding source manifest in the repository.
 
-[← DexDojo](../README.md) · [全部任务指南](../README.md#task-guides)
+[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)

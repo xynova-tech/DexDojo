@@ -2,88 +2,88 @@
   <img src="assets/dexdojo/dexdojo-logo.svg" width="304" alt="DexDojo">
 </p>
 
-<h2 align="center">灵巧手操作能力评测基准</h2>
+<h2 align="center">Quantifying Dexterity in Robotic Hands</h2>
 
 <p align="center">
-  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg" width="116" height="30" alt="官网主页"></a>
-  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg" width="116" height="30" alt="任务文档"></a>
-  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg" width="116" height="30" alt="快速开始"></a>
+  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg?v=20261228-en" width="150" height="30" alt="Official Website"></a>
+  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg?v=20261228-en" width="150" height="30" alt="Task Documentation"></a>
+  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg?v=20261228-en" width="130" height="30" alt="Quick Start"></a>
 </p>
 
-**DexDojo 是面向灵巧手开发者的公共评测基准。** 通过统一的评测任务、量化指标和可复现的评测流程，帮助开发者直观比较不同灵巧手的操作能力，了解各自的性能优势与局限，为灵巧手选型、设计优化和算法开发提供参考。
+**DexDojo is a public benchmark for dexterous hand developers.** With standardized tasks, quantitative metrics, and reproducible evaluation procedures, DexDojo helps developers compare the manipulation capabilities of different hands and identify their strengths and limitations. These insights help developers select the right hand, refine its design, and develop algorithms.
 
 <table width="100%">
 <tr>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif?v=20261225" width="170" alt="包络抓握"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><strong>包络抓握</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">▶ 包络抓握</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif?v=20261225" width="170" alt="Enveloping Grasp"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><strong>Enveloping Grasp</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">▶ Enveloping Grasp</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225" width="170" alt="空间可达"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><strong>空间可达</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">▶ 掌内滚球</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225" width="170" alt="Spatial Reachability"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><strong>Spatial Reachability</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">▶ In-Hand Rolling</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Thumb-Opposition/opposition.gif?v=20261225" width="170" alt="拇指对合"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition"><strong>拇指对合</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition">▶ 拇指对合</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Thumb-Opposition/opposition.gif?v=20261225" width="170" alt="Thumb Opposition"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition"><strong>Thumb Opposition</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition">▶ Thumb Opposition</a>
 </td>
 <td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225" width="170" alt="指尖主动力"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><strong>指尖主动力</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">▶ 食指屈曲</a>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225" width="170" alt="Fingertip Active Force"></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><strong>Fingertip Active Force</strong></a><br>
+  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">▶ Index Flexion</a>
 </td>
 </tr>
 </table>
 
 <a id="updates"></a>
 
-## 更新动态
+## News
 
-- **2026-12-28 — 空间可达指南更新。** 新增[空间可达基线](Spatial-Reachability/README.md#readme-2-baseline)及运动学、静态支撑与触觉覆盖明细，补充安装命令和拇食滚球示例。
-- **2026-12-18 — 包络抓握 2.5.0 评分更新。** 按新规则复算了 12 款灵巧手的 420 次历史试验。主测覆盖 52/60 个手型与球径组合，加入 S65 补测后覆盖 60/60。补测不计入正式得分。
-- **2026-12-16 — 指尖主动力指南更新。** 分别说明 Linux 原生工作站、Linux 容器和 Windows 11 的使用方法，并说明如何区分零力值与缺失数据。
-- **2026-12-03 — 空间可达评测。** 记录了运动学可达性、准静态受力与触觉覆盖的评测方法。
+- **2026-12-28 — Spatial Reachability guide updated.** Added [Spatial Reachability baselines](Spatial-Reachability/README.md#readme-2-baseline), detailed kinematic, static support and tactile results, installation commands and a thumb–index rolling example.
+- **2026-12-18 — Enveloping Grasp 2.5.0 scoring update.** We rescored 420 past trials across 12 hands. Primary trials covered 52/60 hand–diameter combinations. Supplementary S65 trials brought coverage to 60/60 without affecting official scores.
+- **2026-12-16 — Fingertip Active Force guide update.** The guide now covers native Linux workstations, Linux containers, and Windows 11 separately and explains how to distinguish zero force from missing data.
+- **2026-12-03 — Spatial Reachability.** Documented how to evaluate kinematic reachability, quasi-static forces and tactile coverage.
 
 <a id="task-guides"></a>
 
-## 任务文档
+## Documentation
 
-**3 项核心任务**分别评测包络抓握、空间可达和拇指对合。**指尖主动力**是独立参考指标，以牛顿（N）计，不计入加权总分。
+**3 core tasks** measure Enveloping Grasp, Spatial Reachability, and Thumb Opposition. **Fingertip Active Force** is reported separately in newtons (N) and does not contribute to the weighted score.
 
-| 任务指南 | 评测内容 | 主要指标 |
+| Guide | What it measures | Key metrics |
 | --- | --- | --- |
-| [包络抓握 · Enveloping Grasp](https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp) | 控制不同灵巧手在相同规则下抓取不同尺寸的球，评估灵巧手对球体的包络效果与触觉传感器覆盖的效果。 | 抓取稳定性、球面接触范围、触觉有效区域与触觉传感器面积的占比。 |
-| [空间可达 · Spatial Reachability](https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability) | 在全手碰撞约束下，采用不同手指组合滚动球体，评估灵巧手对球体的平移与姿态重定向能力及其空间可达范围。 | 可达性 A、可达质量 Q、仿真静力学 G 和拇食触觉 H。 |
-| [拇指对合 · Thumb Opposition](https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition) | 评测拇指与其余四指的指尖、指腹及掌部之间的无碰撞对掌可达范围与操作空间。 | 可达覆盖（50%）、质量加权工作空间（40%）和人手仿生（10%）。 |
-| [指尖主动力 · Fingertip Active Force](https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force) | 测量指尖沿指定方向主动施力时传递给球体的接触力。 | 已完成工况在满载保持阶段的平均法向接触力（N） |
+| [Enveloping Grasp](https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp) | Have different dexterous hands grasp spheres of various sizes under the same rules. Assess how well each hand envelops the sphere and how effectively its tactile sensors cover the contact area. | Grasp stability, contact coverage on the sphere’s surface, and the ratio of the effective tactile sensing area to the total tactile sensor area. |
+| [Spatial Reachability](https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability) | Roll a sphere with different finger combinations under whole-hand collision constraints. Assess the hand’s ability to translate and reorient the sphere and measure the workspace the sphere can reach. | Reachability (A), reachability quality (Q), simulated statics (G) and thumb–index tactile coverage (H). |
+| [Thumb Opposition](https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition) | Measure the collision-free range and workspace of thumb opposition to the fingertips and finger pads of the other four fingers and to the palm. | Reach coverage (50%), quality-weighted workspace (40%) and human likeness (10%). |
+| [Fingertip Active Force](https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force) | Measure the contact force a fingertip applies to a sphere in a specified direction. | Mean normal contact force (N) during the full-load hold for completed test cases |
 
-[环境与依赖](#environment) · [代码与数据](#entry-points) · [引用](#citation) · [许可证](#license)
+[Requirements](#environment) · [Code and data](#entry-points) · [Citation](#citation) · [License](#license)
 
 <a id="quick-start"></a>
 
-## 快速开始
+## Quick Start
 
-> 本仓库包含中文指南和演示 GIF。各任务源码、模型和数据将在后续上传到对应任务项目目录。
+> This repository contains English guides and demo GIFs. Source code, models, and data will be added to the corresponding task directories as they are released.
 
 <a id="recalculate"></a>
 
-### 用已有数据复算包络抓握得分
+### Recalculate grasp scores from existing data
 
-只需 Python 3 标准库。在 `Grasp_Coverage` 根目录下，确认 `examples/` 中有 `score_inputs.csv` 和 `score_status.csv`，然后运行以下命令。
+This example requires only the Python 3 standard library. From the `Grasp_Coverage` root, check that `examples/` contains both `score_inputs.csv` and `score_status.csv`. Then run the command below.
 
 ```bash
 python -B scripts/score_palm.py --inputs examples/score_inputs.csv --out ../score_check
 ```
 
-**输出**　`../score_check/hands.csv` 包含五档综合分。按球径和试次追溯结果时，分别查看 `diameters.csv` 和 `trials.csv`。复算使用已有记录，无需启动物理仿真。
+**Output**　Read the composite score across five diameters in `../score_check/hands.csv`. Use `diameters.csv` for the breakdown by diameter and `trials.csv` for individual grasps. Recalculation uses existing records and requires no physics simulation.
 
 <a id="simulate"></a>
 
-**在仿真中运行一次抓握**
+**Simulate a single grasp**
 
-使用随附的 Arc Four 模型。按[仿真环境说明](Enveloping-Grasp/README.md#readme-1-setup)配置 Isaac Lab。在 `Grasp_Coverage` 根目录打开 Bash，在同一会话中执行两组命令。
+Use the bundled Arc Four model. Set up Isaac Lab using the [simulation setup instructions](Enveloping-Grasp/README.md#readme-1-setup). Run both command blocks in the same Bash session from the `Grasp_Coverage` root.
 
 ```bash
 hand=examples/arc_four/hand.yaml
@@ -92,20 +92,20 @@ python -B -m grasp_coverage inspect --hand "$hand"
 python -B -m grasp_coverage --root "$work" prepare --hand "$hand"
 ```
 
-打开 `prepare` 输出目录中的 `calibration.html`，核对掌心、指向和点位。在同一终端用 6 cm 球执行 C0 抓取，再核验试次证据。
+Open `calibration.html` in the output directory from `prepare`. Check the palm center, finger direction, and placement points. In the same terminal, run a C0 grasp with a 6 cm sphere and verify the trial evidence.
 
 ```bash
 python -B -m grasp_coverage --root "$work" run --hand "$hand" --batch first --diameter 6 --seat C0
 python -B -m grasp_coverage --root "$work" verify --batch first
 ```
 
-**输出**　结果保存在 `../my_first_run/outputs/first/`。单次仿真只覆盖一个起点和一种球径，无法据此计算五档综合分。
+**Output**　Find the results in `../my_first_run/outputs/first/`. A single trial covers one starting point and one sphere diameter. The composite score requires all five diameters.
 
 <a id="thumb-test"></a>
 
-**用自己的 URDF 评测拇指对合**
+**Evaluate thumb opposition with your URDF**
 
-准备四指手或五指手的 URDF 和配套网格。进入包含 `thumb_opposition/` 的目录，将命令中的示例路径替换为实际路径。示例在 CPU 上运行，使用与基线榜单相同的 Newton 后端。
+Prepare the URDF and meshes for a four- or five-finger hand. Open the directory containing `thumb_opposition/` and substitute your URDF path in the command below. This example runs on the CPU with Newton, the backend used for the baseline leaderboard.
 
 ```bash
 pip install numpy scipy trimesh
@@ -113,28 +113,28 @@ pip install newton
 python thumb_opposition/evaluate_urdf.py --urdf path/to/hand.urdf --backend newton --device cpu --out result_nw.json
 ```
 
-**输出**　打开 `result_nw.json`，先检查 `audit_summary`，再读取 `score`。通过 `k_targets` 和 `o_targets` 定位未达标的靶点。总分仅适用于拇指对合。
+**Output**　In `result_nw.json`, check `audit_summary` before reading `score`. Use `k_targets` and `o_targets` to locate missed targets. The total score applies only to Thumb Opposition.
 
-[空间可达安装与首次运行](Spatial-Reachability/README.md#readme-2-run) · [指尖主动力运行环境与命令](Fingertip-Active-Force/README.md#readme-4-setup) · [指尖主动力输出文件](Fingertip-Active-Force/README.md#readme-4-outputs)
+[Spatial Reachability setup and first run](Spatial-Reachability/README.md#readme-2-run) · [Fingertip Active Force setup and commands](Fingertip-Active-Force/README.md#readme-4-setup) · [Fingertip Active Force outputs](Fingertip-Active-Force/README.md#readme-4-outputs)
 
 <a id="environment"></a>
 
-## 环境与依赖
+## Requirements
 
-检查 URDF 中的关节限位、传动关系和网格路径。计算触觉指标时，还需核对感应点或感应区域与连杆的配准关系。
+Check joint limits, transmission relationships, and mesh paths in the URDF. For tactile metrics, also check how sensing points or regions are registered to each link.
 
-| 任务 | 环境与依赖 |
+| Task | Environment and dependencies |
 | --- | --- |
-| 包络抓握 · Enveloping Grasp | 离线复算只需 Python 3 标准库和随包 CSV。仿真需要 Isaac Lab、Isaac Sim、PhysX 和兼容的 NVIDIA GPU。见[仿真环境说明](Enveloping-Grasp/README.md#readme-1-setup)。 |
-| 空间可达 · Spatial Reachability | 在 Linux 下使用 Bash 和项目 Python 环境。首次试跑仅需 CPU，静态支撑仿真使用 Isaac Sim 自带的 Python。参见[安装与首次运行](Spatial-Reachability/README.md#readme-2-run)。 |
-| 拇指对合 · Thumb Opposition | 使用带网格的四指或五指手 URDF 离线计算。安装 NumPy、SciPy、Trimesh，碰撞后端默认为 NVIDIA Newton，也可用 MuJoCo。 |
-| 指尖主动力 · Fingertip Active Force | Isaac Sim 6.1、NVIDIA GPU、Python 3.12 和 Bash。现有整手脚本在 Linux 下执行。Windows 11 可用于模型检查和报告处理，也可通过 SSH 连接 Linux 主机。 |
+| Enveloping Grasp | Offline scoring needs only the Python 3 standard library and bundled CSV files. Simulation requires Isaac Lab, Isaac Sim, PhysX, and a compatible NVIDIA GPU. See [simulation setup](Enveloping-Grasp/README.md#readme-1-setup). |
+| Spatial Reachability | Use Bash on Linux and the project’s Python environment. The initial test runs on the CPU. Static support simulation uses Isaac Sim’s bundled Python. See [installation and first run](Spatial-Reachability/README.md#readme-2-run). |
+| Thumb Opposition | Run offline with a four- or five-finger hand URDF and its meshes. Install NumPy, SciPy, and Trimesh. Collision detection uses NVIDIA Newton by default. MuJoCo is optional. |
+| Fingertip Active Force | Isaac Sim 6.1, an NVIDIA GPU, Python 3.12, and Bash. The current whole-hand scripts run on Linux. On Windows 11, you can inspect models, process reports, or connect to a Linux host via SSH. |
 
 <a id="entry-points"></a>
 
-## 项目结构与代码入口
+## Project Structure
 
-目录树展示中文总览与四个任务项目的结构。各任务的演示资源位于对应项目目录中，后续源码也上传到对应项目目录。下表中的代码和数据路径均相对于各任务项目目录。
+The tree shows the DexDojo repository and its four task projects. Demo assets are stored in the corresponding task directories, and source code will be added there as it is released. Code and data paths in the table are relative to each task project root.
 
 ```text
 .
@@ -142,9 +142,7 @@ python thumb_opposition/evaluate_urdf.py --urdf path/to/hand.urdf --backend newt
 ├── LICENSE
 ├── assets/dexdojo/
 │   ├── dexdojo-logo.svg
-│   ├── leaderboard-preview.svg
 │   ├── nav-home.svg
-│   ├── nav-leaderboard.svg
 │   ├── nav-quick-start.svg
 │   └── nav-task-guides.svg
 ├── Enveloping-Grasp/
@@ -161,23 +159,23 @@ python thumb_opposition/evaluate_urdf.py --urdf path/to/hand.urdf --backend newt
     └── force.gif
 ```
 
-| 任务 | 代码与数据入口 |
+| Task | Code and data entry points |
 | --- | --- |
-| 包络抓握 · Enveloping Grasp | `scripts/score_palm.py` 用于离线复算，`python -B -m grasp_coverage` 用于单次仿真，`scripts/run420.py` 用于正式批次。 |
-| 空间可达 · Spatial Reachability | `robots/metric_profiles/` 存放模型配置。`experiments/multi_hand_urdf/benchmark.py` 用于正式运动学评测。参见[运行命令](Spatial-Reachability/README.md#readme-2-kinematics)。 |
-| 拇指对合 · Thumb Opposition | `thumb_opposition/evaluate_urdf.py` 用于评测单个手部模型，`thumb_opposition/report.py` 用于生成报告。 |
-| 指尖主动力 · Fingertip Active Force | `assets/source/` 存放源模型，`scripts/` 包含各手型的启动脚本，`results/` 保存分批次的运行结果。 |
+| Enveloping Grasp | Use `scripts/score_palm.py` for offline recalculation, `python -B -m grasp_coverage` for a single simulation, and `scripts/run420.py` for a full batch. |
+| Spatial Reachability | Model profiles are in `robots/metric_profiles/`. Run `experiments/multi_hand_urdf/benchmark.py` for the full kinematic evaluation. See [commands](Spatial-Reachability/README.md#readme-2-kinematics). |
+| Thumb Opposition | Use `thumb_opposition/evaluate_urdf.py` to evaluate one hand model and `thumb_opposition/report.py` to generate reports. |
+| Fingertip Active Force | Source models are in `assets/source/`, hand-specific launchers in `scripts/`, and batch results in `results/`. |
 
 <a id="citation"></a>
 
-## 引用
+## Citation
 
-如果 DexDojo 对你的研究有所帮助，欢迎引用本项目。
+If you find DexDojo useful in your research, please consider citing our work.
 
-正式引用信息将在后续发布。
+Formal citation information will be published later.
 
 <a id="license"></a>
 
-## 许可证
+## License
 
-基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源。
+Released under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
