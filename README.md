@@ -1,38 +1,32 @@
 <p align="center">
-  <img src="assets/dexdojo/dexdojo-logo.svg" width="304" alt="DexDojo">
+<img alt="DexDojo" src="assets/dexdojo/dexdojo-logo.svg" width="240"/>
 </p>
-
 <h2 align="center">Quantifying Dexterity in Robotic Hands</h2>
-
-<p align="center">
-  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg?v=20261228-en" width="150" height="30" alt="Official Website"></a>
-  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg?v=20261228-en" width="150" height="30" alt="Task Documentation"></a>
-  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg?v=20261228-en" width="130" height="30" alt="Quick Start"></a>
-</p>
+<nav class="badges"><a href="https://dexdojo.ai/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank"><svg fill="none" height="15" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M2 11L12 2L22 11M5 9V21H19V9M10 21V14H14V21"></path></svg>Official Website</a><a href="#task-guides"><svg fill="none" height="15" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"></path></svg>Task Documentation</a><a href="#quick-start"><svg fill="none" height="15" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M3 4H21V20H3ZM7 9L10 12L7 15M13 15H18"></path></svg>Quick Start</a></nav>
 
 **DexDojo is a public benchmark for dexterous hand developers.** With standardized tasks, quantitative metrics, and reproducible evaluation procedures, DexDojo helps developers compare the manipulation capabilities of different hands and identify their strengths and limitations. These insights help developers select the right hand, refine its design, and develop algorithms.
 
-<table width="100%">
+<table>
 <tr>
-<td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif?v=20261225" width="170" alt="Enveloping Grasp"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp"><strong>Enveloping Grasp</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">▶ Enveloping Grasp</a>
+<td align="left" valign="top" width="25%">
+<a aria-label="Enveloping Grasp" href="Enveloping-Grasp/grasp.gif"><img alt="Enveloping Grasp" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif" width="100%"/></a><br/>
+<strong><a href="https://github.com/xynova-tech/DexDojo/tree/main/Enveloping-Grasp">Enveloping Grasp</a></strong><br/>
+<sub><a aria-label="Enveloping Grasp" href="Enveloping-Grasp/grasp.gif">▶ Enveloping Grasp</a></sub>
 </td>
-<td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225" width="170" alt="Spatial Reachability"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability"><strong>Spatial Reachability</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">▶ In-Hand Rolling</a>
+<td align="left" valign="top" width="25%">
+<a aria-label="In-Hand Rolling (Thumb–index)" href="Spatial-Reachability/reach.gif"><img alt="In-Hand Rolling" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif" width="100%"/></a><br/>
+<strong><a href="https://github.com/xynova-tech/DexDojo/tree/main/Spatial-Reachability">Spatial Reachability</a></strong><br/>
+<sub><a aria-label="In-Hand Rolling (Thumb–index)" href="Spatial-Reachability/reach.gif">▶ In-Hand Rolling</a></sub>
 </td>
-<td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Thumb-Opposition/opposition.gif?v=20261225" width="170" alt="Thumb Opposition"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition"><strong>Thumb Opposition</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition">▶ Thumb Opposition</a>
+<td align="left" valign="top" width="25%">
+<a aria-label="Thumb Opposition" href="Thumb-Opposition/opposition.gif"><img alt="Thumb Opposition" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Thumb-Opposition/opposition.gif" width="100%"/></a><br/>
+<strong><a href="https://github.com/xynova-tech/DexDojo/tree/main/Thumb-Opposition">Thumb Opposition</a></strong><br/>
+<sub><a aria-label="Thumb Opposition" href="Thumb-Opposition/opposition.gif">▶ Thumb Opposition</a></sub>
 </td>
-<td width="25%" align="center" valign="top">
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><img src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225" width="170" alt="Fingertip Active Force"></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force"><strong>Fingertip Active Force</strong></a><br>
-  <a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">▶ Index Flexion</a>
+<td align="left" valign="top" width="25%">
+<a aria-label="Index Flexion" href="Fingertip-Active-Force/force.gif"><img alt="Index Flexion" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif" width="100%"/></a><br/>
+<strong><a href="https://github.com/xynova-tech/DexDojo/tree/main/Fingertip-Active-Force">Fingertip Active Force</a></strong><br/>
+<sub><a aria-label="Index Flexion" href="Fingertip-Active-Force/force.gif">▶ Index Flexion</a></sub>
 </td>
 </tr>
 </table>
@@ -65,7 +59,7 @@
 
 ## Quick Start
 
-> This repository contains English guides and demo GIFs. Source code, models, and data will be added to the corresponding task directories as they are released.
+> The package includes guides, videos, and images. Each example runs independently. Get the code, models, and data from the corresponding task project first.
 
 <a id="recalculate"></a>
 
@@ -172,7 +166,15 @@ The tree shows the DexDojo repository and its four task projects. Demo assets ar
 
 If you find DexDojo useful in your research, please consider citing our work.
 
-Formal citation information will be published later.
+```bibtex
+% Example only. Official citation details are pending.
+@misc{dexdojo2026,
+  title  = {DexDojo: [Official Title]},
+  author = {[Author List]},
+  year   = {2026},
+  url    = {[Official Project URL]}
+}
+```
 
 <a id="license"></a>
 

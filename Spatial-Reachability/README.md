@@ -1,5 +1,3 @@
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
-
 # Spatial Reachability
 
 **Task 2** · [▶ Demo](reach.gif)
@@ -8,7 +6,7 @@ Spatial Reachability uses KaRMA and Isaac Sim to assess kinematic reachability, 
 
 [Quick Start](#readme-2-run) · [Results](#readme-2-baseline) · [Task Description](#readme-2-score) · [Code Usage](#readme-2-code) · [References](#readme-2-refs)
 
-[![Spatial Reachability](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif?v=20261225)](reach.gif)
+<a href="reach.gif"><img alt="Play Prima 1 · In-hand rolling" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Spatial-Reachability/reach.gif" width="232"/></a>
 
 <a id="readme-2-run"></a>
 
@@ -149,7 +147,7 @@ Static support results in Isaac Sim
 
 The thumb and index finger hold a 30 mm, 15 g sphere. A cell passes only if all three initial offsets pass. The lower bound on coverage is the fraction of cells reachable from the best initial state that have passed verification. Only scored models with static support results are shown.
 
-| Right-hand model | Passed / reachable cells | Pending cells | Coverage lower bound | $`T_{g,\text{sim}}`$ | Statics G |
+| Right-hand model | Passed / reachable cells | Pending cells | Coverage lower bound | Tg,sim | Statics G |
 | --- | --- | --- | --- | --- | --- |
 | Wuji Hand 2.2 (Cover) | 1,681 / 3,565 | 0 | 47.15% | 0.06916067 | 100.00 |
 | Prima 1 Plus | 1,364 / 2,785 | 0 | 48.98% | 0.05411213 | 88.45 |
@@ -180,9 +178,9 @@ The lower bound counts only verified passes. The upper bound assumes that every 
 
 Thumb–index tactile coverage results
 
-$`T_{\text{touch}}`$ measures the normalized volume of sphere-center positions with tactile coverage. $`U_2`$ measures tactile surface utilization across the two fingers. Only scored models with thumb–index tactile results are shown.
+T\_touch measures the normalized volume of sphere-center positions with tactile coverage. U₂ measures tactile surface utilization across the two fingers. Only scored models with thumb–index tactile results are shown.
 
-| Right-hand model | $`T_{\text{touch}}`$ | $`U_2`$ | Thumb–index tactile coverage H |
+| Right-hand model | T\_touch | U₂ | Thumb–index tactile coverage H |
 | --- | --- | --- | --- |
 | Wuji Hand 2.2 (Cover) | 0.049124 | 52.52% | 81.42 |
 | Prima 1 Plus | 0.087555 | 76.21% | 92.17 |
@@ -208,22 +206,22 @@ Exclude invalid extensions. Distinguish no feasible starts, insufficient samples
 
 **Variable definitions**
 
-- $`\Delta`$ is the edge length of a sphere-center grid cell, currently 6 mm.
-- $`L_{\text{ref}}`$ is the reference hand length. It equals the maximum distance between finger bases plus the median kinematic chain length across fingers.
-- $`N_s`$ is the number of connected sphere-center cells reachable from valid initial state `s`.
+- `Δ` is the edge length of a sphere-center grid cell, currently 6 mm.
+- `L_ref` is the reference hand length. It equals the maximum distance between finger bases plus the median kinematic chain length across fingers.
+- `N_s` is the number of connected sphere-center cells reachable from valid initial state `s`.
 - `K` contains the three valid, untruncated starts with the most reachable cells.
-- $`B_{sv}`$ is the number of orientation bins reachable in sphere-center cell `v` from initial state `s`. The current configuration allows up to 228 bins.
-- $`N_{\text{champ}}`$ is the largest reachable cell count across all valid initial states, given by $`\max(N_s)`$.
+- `B_sv` is the number of orientation bins reachable in sphere-center cell `v` from initial state `s`. The current configuration allows up to 228 bins.
+- `N_champ` is the largest reachable cell count across all valid initial states, given by `max(N_s)`.
 
 For each model version, finger combination and batch, the valid start reaching the most cells is the translational champion. Isaac Sim tests the first grasp reaching each cell of this workspace. Quasi-static and tactile evaluations use their own batch’s champion workspace and saved trajectories. Record each batch separately.
 
 | Metric | Definition | Interpretation |
 | --- | --- | --- |
-| $`V_{\max}`$ | $`\max(N_s)\times\Delta^3`$ | Maximum absolute translational workspace volume |
-| `T` | $`\mathrm{mean}_{K}\left[N_s\left(\Delta/L_{\text{ref}}\right)^3\right]`$ | Normalized translation |
+| `V_max` | `max(N_s) × Δ³` | Maximum absolute translational workspace volume |
+| `T` | `mean_K[N_s × (Δ/L_ref)³]` | Normalized translation |
 | `R` | `mean_K[mean orientation bin count for up to 5 cells with the highest bin counts per initial state / 228]` | Reorientation at the best local positions |
-| `S` | $`\mathrm{median}(N_s)/\max(N_s)`$ | Stability of workspace size across valid initial states |
-| `J` | $`\mathrm{mean}_{K}\left[\left(\Delta/L_{\text{ref}}\right)^3\sum_v\left(B_{sv}/228\right)\right]`$ | Joint coverage of positions and orientations |
+| `S` | `median(N_s) / max(N_s)` | Stability of workspace size across valid initial states |
+| `J` | `mean_K[(Δ/L_ref)³ × Σ_v(B_sv/228)]` | Joint coverage of positions and orientations |
 
 J differs from T × R. S measures how workspace size varies across valid initial states. It does not measure the success rate of initial grasps. The definition of orientation bins for multi-finger grasps and the comparability of results across finger combinations still require verification.
 
@@ -260,18 +258,18 @@ The quasi-static evaluation uses the kinematic workspace of the Translational Ch
 **Variable definitions**
 
 - `m` is the mass of the standard sphere.
-- $`N_{\text{champ}}`$ is the number of sphere-center cells reachable from the Translational Champion.
-- $`N_g(m)`$ counts the cells in that workspace that pass the quasi-static force checks for a sphere of mass `m`. Every saved substep on the first path from the initial grasp to a given cell must pass for that cell to count.
-- $`V_g(m)`$ is the absolute volume of the workspace that satisfies the quasi-static constraints, given by $`N_g(m)\times\Delta^3`$.
+- `N_champ` is the number of sphere-center cells reachable from the Translational Champion.
+- `N_g(m)` counts the cells in that workspace that pass the quasi-static force checks for a sphere of mass `m`. Every saved substep on the first path from the initial grasp to a given cell must pass for that cell to count.
+- `V_g(m)` is the absolute volume of the workspace that satisfies the quasi-static constraints, given by `N_g(m) × Δ³`.
 
 | Metric | Definition | Interpretation |
 | --- | --- | --- |
-| $`V_g(m)`$ | $`N_g(m)\times\Delta^3`$ | Absolute quasi-static workspace volume at the specified sphere mass |
-| $`T_g(m)`$ | $`N_g(m)\left(\Delta/L_{\text{ref}}\right)^3`$ | Normalized quasi-static workspace volume at the specified sphere mass |
-| $`C_g(m)`$ | $`N_g(m)/N_{\text{champ}}`$ | Fraction of the workspace retained under quasi-static constraints |
-| $`m_{90}`$ | Largest tested sphere mass for which $`C_g(m)\geq 90\%`$ | Quasi-static load capacity while retaining at least 90% of the kinematic workspace |
+| `V_g(m)` | `N_g(m) × Δ³` | Absolute quasi-static workspace volume at the specified sphere mass |
+| `Tg(m)` | `N_g(m) × (Δ/L_ref)³` | Normalized quasi-static workspace volume at the specified sphere mass |
+| `C_g(m)` | `N_g(m) / N_champ` | Fraction of the workspace retained under quasi-static constraints |
+| `m90` | Largest tested sphere mass for which `C_g(m) ≥ 90%` | Quasi-static load capacity while retaining at least 90% of the kinematic workspace |
 
-The quasi-static test uses a 15 g baseline and a mass scan from 0 to 250 g. The static score uses normalized support space $`T_{g,\text{sim}}`$ from Isaac Sim.
+The quasi-static test uses a 15 g baseline and a mass scan from 0 to 250 g. The static score uses normalized support space `T_g,sim` from Isaac Sim.
 
 If the hand retains at least 90% of its workspace at 250 g, report m90 as `≥250 g`. This indicates that the hand reached the upper limit of the current mass sweep. Its actual maximum load remains unknown.
 
@@ -285,25 +283,25 @@ For tactile workspace, use the first grasp reaching each cell of the champion wo
 
 **Variable definitions**
 
-- $`N_{\text{champ}}`$ is the number of sphere-center cells reachable from the Translational Champion.
-- $`N_{\text{touch}}`$ counts cells in that workspace where at least one participating finger contacts the sphere within a registered tactile region in the first pose to reach the cell.
-- $`A_{\text{ref}}`$ is the reference surface area of the registered tactile regions on the participating fingers.
-- $`d(x)`$ is the distance along the tactile surface from point `x` to the nearest valid contact projection.
+- `N_champ` is the number of sphere-center cells reachable from the Translational Champion.
+- `N_touch` counts cells in that workspace where at least one participating finger contacts the sphere within a registered tactile region in the first pose to reach the cell.
+- `A_ref` is the reference surface area of the registered tactile regions on the participating fingers.
+- `d(x)` is the distance along the tactile surface from point `x` to the nearest valid contact projection.
 - `r` is the geometric distance threshold for measuring tactile surface coverage, currently 2 mm.
 
 | Metric | Definition | Interpretation |
 | --- | --- | --- |
-| $`V_{\text{touch}}`$ | $`N_{\text{touch}}\times\Delta^3`$ | Absolute volume of the sphere-center workspace with tactile coverage |
-| $`T_{\text{touch}}`$ | $`N_{\text{touch}}\left(\Delta/L_{\text{ref}}\right)^3`$ | Normalized tactile workspace volume |
-| $`C_{\text{touch}}`$ | $`N_{\text{touch}}/N_{\text{champ}}`$ | Tactile coverage of the sphere-center workspace |
-| $`C(r)`$ | Tactile surface area within distance r of the nearest valid contact projection / $`A_{\text{ref}}`$ | Tactile surface coverage |
-| $`U_2`$ | Area-weighted mean of $`\max\left(1-d(x)/(2\,\text{mm}),0\right)`$ over the tactile surface | Tactile surface utilization |
+| `V_touch` | `N_touch × Δ³` | Absolute volume of the sphere-center workspace with tactile coverage |
+| `T_touch` | `N_touch × (Δ/L_ref)³` | Normalized tactile workspace volume |
+| `C_touch` | `N_touch / N_champ` | Tactile coverage of the sphere-center workspace |
+| `C(r)` | Tactile surface area within distance r of the nearest valid contact projection / `A_ref` | Tactile surface coverage |
+| `U₂` | Area-weighted mean of `max(1 − d(x)/(2 mm), 0)` over the tactile surface | Tactile surface utilization |
 
-For multiple fingers, compute $`U_2`$ by dividing the sum of the equivalent covered areas by the sum of the reference tactile surface areas across all participating fingers. Do not take the arithmetic mean of individual finger utilization values.
+For multiple fingers, compute U₂ by dividing the sum of the equivalent covered areas by the sum of the reference tactile surface areas across all participating fingers. Do not take the arithmetic mean of individual finger utilization values.
 
-Contact projection uses a distance threshold of 0.40 mm and a surface-normal cosine threshold of 0.50. $`U_2`$ weights each surface point by its distance to the nearest valid contact projection. The 2 mm parameter sets the geometric weighting scale and does not specify a physical sensor’s sensing radius.
+Contact projection uses a distance threshold of 0.40 mm and a surface-normal cosine threshold of 0.50. U₂ weights each surface point by its distance to the nearest valid contact projection. The 2 mm parameter sets the geometric weighting scale and does not specify a physical sensor’s sensing radius.
 
-The thumb–index tactile score uses normalized tactile workspace $`T_{\text{touch}}`$ and surface utilization $`U_2`$. Prima 1 uses a registered surface template, Wuji Hand 2.2 (Cover) a fingertip pad proxy, Sharpa Wave (W01) a registered subset of the manufacturer’s tactile point cloud, and PSYONIC Ability Hand the original FSR detection boxes.
+The thumb–index tactile score uses normalized tactile workspace T\_touch and surface utilization U₂. Prima 1 uses a registered surface template, Wuji Hand 2.2 (Cover) a fingertip pad proxy, Sharpa Wave (W01) a registered subset of the manufacturer’s tactile point cloud, and PSYONIC Ability Hand the original FSR detection boxes.
 
 These metrics describe how well the sensing regions align with the in-hand manipulation workspace. They do not measure tactile pressure, sensitivity, accuracy, or slip detection performance.
 
@@ -313,14 +311,14 @@ Weight each thumb–finger pair by 0.4, the thumb–index–middle combination b
 
 `T_w = Σ(wᵢTᵢ) / Σwᵢ` · `J_w = Σ(wᵢJᵢ) / Σwᵢ` · `Q_w = J_w / T_w`
 
-$`Q_w`$ measures orientation coverage across the reachable workspace. A, Q and G use fixed reference values and a square-root transform capped at 100.
+Q\_w measures orientation coverage across the reachable workspace. A, Q and G use fixed reference values and a square-root transform capped at 100.
 
 | Component | Weight | Calculation | Reference |
 | --- | --- | --- | --- |
 | Reachability A | 48% | `100 × √min(1, T_w / 0.06536012074719082)` | Wuji Hand 2.2 (Cover) |
 | Reach quality Q | 32% | `100 × √min(1, Q_w / 0.05948311208863727)` | LEAP Hand (V1) |
 | Static support G | 10% | `100 × √min(1, T_g,sim / 0.06916066596964529)` | Wuji Hand 2.2 (Cover), thumb–index, 15 g |
-| Thumb–index tactile H | 10% | Weighted geometric product of $`T_{\text{touch}}`$ and $`U_2`$ | $`T_{\text{touch}}`$ = 0.05 |
+| Thumb–index tactile H | 10% | Weighted geometric product of T\_touch and U₂ | T\_touch = 0.05 |
 
 Kinematic score `K = 0.60A + 0.40Q`  
 Composite score `Score = 0.48A + 0.32Q + 0.10G + 0.10H`
@@ -666,5 +664,3 @@ The original implementation is available at [karma-hand-metric](https://github.c
 - [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://arxiv.org/abs/2605.15548) — Martin Peticco and Pulkit Agrawal, 2026.
 - [Original KaRMA code repository](https://github.com/mfpeticco/karma-hand-metric).
 - [NVIDIA Isaac Sim documentation](https://docs.isaacsim.omniverse.nvidia.com/).
-
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)

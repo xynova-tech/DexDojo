@@ -1,5 +1,3 @@
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
-
 # Enveloping Grasp
 
 **Task 1** · [▶ Demo](grasp.gif)
@@ -8,7 +6,7 @@ Enveloping Grasp measures grasp stability, contact area, and tactile coverage fo
 
 [Quick Start](#readme-1-run) · [Results](#baseline) · [Task Description](#readme-1-score) · [Code Usage](#readme-1-code) · [References](#readme-1-refs)
 
-[![Enveloping Grasp](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif?v=20261225)](grasp.gif)
+<a href="grasp.gif"><img alt="Play Prima 1 | Enveloping Grasp" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Enveloping-Grasp/grasp.gif" width="232"/></a>
 
 <a id="readme-1-run"></a>
 
@@ -230,7 +228,7 @@ The simulation and grasp controller update at **120 Hz**, with a step size of 1/
 | primary.py `grasp_coverage/reporting/primary.py` | Five official diameters, primary points, handling of supplementary and missing trials, and aggregation across diameters |
 | policies.py `grasp_coverage/policies.py` and catalog.json `grasp_coverage/profiles/catalog.json` | Configuration matching in automatic mode and calibrated cases |
 | Arc Four `examples/arc_four/hand.yaml` and Integration template `inputs/hands/hand.yaml` | URDF and tactile elements for the bundled four-finger model and an example description for a custom model |
-| `score_status.csv` `examples/score_status.csv` and `score_inputs.csv` `examples/score_inputs.csv` | Outcomes for 420 trials and areas, cell-frame counts, and evidence hashes for 149 successful trials, for offline recalculation only |
+| score\_status.csv `examples/score_status.csv` and score\_inputs.csv `examples/score_inputs.csv` | Outcomes for 420 trials and areas, cell-frame counts, and evidence hashes for 149 successful trials, for offline recalculation only |
 | `Grasp_Coverage_Assets` 2.4 | Model descriptions, meshes, and tactile assets for 12 hands. `suite.json` defines the evaluation set. `physical.json` and `required.json` support input verification. |
 
 **Asset preparation.** A standard batch requires separate inputs whose redistribution is restricted or unconfirmed. These include BrainCo’s `brainco-description`, Prima 1’s `surface_reference.json`, and the Sharpa Wave (W01) array directory. The asset package’s `README.md` lists sources and versions. The bundled example and offline recalculation require no external models.
@@ -402,5 +400,3 @@ Select a title to read its citation and role in this task offline, open a source
 | Versions and licensing | Change log `CHANGELOG.md` · License `LICENSE` |
 
 When reporting results, include the release version, control mode, model input fingerprint, number of primary trials passed, number of combinations covered by primary trials, and supplementary S65 results. The single-trial algorithm ID is `c3_palm_geometry_v1`. The official aggregation ID is `primary6_rate_v1`.
-
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)

@@ -1,5 +1,3 @@
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
-
 # Thumb Opposition
 
 **Task 3** · [▶ Demo](opposition.gif)
@@ -8,7 +6,7 @@ Thumb Opposition runs offline on a URDF model of an anthropomorphic multi-finger
 
 [Quick Start](#readme-3-section8) · [Results](#readme-3-baseline) · [Task Description](#readme-3-score) · [Code Usage](#readme-3-code) · [References](#readme-3-refs)
 
-[![Thumb Opposition](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Thumb-Opposition/opposition.gif?v=20261225)](opposition.gif)
+<a href="opposition.gif"><img alt="Play Prima 1 | Thumb Opposition" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Thumb-Opposition/opposition.gif" width="232"/></a>
 
 <a id="readme-3-section8"></a>
 
@@ -108,10 +106,10 @@ Both returned Reach 98.6 (K 98 / O 100), WSpace 38.5 (Tip 30 / Pad 47, 517 high-
 
 #### Target evaluation (3 levels)
 
-The characteristic hand length is $`L_{\text{ref}} = \text{mxPr} + {m}_{F}`$ (maximum pairwise distance between finger bases plus the median finger chain length).
+The characteristic hand length is $`L_{\text{ref}} = \text{mxPr} + m_{F}`$ (maximum pairwise distance between finger bases plus the median finger chain length).
 
 - **Tangent-plane targets (`K0–K9` and `O1–O4`)**
-  - The convex hull collision check must pass, and the normal gap at the nominal target surface must satisfy $`| {g}_{n} | \le 0.010 L_{\text{ref}}`$.
+  - The convex hull collision check must pass, and the normal gap at the nominal target surface must satisfy $`| g_{n} | \le 0.010 L_{\text{ref}}`$.
   - **Full (`● = 1.0`).** The normal alignment angle satisfies $`\theta \le 30^\circ`$ and the tangent-plane eccentricity satisfies $`\rho \le 0.65`$.
   - **Marginal (`◐ = 0.5`).** The normal alignment angle satisfies $`\theta \le 60^\circ`$ and the tangent-plane eccentricity satisfies $`\rho \le 1.00`$.
   - **Unreachable (`× = 0.0`).** All other cases, including failure of the Tier-P path check from the zero pose.
@@ -130,15 +128,14 @@ S_{\text{total}} = 0.50 \cdot S_{\text{reach}} + 0.40 \cdot S_{\text{wspace}} + 
    - The four-finger core track scores only 6 groups. K1–K4 share 70% equally. O1 and O2 account for the remaining 30%, with weights of 0.55 and 0.45 within that group.
 2. **Quality-weighted workspace score $`S_{\text{wspace}}`$, normalized by $`L_{\text{ref}}^{3}`$ (40% of the total)**
    - The voxel edge length is $`h = 0.01 L_{\text{ref}}`$. Each voxel has normalized volume $`{h}^{3} / L_{\text{ref}}^{3} = {10}^{- 6}`$, reported as `0.01` per voxel at the `1e4` scale.
-   - The score covers **8 precision opposition scenarios** across four fingers, using the fingertips `K3–K6` and distal finger pads `O1–O4`. Each strictly collision-free voxel receives a smoothly varying weight based on the angle between the normals and the eccentricity, multiplied by the joint margin factor $`m_f = 0.85 + 0.15 \cdot \min\left(1, \text{margin}/0.25\right)`$.
+   - The score covers **8 precision opposition scenarios** across four fingers, using the fingertips `K3–K6` and distal finger pads `O1–O4`. Each strictly collision-free voxel receives a smoothly varying weight based on the angle between the normals and the eccentricity, multiplied by the joint margin factor $`m_{f} = 0.85 + 0.15 \cdot min ( 1 , \text{margin} / 0.25 )`$.
    - The **fixed, dimensionless half-saturation constants are independent of the set of hands under evaluation**. The values of `FROZEN_KAPPA` are `tip_pos=1.20`, `tip_pose=2.40`, `pad_pos=0.20`, and `pad_pose=0.40`. The concave saturation curve $`u = V / ( V + \kappa )`$ maps the result to `[0, 100]` (70% position voxels and 30% pose voxels). Finger weights are FF 0.35, MF 0.30, RF 0.20, and LF 0.15 on the five-finger track, and FF 0.55 and MF 0.45 on the four-finger track. The fingertip and finger pad each contribute 50% within each finger.
 3. **Anthropometric similarity $`S_{\text{anthro}}`$ (10% of the total)**. Isolate the hand from the arm and wrist using the LCA `palm`. Exclude wrist stems and connectors narrower than 65% of the maximum palm width by slicing along the palm base. Average the following four components (25% each) against the DIN 33402-2 adult 50th percentile.
    1. **Finger ratios**. `FF/MF=0.92`, `RF/MF=0.94`, `LF/MF=0.78`. Skip `LF` for four-finger hands. Score $`\max\left(0, 100 - 3\bar{e}_{\text{ff}}\%\right)`$.
    2. **Palm and finger ratios**. `MF/PalmL=1.06`, `MF/PalmW=1.13`, `PalmW/PalmL=0.94`. Score $`\max\left(0, 100 - 3\bar{e}_{\text{pf}}\%\right)`$.
    3. **Palm dimensions**. Palm length 82–98 mm and palm width 78–90 mm earn full credit. Outside each range, deduct 3.5 times the percentage deviation.
    4. **Finger and hand lengths**. The same rule applies to middle finger length (89–101 mm) and total hand length (`PalmL + MF`, 174–196 mm).
-
-<a id="readme-3-audit"></a>
+      <a id="readme-3-audit"></a>
 
 #### Four-part anti-gaming audit and penalties
 
@@ -148,8 +145,8 @@ Each audit check and penalty corresponds to its implementation in `audit_and_sco
 | --- | --- | --- | --- |
 | 1 | **Visual and collision geometry consistency** (`geom`) | The collision hull volume of a moving finger segment is substantially smaller than its visual mesh volume (to detect artificially thin hands). | Report `PASS / WARN / FAIL` for diagnosis only. No additional score multiplier applies. |
 | 2 | **Physiological joint limits** (`joints` / `clamped`) | FAIL if any joint has ROM > 180° or a non-thumb PIP/DIP joint has hyperextension > 45°. Otherwise, ROM > 155° or hyperextension > 22° triggers WARN without clamping. | On FAIL, clamp ROM to ≤ 155° and PIP/DIP hyperextension to ≤ 15°, then resample. For each target, retain the lower of the original and recomputed scores. |
-| 3 | **Path connectivity from the zero pose** (`path` / Tier-P) | For any of the 14 scored targets, no continuous collision-free path leads from the zero pose $`q_0`$ to the representative solution. | Set the reachability score and workspace volume for that target to zero. |
-| 4 | **Margin to hard joint limits** (`margin`) | The representative solution lies at the mechanical limits (mean `margin < 0.25`). | Smoothly reduce the effective volume used in the workspace score by the margin factor $`m_f \in [ 0.85 , 1.0 ]`$. |
+| 3 | **Path connectivity from the zero pose** (`path` / Tier-P) | For any of the 14 scored targets, no continuous collision-free path leads from the zero pose $`q_{0}`$ to the representative solution. | Set the reachability score and workspace volume for that target to zero. |
+| 4 | **Margin to hard joint limits** (`margin`) | The representative solution lies at the mechanical limits (mean `margin < 0.25`). | Smoothly reduce the effective volume used in the workspace score by the margin factor $`m_{f} \in [ 0.85 , 1.0 ]`$. |
 
 > Geometry consistency is diagnostic only. The other checks apply as listed above. A `FAIL` does not automatically disqualify a hand. Wuji Hand 2.2 and LEAP Hand were rescored and graded after clamping joints to physiological limits.
 >
@@ -160,7 +157,7 @@ Each audit check and penalty corresponds to its implementation in `audit_and_sco
 A target **meets the criteria** with full or marginal credit (● or ◐, score ≥ 0.5). **Full credit for all** means every target scores 1.0 (●). An unreachable target scores 0.0 (×).
 
 - **Five-finger main track**
-  - **Grade S.** $`S_{\text{total}} \ge 80`$, the number of qualifying targets in `K1–K10` is $`\ge 9`$, all `K1–K6` earn full credit, all `O1–O3` meet the criteria, and Tier-P connectivity is $`\ge 90\%`$.
+  - **Grade S.** $`S_{\text{total}} \ge 80`$, the number of qualifying targets in `K1–K10` is $`\ge 9`$, all `K1–K6` earn full credit, all `O1–O3` meet the criteria, and Tier-P connectivity is $`\ge 90 \%`$.
   - **Grade A.** $`S_{\text{total}} \ge 65`$, the number of qualifying targets in `K1–K10` is $`\ge 7`$, all `K1–K6` meet the criteria, and both `O1–O2` meet the criteria.
   - **Grade B.** $`S_{\text{total}} \ge 45`$ and the core targets `K1–K4` meet the criteria.
   - **Grade C.** The requirements for grade B are unmet (basic or limited opposition).
@@ -199,7 +196,7 @@ Thumb Opposition adapts the **Kapandji (1986) clinical thumb opposition test** u
 
 - **Coordinate system and initial state**
   - The evaluator automatically selects the lowest common ancestor (LCA) of the fingertip links in the URDF kinematic tree as the base link `palm` and fixes it at the world origin. This **eliminates compensation from the arm, wrist, and external supports**.
-  - The initial zero pose $`q_0`$ is the natural extended pose obtained by clamping zero to the valid limits of each independent joint (`clip(0, lo, hi)`).
+  - The initial zero pose $`q_{0}`$ is the natural extended pose obtained by clamping zero to the valid limits of each independent joint (`clip(0, lo, hi)`).
 - **Object and workspace setup**
   - The hand performs opposition without an external object. The scene has no gravity, tabletop, or fixture interference.
   - All geometric calibration uses the actual URDF meshes and runs automatically. This includes merging rigidly attached tactile covers and applying a fallback for outlying CAD visual meshes (`>1.5×`).
@@ -215,7 +212,7 @@ Thumb Opposition adapts the **Kapandji (1986) clinical thumb opposition test** u
     - Note that `O4` reuses the target surface of `K7` on the mesh. The primary contact changes from `TH_tip` to `TH_pad`, so this is a separate opposition test pair. A five-finger hand therefore has `11 (K0–K10) + 4 (O1–O4) = 15` test pairs, of which **14** contribute to the score (`K1–K10` and `O1–O4`).
 - **Physical and environmental constraints**
   - **Per-link convex hull self-collision detection.** The evaluator extracts the convex hull of each link with a mesh. Convex hull penetration for the intended contact pair must be $`\le 0.00125 L_{\text{ref}}`$. Penetration for all other pairs must be $`\le 0.00025 L_{\text{ref}}`$. The evaluator automatically exempts link pairs separated by 1–2 hops in the kinematic chain and pairs with inherent minor overlap at the zero pose.
-  - **Path connectivity from the zero pose (Tier-P).** For all 14 scored targets, the evaluator must verify a continuous collision-free path from the zero pose $`q_0`$ to the representative target pose $`{q}^{*}`$ (`Direct → Waypoint → RRT-Connect`). This rejects solutions that pass through geometry or jump between poses.
+  - **Path connectivity from the zero pose (Tier-P).** For all 14 scored targets, the evaluator must verify a continuous collision-free path from the zero pose $`q_{0}`$ to the representative target pose $`{q}^{*}`$ (`Direct → Waypoint → RRT-Connect`). This rejects solutions that pass through geometry or jump between poses.
 
 <a id="readme-3-section5"></a>
 
@@ -229,7 +226,7 @@ The evaluator runs **offline kinematic calculations** without an online time-ste
 | **`--mesh-dir` / `mesh_dir`** | Optional (automatically inferred) | Mesh search root. If the directory containing the URDF is named `urdf` / `urdfs` / `robots`, the default is its parent directory. Otherwise, the default is the URDF directory. Mesh resolution proceeds in order. ① For `package://` paths, search `[urdf_dir.parent, urdf_dir, mesh_dir.parent, mesh_dir]`. ② For relative paths, search `[urdf_dir, mesh_dir]`. ③ As a fallback, search globally by file name or stem. **You must supply this parameter explicitly when the meshes are in a separate directory outside the URDF directory.** |
 | **`--tips` / `tips`** | Optional (automatically inferred) | Fingertip link mapping `{TH, FF, MF, [RF], [LF]}`. By default, the evaluator extracts all leaf links from the URDF kinematic tree and matches them against regular expressions for the 5 digits (`TH: th|thumb`, `FF: ff|index|ind`, `MF: mf|mid|middle`, `RF: rf|ring`, `LF: lf|pinky|little`). It favors names containing `tip/dist/top`, then shorter names. If it cannot identify `TH/FF/MF`, it raises an error prompting you to provide the mapping. **You must supply the mapping explicitly for numbered link names such as `Link_14R` or for non-English names.** |
 | **Other optional parameters** | Optional | `extra_couplings` (additional affine couplings, Python API only), `backend ∈ {mujoco, newton}`, `device ∈ {cpu, cuda:0}`, `mode ∈ {pure_pc, collision_pc, collision_ik}`. |
-| **Action / configuration space** | — | The independent actuated joints span the continuous space $`q \in {\prod}_{j = 1}^{{n}_{\text{ind}}} [ {q}_{j}^{min} , {q}_{j}^{max} ] \subset {\mathbb{R}}^{{n}_{\text{ind}}}`$ (`rad`). All dependent URDF `<mimic>` joints remain synchronized according to the exact affine relation $`{q}_{i} = {a}_{i} {q}_{r ( i )} + {b}_{i}`$. |
+| **Action / configuration space** | — | The independent actuated joints span the continuous space $`q \in {\prod}_{j = 1}^{n_{\text{ind}}} [ q_{j}^{min} , q_{j}^{max} ] \subset {\mathbb{R}}^{n_{\text{ind}}}`$ (`rad`). All dependent URDF `<mimic>` joints remain synchronized according to the exact affine relation $`q_{i} = a_{i} q_{r ( i )} + b_{i}`$. |
 | **Control frequency and solver** | — | The geometric solver runs entirely offline, with no control frequency. It combines deterministic **Halton quasi-random sampling** (`50,000` points for the thumb, up to 6 per voxel, and `20,000` points for each of the four fingers, up to 4 per voxel) with collision-free nonlinear least-squares inverse kinematics (IK) for continuous tangent-plane contact (`scipy.optimize.least_squares` with `diff_step=1e-4` set explicitly). |
 | **Output** | — | A structured Python `dict` or JSON file containing `urdf_sha256`, `targets_hash`, `L_ref_mm`, `score`, `anthro`, `audit_summary`, `k_targets`, `o_targets`, and elapsed time. |
 
@@ -242,7 +239,7 @@ The evaluator runs **offline kinematic calculations** without an online time-ste
    - Both backends share `BenchmarkHand.fk_all_links()` (with full support for URDF `<mimic>` couplings) and the same `trimesh` convex hulls, eliminating discrepancies caused by differences between the engines’ URDF parsers.
    - Collision-aware IK sets `diff_step=1e-4` to prevent vanishing gradients when the default `scipy.optimize.least_squares` step of `1.49e-8` falls below Newton’s `float32` precision. See the [backend comparison](#readme-3-engines).
 2. **Target definitions (K1–K10 and O1–O4)**
-   - The full hand has 14 scored targets (K1–K10 and O1–O4) and one diagnostic point, K0, for clinical grade 0. K10 lies on the distal palmar crease at the base of the little finger (offset 0.06 $`L_{\text{ref}}`$, sphere radius 0.045 $`L_{\text{ref}}`$). The O series tests opposition to the distal pads of the four fingers to support clinical interpretation and reproducibility.
+   - The full hand has 14 scored targets (K1–K10 and O1–O4) and one diagnostic point, K0, for clinical grade 0. K10 lies on the distal palmar crease at the base of the little finger (offset 0.06 `L_ref`, sphere radius 0.045 `L_ref`). The O series tests opposition to the distal pads of the four fingers to support clinical interpretation and reproducibility.
 3. **Strict normalization by $`L_{\text{ref}}^{3}`$ and fixed `FROZEN_KAPPA` values**
    - All voxel edge lengths and tolerances scale with $`L_{\text{ref}}`$, ensuring that the physical score remains invariant under uniform scaling. Fixing the global half-saturation constants prevents new hand models from changing past leaderboard results.
 4. **Direct weighting of reach, workspace, and similarity (50%, 40%, 10%)**
@@ -394,7 +391,7 @@ The target definitions, nondimensionalization methods, scoring system, and anti-
 | **04** | [The GRASP Taxonomy of Human Grasp Types](https://doi.org/10.1109/THMS.2015.2470657), T. Feix et al., IEEE THMS 46(1), 66–77, 2016 | The Pad, Palm, and Side opposition types correspond to the finger pads (`O1–O4`), palmar crease (`K10`), and lateral pinch (`K1–K2`), respectively. |
 | **05** | [The Anthropomorphic Hand Assessment Protocol (AHAP)](https://doi.org/10.1016/j.robot.2019.103259), I. Llop-Harillo et al., Robotics and Autonomous Systems 121, 103259, 2019 | Informs the three discrete scores (`0 / 0.5 / 1`) and normalization against a healthy human hand baseline. |
 | **06** | [RBO Hand 3: A Platform for Soft Dexterous Manipulation](https://doi.org/10.1109/TRO.2022.3156806), S. Puhlmann, J. Harris & O. Brock, IEEE T-RO 38(6), 3434–3449, 2022 | Supports the importance of palmar arch flexion as a degree of freedom for reaching `K5–K10` and opposing the ring and little fingers. |
-| **07** | [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://doi.org/10.1109/iros61738.2026.11776350), M. Peticco & P. Agrawal, IEEE/RSJ IROS, 2026 | Supplies the characteristic hand length formula $`L_{\text{ref}} = \text{mxPr} + {m}_{F}`$ for nondimensionalizing URDF models and the approach to testing invariance under translation, rotation, and scaling. |
+| **07** | [KaRMA: A Kinematic Metric for Fine Manipulation Ability in Robotic Hands](https://doi.org/10.1109/iros61738.2026.11776350), M. Peticco & P. Agrawal, IEEE/RSJ IROS, 2026 | Supplies the characteristic hand length formula $`L_{\text{ref}} = \text{mxPr} + m_{F}`$ for nondimensionalizing URDF models and the approach to testing invariance under translation, rotation, and scaling. |
 | **08** | [A Benchmark of Dexterity for Anthropomorphic Robotic Hands (POMDAR)](https://doi.org/10.1109/LRA.2026.3735899), D. Liconti et al., IEEE RA-L 11(11), 13287–13294, 2026 | Informs the principle of **isolating finger motion by excluding compensation from the arm, wrist, and palm support**. |
 | **09** | [Performance Metrics and Test Methods for Robotic Hands](https://www.nist.gov/publications/performance-metrics-and-test-methods-robotic-hands-draft), J. Falco, K. Van Wyk & E. Messina, NIST SP 1227 (Draft), 2018 | Places the task at the **Unit level of standardized kinematic evaluation** and defines its scope, dependencies, and reproducibility procedures. |
 | **10** | [50 Benchmarks for Anthropomorphic Hand Function-based Dexterity Classification and Kinematics-based Hand Design](https://doi.org/10.1109/IROS45743.2020.9340982), J. Zhou et al., IEEE/RSJ IROS, 9159–9165, 2020 | Includes the 11 Kapandji positions (scores 0–10) in the 50 HD-marks benchmarks and shows that palm folding is critical for reaching K5–K10. |
@@ -402,17 +399,15 @@ The target definitions, nondimensionalization methods, scoring system, and anti-
 | **12** | [Embedding High-Resolution Touch Across Robotic Hands Enables Adaptive Human-Like Grasping (F-TAC Hand)](https://www.nature.com/articles/s42256-025-01053-3), Z. Zhao et al., Nature Machine Intelligence 7, 889–900, 2025 | Uses all 10 Kapandji targets and 33 grasp types to show that high-density tactile sensing preserves mechanical dexterity. It supports the use of Kapandji as a baseline measure of opposition. |
 | **13** | [A Lightweight Prosthetic Hand With 19-DOF Dexterity and Human-Level Functions](https://www.nature.com/articles/s41467-025-56352-5), H. Yang et al., Nature Communications 16, 955, 2025 | Uses the Kapandji opposition test and GRASP grasp types to assess the kinematic capabilities of anthropomorphic hands with many degrees of freedom. |
 | **14** | [Design and Implementation of an Anthropomorphic Robotic Hand With Key Kinematic Properties of the Human Hand (SX-Hand)](https://doi.org/10.1109/TRO.2026.3663977), D. Chu et al., IEEE T-RO 42, 1254–1274, 2026 | Compares the Kapandji test and controllable fingertip workspaces in a dedicated section of a 2026 robotics journal article, supporting the choice of metrics for this task. |
-| **Standard** | [DIN 33402-2](https://www.dinmedia.de/en/standard/din-33402-2/324499732) (50th-percentile adult hand measurements) | Provides reference ratios for finger-to-finger proportions, palm-to-finger proportions, absolute palm dimensions, and true finger and hand lengths (`FF/MF=0.92`, `RF/MF=0.94`, `LF/MF=0.78`). These form the four-component, wrist-excluded anthropometric similarity score $`S_{\text{anthro}}`$, worth 10% of the total. |
+| **Standard** | [DIN 33402-2](https://www.dinmedia.de/en/standard/din-33402-2/324499732) (50th-percentile adult hand measurements) | Provides reference ratios for finger-to-finger proportions, palm-to-finger proportions, absolute palm dimensions, and true finger and hand lengths (`FF/MF=0.92`, `RF/MF=0.94`, `LF/MF=0.78`). These form the four-component, wrist-excluded anthropometric similarity score `S_anthro`, worth 10% of the total. |
 
 <a id="readme-3-section12"></a>
 
 **References and appendix**
 
 - **Core algorithm source files**
-  - Run in VS Code with `run_eval.py`. See `QUICKSTART_VSCODE.md` for instructions.
-  - Single-command evaluation of a URDF `thumb_opposition/evaluate_urdf.py`
-  - Pluggable collision layer for both engines `thumb_opposition/collision_backend.py`
-  - Four-part anti-gaming audit and scoring `thumb_opposition/audit_and_score.py`
-  - Mesh model and target calibration `thumb_opposition/hand_model.py`
-
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
+  - Run in VS Code with run\_eval.py. See QUICKSTART\_VSCODE.md for instructions.
+  - Single-command evaluation of a URDF thumb\_opposition/evaluate\_urdf.py
+  - Pluggable collision layer for both engines thumb\_opposition/collision\_backend.py
+  - Four-part anti-gaming audit and scoring thumb\_opposition/audit\_and\_score.py
+  - Mesh model and target calibration thumb\_opposition/hand\_model.py

@@ -1,5 +1,3 @@
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
-
 # Fingertip Active Force
 
 **Task 4** · [▶ Demo](force.gif)
@@ -8,7 +6,7 @@ Fingertip Active Force measures the contact force a robotic fingertip applies to
 
 [Quick Start](#readme-4-setup) · [Results](#readme-4-outputs) · [Task Description](#readme-4-metrics) · [Code Usage](#readme-4-code) · [References](#readme-4-refs)
 
-[![Fingertip Active Force](https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif?v=20261225)](force.gif)
+<a href="force.gif"><img alt="Play Prima 1 · Index flexion" src="https://raw.githubusercontent.com/xynova-tech/DexDojo/main/Fingertip-Active-Force/force.gif" width="232"/></a>
 
 <a id="readme-4-setup"></a>
 
@@ -24,7 +22,7 @@ Follow the instructions for your platform. The Bash runners launch Isaac Sim Kit
 
 ### Native Linux workstation
 
-On a Linux x86_64 host with an NVIDIA GPU, install a compatible driver and follow the [NVIDIA Isaac Sim 6.1 workstation installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html) to install Isaac Sim. A native installation typically resides in `~/isaacsim` and uses `isaac-sim.sh` to launch the GUI. The current runners use a headless launcher under `/isaac-sim`. Before starting the tests, configure the runners’ Isaac Sim path and Kit process checks to match your local installation.
+On a Linux x86\_64 host with an NVIDIA GPU, install a compatible driver and follow the [NVIDIA Isaac Sim 6.1 workstation installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_workstation.html) to install Isaac Sim. A native installation typically resides in `~/isaacsim` and uses `isaac-sim.sh` to launch the GUI. The current runners use a headless launcher under `/isaac-sim`. Before starting the tests, configure the runners’ Isaac Sim path and Kit process checks to match your local installation.
 
 ```bash
 # Extract the downloaded standalone Isaac Sim package and complete the installation setup
@@ -39,29 +37,33 @@ Run `./isaac-sim.sh` to inspect models in the local GUI. Close the GUI before st
 ```bash
 mkdir -p "$HOME/work"
 cd "$HOME/work"
-git clone https://github.com/xynova-tech/DexDojo.git DexDojo
-cd DexDojo/Fingertip-Active-Force
+# Once the project URL is available, replace GITLAB_REPO_URL with the SSH or HTTPS clone URL
+git clone GITLAB_REPO_URL DexDojo
+cd DexDojo
 python3 -m pip install -r requirements-isaac-host.txt
 export ACCEPT_EULA=Y
 chmod +x scripts/run_*_isaac.sh
 ```
 
-Configure the launch path and Kit process checks. From this task's project directory, start a runner with a command such as `./scripts/run_flex2_isaac.sh --max-parallel 5`. The runner saves summary plots and simulation data in `results/`.
+Once the project URL is available, replace `GITLAB_REPO_URL` with an SSH or HTTPS clone URL accessible to your account.
+
+Configure the launch path and Kit process checks. From the repository root, start a runner with a command such as `./scripts/run_flex2_isaac.sh --max-parallel 5`. The runner saves summary plots and simulation data in `results/`.
 
 <a id="readme-4-container"></a>
 
 ### Linux container
 
-On a Linux x86_64 host with an NVIDIA GPU, install a compatible driver and the NVIDIA Container Toolkit. See the [NVIDIA Isaac Sim 6.1 container installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_container.html). Inside the container, the Isaac Sim root directory is `/isaac-sim`. The NVIDIA Isaac Sim image provides `runheadless.sh` and `python.sh`. First, clone the repository on the Linux host.
+On a Linux x86\_64 host with an NVIDIA GPU, install a compatible driver and the NVIDIA Container Toolkit. See the [NVIDIA Isaac Sim 6.1 container installation guide](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/installation/install_container.html). Inside the container, the Isaac Sim root directory is `/isaac-sim`. The NVIDIA Isaac Sim image provides `runheadless.sh` and `python.sh`. First, clone the repository on the Linux host.
 
 ```bash
 mkdir -p "$HOME/work"
 cd "$HOME/work"
-git clone https://github.com/xynova-tech/DexDojo.git DexDojo
+# Once the project URL is available, replace GITLAB_REPO_URL with the SSH or HTTPS clone URL
+git clone GITLAB_REPO_URL DexDojo
 cd DexDojo
 ```
 
-From the DexDojo repository root, start the container and mount the repository directory. The command opens an interactive shell inside the container.
+From the repository root, start the container and mount the project directory. The command opens an interactive shell inside the container.
 
 ```bash
 docker run --rm -it --entrypoint bash --gpus all --network host \
@@ -70,10 +72,10 @@ docker run --rm -it --entrypoint bash --gpus all --network host \
   nvcr.io/nvidia/isaac-sim:6.1.0
 ```
 
-In the container shell, go to this task's project directory, install the dependencies, and start the runner.
+In the container shell, go to the repository root, install the dependencies, and start the runner.
 
 ```bash
-cd /workspace/DexDojo/Fingertip-Active-Force
+cd /workspace/DexDojo
 test -x /isaac-sim/runheadless.sh
 test -x /isaac-sim/python.sh
 python3 -m pip install -r requirements-isaac-host.txt
@@ -100,14 +102,15 @@ Run `.\isaac-sim.bat` to inspect models in the local GUI. Close Isaac Sim when y
 
 ```powershell
 New-Item -ItemType Directory -Force D:\work | Out-Null
-git clone https://github.com/xynova-tech/DexDojo.git D:\work\DexDojo
-cd D:\work\DexDojo\Fingertip-Active-Force
+# Once the project URL is available, replace GITLAB_REPO_URL with the SSH or HTTPS clone URL
+git clone GITLAB_REPO_URL D:\work\DexDojo
+cd D:\work\DexDojo
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-isaac-host.txt
 ```
 
-The current `.sh` runners use Bash and Linux paths, so Windows PowerShell cannot run them directly.
+Replace the `GITLAB_REPO_URL` placeholder once the project URL is available. The current `.sh` runners use Bash and Linux paths, so Windows PowerShell cannot run them directly.
 
 - **Run locally.** The repository does not yet include Windows runners. Port the launch procedure to PowerShell `.ps1` files or other Windows scripts. Adapt the Isaac Sim paths, environment variables, process checks, and Python calls. You can then run direction audits and contact force tests in your local Isaac Sim installation.
 - **Run remotely.** Connect to a Linux host over SSH and use the existing `.sh` runners.
@@ -300,5 +303,3 @@ Each hand’s `assets/source/` package contains the upstream model, meshes, and 
 - Adapting a URDF model to an Isaac Sim whole-hand runner `docs/urdf_to_isaac_runner_skill.md`
 - Launching whole-hand runners `scripts/ISAAC_SUITE_LAUNCHERS.md`
 - For the upstream sources, licenses, and version history of each hand’s assets, see `assets/source/<hand>/README.md` and the corresponding source manifest in the repository.
-
-[← DexDojo](../README.md) · [All task guides](../README.md#task-guides)
