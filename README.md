@@ -2,7 +2,11 @@
 <img alt="DexDojo" src="assets/dexdojo/dexdojo-logo.svg" width="240"/>
 </p>
 <h2 align="center">Quantifying Dexterity in Robotic Hands</h2>
-<nav class="badges"><a href="https://dexdojo.ai/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank"><svg fill="none" height="15" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M2 11L12 2L22 11M5 9V21H19V9M10 21V14H14V21"></path></svg>Official Website</a><a href="#task-guides"><svg fill="none" height="15" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"></path></svg>Task Documentation</a><a href="#quick-start"><svg fill="none" height="15" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M3 4H21V20H3ZM7 9L10 12L7 15M13 15H18"></path></svg>Quick Start</a></nav>
+<p align="center">
+  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg?v=20261228-en" width="150" height="30" alt="Official Website"></a>
+  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg?v=20261228-en" width="150" height="30" alt="Task Documentation"></a>
+  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg?v=20261228-en" width="130" height="30" alt="Quick Start"></a>
+</p>
 
 **DexDojo is a public benchmark for dexterous hand developers.** With standardized tasks, quantitative metrics, and reproducible evaluation procedures, DexDojo helps developers compare the manipulation capabilities of different hands and identify their strengths and limitations. These insights help developers select the right hand, refine its design, and develop algorithms.
 
