@@ -3,9 +3,9 @@
 </p>
 <h2 align="center">Quantifying Dexterity in Robotic Hands</h2>
 <p align="center">
-  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg?v=20261228-en" width="150" height="30" alt="Official Website"></a>
-  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg?v=20261228-en" width="150" height="30" alt="Task Documentation"></a>
-  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg?v=20261228-en" width="130" height="30" alt="Quick Start"></a>
+  <a href="https://dexdojo.ai/"><img src="assets/dexdojo/nav-home.svg?v=20261228-nav2" width="150" height="30" alt="Official Website"></a>
+  <a href="#task-guides"><img src="assets/dexdojo/nav-task-guides.svg?v=20261228-nav2" width="180" height="30" alt="Task Documentation"></a>
+  <a href="#quick-start"><img src="assets/dexdojo/nav-quick-start.svg?v=20261228-nav2" width="130" height="30" alt="Quick Start"></a>
 </p>
 
 **DexDojo is a public benchmark for dexterous hand developers.** With standardized tasks, quantitative metrics, and reproducible evaluation procedures, DexDojo helps developers compare the manipulation capabilities of different hands and identify their strengths and limitations. These insights help developers select the right hand, refine its design, and develop algorithms.
