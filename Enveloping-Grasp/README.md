@@ -2,7 +2,7 @@
 
 # 包络抓握 · Enveloping Grasp
 
-**Task 1** · `Grasp_Coverage` · **工程版 2.5.0** · [▶ 演示 GIF](grasp.gif)
+**Task 1** · [▶ 演示 GIF](grasp.gif)
 
 包络抓握评测适用于具有掌面和可驱动指链的灵巧手。仿真中固定手腕，改变覆膜球的直径和起始位置，测量抓握稳定性、接触面积和触觉区域覆盖程度。
 
@@ -12,7 +12,7 @@
 
 <a id="readme-1-run"></a>
 
-## 🚀 快速开始
+## 快速开始
 
 在解压后的 `Grasp_Coverage` 根目录运行命令。仿真示例使用 Linux Bash。只需核对历史得分时，执行[离线复算](#offline)即可。
 
@@ -47,7 +47,7 @@ python -B scripts/score_palm.py --inputs examples/score_inputs.csv --out ../scor
 
 <a id="baseline"></a>
 
-## 📊 数据结果
+## 数据结果
 
 评测对象
 :   12 款灵巧手，5 档球径，420 次历史仿真。
@@ -112,7 +112,7 @@ python -B scripts/score_palm.py --inputs examples/score_inputs.csv --out ../scor
 
 <a id="readme-1-score"></a>
 
-## 📐 任务说明
+## 任务说明
 
 ### 通过条件与评分
 
@@ -261,7 +261,7 @@ R_i\left(0.6\overline C_i+0.4\overline P_i\right)
 
 <a id="readme-1-code"></a>
 
-## 💻 代码使用说明
+## 代码使用说明
 
 <a id="readme-1-setup"></a>
 
@@ -362,7 +362,7 @@ python -B scripts/run60.py --assets ../local_assets --root ../check60
 
 <a id="readme-1-refs"></a>
 
-## 📖 参考文献
+## 参考文献
 
 <a id="references"></a>
 

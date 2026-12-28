@@ -12,7 +12,7 @@
 
 <a id="readme-4-setup"></a>
 
-## 🚀 快速开始
+## 快速开始
 
 **运行环境**　Isaac Sim 6.1、NVIDIA GPU 和 Python 3.12。
 
@@ -118,7 +118,7 @@ ssh <用户>@<Linux主机>
 
 <a id="readme-4-outputs"></a>
 
-## 📊 数据结果
+## 数据结果
 
 评测对象
 :   每个工况对应一个手型、一根手指和一个运动方向。
@@ -128,6 +128,8 @@ ssh <用户>@<Linux主机>
 
 比较方式
 :   按相同手指和方向比较已完成工况。缺失数据不补零，不计入综合榜。
+
+本任务独立报告各工况的指尖力，不计入综合榜。部分模型的 URDF 缺少 `effort` 信息，手型范围与三个核心任务不同。按同一手指和方向比较已完成工况，不设跨手型基线榜单。
 
 ### 读取结果
 
@@ -152,7 +154,7 @@ ssh <用户>@<Linux主机>
 
 <a id="readme-4-metrics"></a>
 
-## 📐 任务说明
+## 任务说明
 
 ### 完成条件与力指标
 
@@ -202,7 +204,7 @@ ssh <用户>@<Linux主机>
 
 **控制输入与观测量**
 
-- **动作输入**：runner 选择目标手指、运动方向和主动关节集合，并对这些关节施加 Direct Effort。加载力矩上限通常直接按对应 URDF 中的 `effort` 值计算；URDF 明确使用占位值的个别模型，则按替代限值计算。加载时间表和物理步长以该 runner 的配置快照为准。
+- **动作输入**：runner 选择目标手指、运动方向和主动关节集合，并对这些关节施加 Direct Effort。加载幅值取自该手型 runner 配置的关节力矩上限，来源可能是 URDF 或手型专用数据/换算；加载符号由方向审计确认。加载时间表和物理步长以该 runner 的配置快照为准。
 - **主要观测**：球体与目标手指的 PhysX 接触数据，以及目标关节的位置、速度和 effort 命令/读数。逐步时序始终保存；runner 启用 Contact Report 时，还会保存原始接触报告。
 - **外部接口**：这是离线仿真评测任务，没有要求被测手接入实时遥操作器、相机或外部控制策略。
 
@@ -220,24 +222,24 @@ ssh <用户>@<Linux主机>
 ### 已知限制
 
 - 结果反映当前 Isaac Sim / PhysX、资产、碰撞几何、求解参数和 runner 配置下的仿真接触力；它们不构成实物手的测力认证。
-- 各工况的主动关节力矩上限直接按 URDF 的 `effort` 字段计算。若该字段数值异常、过大或只是占位值，仿真仍可能据此施加不合理的力矩，产生异常的关节运动或接触力结果。上述力矩均为仿真输入上限，不代表电机实际连续额定扭矩。
+- 各手型的 URDF effort 值及其 runner 采用的力矩上限来源并不完全相同；报告中的 effort 设定不能一概解释为电机连续额定力矩。
 - 可测工况数取决于每个模型暴露的独立关节自由度。模型不支持的方向不生成力值，也不以零值补齐。
 - 仓库 README 不固定单一基线数据集或跨手综合分数；每次运行的原始结果和时间戳汇总目录是结果依据。
 
 <a id="readme-4-code"></a>
 
-## 💻 代码使用说明
+## 代码使用说明
 
 <a id="readme-4-run"></a>
 
 ### 运行整手工况
 
-默认并行度为 5，D'Claw runner 的上限为 3。根据可用 GPU 显存和同机负载，使用 `--max-parallel` 降低并行度。
+默认并行度为 5。可用 `--max-parallel` 降低并行度，实际设置应结合 GPU 显存和同机负载。
 
 ```bash
 ./scripts/run_ability_hand_isaac.sh --max-parallel 5
 ./scripts/run_agibot_omnihand_o10_isaac.sh --max-parallel 5
-./scripts/run_dclaw_isaac.sh --max-parallel 3
+./scripts/run_dclaw_isaac.sh --max-parallel 5
 ./scripts/run_dex5_isaac.sh --max-parallel 5
 ./scripts/run_flex2_isaac.sh --max-parallel 5
 ./scripts/run_leap_hand_isaac.sh --max-parallel 5
@@ -272,7 +274,7 @@ ssh <用户>@<Linux主机>
 | AgiBot OmniHand O10 | 14 | `run_agibot_omnihand_o10_isaac.sh` | `results/agibot_omnihand_o10/force_tests/parallel/` |
 | D'Claw | 9 | `run_dclaw_isaac.sh` | `results/dclaw/force_tests/parallel/` |
 | Unitree Dex5-1 | 15 | `run_dex5_isaac.sh` | `results/dex5/force_tests/parallel/` |
-| Flex 2 | 15 | `run_flex2_isaac.sh` | `results/flex2/force_tests/parallel/` |
+| Flex 2 | 10 | `run_flex2_isaac.sh` | `results/flex2/force_tests/parallel/` |
 | LEAP Hand (V1) | 12 | `run_leap_hand_isaac.sh` | `results/leap_hand/force_tests/parallel/` |
 | Linker Hand L20 | 15 | `run_linkerhand_l20_isaac.sh` | `results/linkerhand_l20/force_tests/parallel/` |
 | LinkerHand O20 | 15 | `run_linkerhand_o20_isaac.sh` | `results/linkerhand_o20/force_tests/parallel/` |
@@ -287,7 +289,7 @@ ssh <用户>@<Linux主机>
 
 <a id="readme-4-refs"></a>
 
-## 📖 参考文献
+## 参考文献
 
 <a id="readme-4-section11"></a>
 
