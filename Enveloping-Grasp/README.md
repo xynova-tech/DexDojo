@@ -106,7 +106,7 @@ Hands are ranked by descending mean palm-normalized contact fraction C for succe
 | 11 | XHAND1 Pro-U | 7 / 30 | 23.33% | 3 / 5 | **4.5221%** |
 | 12 | Linker Hand L20 | 5 / 30 | 16.67% | 5 / 5 | **2.4985%** |
 
-After [offline recalculation](#offline), check composite scores in `hands.csv`. In `trials.csv`, filter for primary trials (`主测`) and average the contact score (`计分接触项`) and geometric P (`几何P`) by hand to verify mean C and P in both rankings.
+After [offline recalculation](#offline), check composite scores in `hands.csv`. In `trials.csv`, select only the primary trials. For each hand, average the contact scores and geometric P values separately to verify mean C and P in both rankings.
 
 <a id="readme-1-score"></a>
 
@@ -199,7 +199,7 @@ X points along the outward normal of the grasping surface, Z points up along the
 | P5 | +0.35 | +0.35 | Upper right, forming a square with C0, P1, and P2 |
 | S65 | 0 | +0.65 | Separate supplementary point near the finger bases |
 
-Check that each ray hits the actual surface. When adding a model, inspect the palm center, axes, and points in `calibration.html`. For cross-section extraction, see Model integration and calibration `docs/模型接入与标定.md`.
+Check that each ray hits the actual surface. When adding a model, inspect the palm center, axes, and points in `calibration.html`. For cross-section extraction, see Model integration and calibration.
 
 <a id="readme-1-section5"></a>
 
@@ -271,7 +271,7 @@ The simulation and grasp controller update at **120 Hz**, with a step size of 1/
 - **Hardware.** The physics solver runs on the CPU. Kit, Warp, and RTX still require a compatible NVIDIA GPU.
 - **Video encoding.** Use FFmpeg with libx264.
 
-Obtain and activate the matching Isaac Lab environment. Check the license and launcher settings. See Environment and architecture `docs/环境与架构.md` for build numbers and installation steps.
+Obtain and activate the matching Isaac Lab environment. Check the license and launcher settings. See Environment and architecture for build numbers and installation steps.
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
@@ -356,7 +356,7 @@ The full benchmark writes results to `../full_run/outputs/benchmark/`.
 | `coverage.csv`, `coverage.json` | Six primary outcomes per diameter, S65 outcomes, diameter scores, and primary and combined coverage |
 | `results.csv`, `successes.csv` | All scheduled trials and all passing trials, including controller configurations and decisions |
 | `plan.json`, `summary.json` | Plan, input fingerprints, controller configurations, scoring version, and grouped statistics |
-| `手型/直径cm球/点位/` | Trial evidence such as `result.json`, trajectories, and hold contacts varies by execution stage. After a successful trial is rendered, the video is available as `回放.mp4`. |
+| Trial folders by hand model, ball diameter (cm), and test position | Trial evidence such as `result.json`, trajectories, and hold contacts varies by execution stage. After rendering a successful trial, look for the MP4 replay in the same folder. |
 
 <a id="readme-1-refs"></a>
 
@@ -393,10 +393,10 @@ Select a title to read its citation and role in this task offline, open a source
 
 | Topic | Resources |
 | --- | --- |
-| Installation, versions, and system dependencies | Environment and architecture `docs/环境与架构.md` · Python dependencies `requirements.txt` · Environment lock file `environment-isaac.lock` |
-| New hands, palm center, and tactile calibration | Model integration and calibration `docs/模型接入与标定.md` · Example URDF `examples/arc_four/arc.urdf` · Example tactile elements `examples/arc_four/tactile.csv` |
-| Control flow and scoring | Control and evaluation `docs/控制与评测.md` · Sphere contact patches `grasp_coverage/runtime/sim_engine/patch_score.py` · Geometric hit testing `grasp_coverage/runtime/sim_engine/contact_geometry.py` |
-| Reproducing batches and troubleshooting | Running and reproducing results `docs/运行与复现.md` · Full benchmark script `scripts/run420.py` · Recalculation script `scripts/score_palm.py` · Summary tests `tests/test_primary_score.py` |
+| Installation, versions, and system dependencies | Environment and architecture · Python dependencies `requirements.txt` · Environment lock file `environment-isaac.lock` |
+| New hands, palm center, and tactile calibration | Model integration and calibration · Example URDF `examples/arc_four/arc.urdf` · Example tactile elements `examples/arc_four/tactile.csv` |
+| Control flow and scoring | Control and evaluation · Sphere contact patches `grasp_coverage/runtime/sim_engine/patch_score.py` · Geometric hit testing `grasp_coverage/runtime/sim_engine/contact_geometry.py` |
+| Reproducing batches and troubleshooting | Running and reproducing results · Full benchmark script `scripts/run420.py` · Recalculation script `scripts/score_palm.py` · Summary tests `tests/test_primary_score.py` |
 | Versions and licensing | Change log `CHANGELOG.md` · License `LICENSE` |
 
 When reporting results, include the release version, control mode, model input fingerprint, number of primary trials passed, number of combinations covered by primary trials, and supplementary S65 results. The single-trial algorithm ID is `c3_palm_geometry_v1`. The official aggregation ID is `primary6_rate_v1`.
