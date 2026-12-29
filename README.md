@@ -39,10 +39,7 @@
 
 ## News
 
-- **2026-12-28 — Spatial Reachability guide updated.** Added [Spatial Reachability baselines](Spatial-Reachability/README.md#readme-2-baseline), detailed kinematic, static support and tactile results, installation commands and a thumb–index rolling example.
-- **2026-12-18 — Enveloping Grasp 2.5.0 scoring update.** We rescored 420 past trials across 12 hands. Primary trials covered 52/60 hand–diameter combinations. Supplementary S65 trials brought coverage to 60/60 without affecting official scores.
-- **2026-12-16 — Fingertip Active Force guide update.** The guide now covers native Linux workstations, Linux containers, and Windows 11 separately and explains how to distinguish zero force from missing data.
-- **2026-12-03 — Spatial Reachability.** Documented how to evaluate kinematic reachability, quasi-static forces and tactile coverage.
+- **2026-12-29 — Initial commit.**
 
 <a id="task-guides"></a>
 
